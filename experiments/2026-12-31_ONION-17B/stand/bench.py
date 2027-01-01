@@ -7,6 +7,7 @@ import lzma
 import os
 import re
 import shutil
+import stat
 import subprocess
 import tarfile
 import tempfile
@@ -160,17 +161,42 @@ def taken(code: str, kit: Path) -> dict[str, str]:
     return found
 
 
-def worth(source: Path, most: int = LARGE) -> list[Path]:
-    """Что из рабочей папки идёт в запись: обычные файлы, без сборки. Ссылка, положенная моделью, не уронит запись и не уведёт её наружу."""
-    return [path for path in sorted(source.rglob("*")) if not path.is_symlink() and path.is_file() and os.access(path, os.R_OK) and path.stat().st_size <= most
-            and path.name != "Cargo.lock" and not set(path.relative_to(source).parts) & {"target", ".cargo", ".git"}]
+def walk(source: Path) -> list[Path]:
+    """Что лежит в рабочей папке, кроме сборки (её cargo метит сам) и служебных папок. По ссылкам не ходит, папку без прав пропускает: в коробке в неё тоже не войти."""
+    found = []
+    for folder, inner, files in os.walk(source):
+        inner[:] = [name for name in inner if name not in (".cargo", ".git") and not os.path.exists(os.path.join(folder, name, "CACHEDIR.TAG"))]
+        found += [Path(folder, name) for name in files + [name for name in inner if os.path.islink(os.path.join(folder, name))] if name != "Cargo.lock"]
+    return sorted(found)
 
 
-def keep(source: Path, target: Path) -> None:
-    for path in worth(source):
+def plain(path: Path, most: int) -> bool:
+    """Обычный файл, который можно прочесть, не больше most. Ссылка, положенная моделью, не уведёт запись наружу, а файл, исчезнувший на глазах, её не уронит."""
+    try:
+        about = path.lstat()
+    except OSError:
+        return False
+    return stat.S_ISREG(about.st_mode) and about.st_size <= most and os.access(path, os.R_OK)
+
+
+def foreign(shown: Path) -> set[str]:
+    """Отпечатки файлов чужих случаев, кроме совсем коротких."""
+    return {hashlib.sha256(path.read_bytes()).hexdigest() for path in shown.rglob("*") if path.is_file() and path.stat().st_size >= 200}
+
+
+def keep(source: Path, target: Path, only: tuple[str, ...] = (), but: set[str] = frozenset()) -> None:
+    """Копия рабочей папки; only — с какими окончаниями брать файлы, but — отпечатки, которые не берём."""
+    for path in walk(source):
+        if not plain(path, LARGE) or only and path.suffix not in only:
+            continue
         copy = target / path.relative_to(source)
-        copy.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(path, copy)
+        try:
+            if but and hashlib.sha256(path.read_bytes()).hexdigest() in but:
+                continue
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(path, copy)
+        except FileNotFoundError:       # файл стёрли, пока его читали
+            continue
 
 
 class Film:
@@ -178,25 +204,39 @@ class Film:
     Модель о плёнке не знает. Без неё стенд узнавал бы счёт, только когда она сама просит проверить, а просит она от нуля до четырёх раз за прогон."""
 
     def __init__(self, work: Path, place: Path) -> None:
-        self.work, self.place, self.frames = work, place, []
+        self.work, self.place, self.frames, self.lost = work, place, [], []
         (place / "files").mkdir(parents=True)
         self.shoot(0.0)
 
-    def shoot(self, spent: float) -> None:
-        files = {}
-        for path in worth(self.work, 16 * LARGE):
+    def look(self) -> dict[str, dict[str, str]]:
+        """Файлы — по отпечаткам, ссылки — как есть: в коробке они ведут туда же, куда вели у модели."""
+        files, links = {}, {}
+        for path in walk(self.work):
+            name = str(path.relative_to(self.work))
             try:
-                data = path.read_bytes()
-            except OSError:             # файл стёрли, пока его читали
+                if path.is_symlink():
+                    links[name] = os.readlink(path)
+                elif plain(path, 16 * LARGE):
+                    data = path.read_bytes()
+                    files[name] = print_ = hashlib.sha256(data).hexdigest()[:20]
+                    if not (self.place / "files" / print_).exists():
+                        (self.place / "files" / print_).write_bytes(data)
+            except FileNotFoundError:   # файл стёрли, пока его читали
                 continue
-            files[str(path.relative_to(self.work))] = name = hashlib.sha256(data).hexdigest()[:20]
-            if not (self.place / "files" / name).exists():
-                (self.place / "files" / name).write_bytes(data)
-        if not self.frames or files != self.frames[-1]["файлы"]:
-            self.frames.append({"потрачено": round(spent, 6), "файлы": files})
+        return {"файлы": files, "ссылки": links}
+
+    def shoot(self, spent: float) -> None:
+        """Кадр не стоит прогона: не вышел — остаётся отметка, а работа идёт дальше."""
+        try:
+            seen = self.look()
+        except Exception as error:
+            self.lost.append([round(spent, 6), f"{type(error).__name__} {error}"[:200]])
+            return
+        if not self.frames or any(seen[what] != self.frames[-1][what] for what in seen):
+            self.frames.append({"потрачено": round(spent, 6)} | seen)
 
     def save(self, path: Path) -> None:
-        (self.place / "frames.json").write_text(json.dumps({"canary": cases.CANARY, "кадры": self.frames}, ensure_ascii=False))
+        (self.place / "frames.json").write_text(json.dumps({"canary": cases.CANARY, "кадры": self.frames}))      # имена файлов бывают не в UTF-8, поэтому без ensure_ascii=False
         with tarfile.open(path, "w:xz") as saved:
             saved.add(self.place, "film")
 
@@ -218,9 +258,9 @@ def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], build: P
         found["опоздали"][side] = sum(one["late"] for one in got.values())
         if good and side == "закрытые":
             found["вышло"] = {name: {key: value[:200_000 if number < WHOLE else 2000] if isinstance(value, str) else value for key, value in got[name].items()} for number, name in enumerate(bad)}
-    code = "\n".join(path.read_text(errors="replace") for path in sorted(work.rglob("*.rs")) if path.is_file())
-    toml = work / "Cargo.toml"          # модель могла его удалить: программа не соберётся, но запись не должна на этом упасть
-    needs = (toml.read_text(errors="replace") if toml.is_file() else "").partition("[dependencies]")[2]
+    code = "\n".join(path.read_text(errors="replace") for path in walk(work) if path.suffix == ".rs" and plain(path, LARGE))
+    toml = work / "Cargo.toml"          # модель могла его удалить или закрыть: программа не соберётся, но запись не должна на этом упасть
+    needs = (toml.read_text(errors="replace") if plain(toml, LARGE) else "").partition("[dependencies]")[2]
     found["строк"] = len(code.splitlines())
     found["пакеты"] = sorted(set(re.findall(r"^([\w-]+)\s*=", needs, re.M)))
     found["куски"] = taken(code, stand.pieces) if stand.pieces else {}
@@ -240,7 +280,7 @@ def brief(talk: list[dict]) -> list[dict]:
 def pack(path: Path, what: dict) -> None:
     """Случаи набора попадают в переписку, поэтому в каждой записи — метка авторов."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(lzma.compress(json.dumps({"canary": cases.CANARY} | what, ensure_ascii=False).encode()))
+    path.write_bytes(lzma.compress(json.dumps({"canary": cases.CANARY} | what).encode()))
 
 
 def summary(record: dict) -> dict:
@@ -277,11 +317,11 @@ def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
         finally:
             stand.box.stop(box)
         folder = stand.out / who          # программа и переписка — в запись до приговора: сорвись он, оплаченное не пропадёт
-        keep(work, folder / "program")
+        keep(work, folder / "program", (".rs", ".toml"), foreign(sees["/cases"]))      # репозиторий открытый: чужих случаев, которые модель положила к себе, здесь быть не должно. Остальное — на плёнке, с меткой авторов
         pack(folder / "talk.json.xz", {"задание": task, "вызовы": record["вызовы"], "шаги": progress.steps, "переписка": brief(record["переписка"])})
         film.save(folder / "film.tar.xz")
         judged = verdict(stand, prog, work, stand.needs(arm), place / "clean")
-        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | {"шаги": progress.steps, "кадров": len(film.frames)} | judged
+        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | {"шаги": progress.steps, "кадров": len(film.frames), "кадров пропало": film.lost} | judged
         pack(folder / "got.json.xz", {"вышло": row.pop("вышло", {})})
         (folder / "run.json").write_text(json.dumps(row, ensure_ascii=False, indent=1) + "\n")
         return row

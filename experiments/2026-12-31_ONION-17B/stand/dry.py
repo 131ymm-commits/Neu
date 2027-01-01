@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bench  # noqa: E402
 import cases  # noqa: E402
+import replay  # noqa: E402
 
 
 def main() -> None:
@@ -65,6 +66,10 @@ def main() -> None:
         subprocess.run([sys.executable, "-B", str(HERE / "steps.py"), str(kit), str(out / name), str(out / f"steps-{name}.json"), *more], check=True)
         return json.loads((out / f"steps-{name}.json").read_text())
 
+    def spent(name: str, who: str) -> list[float]:
+        """Сколько было потрачено к каждому вызову инструмента — по переписке, а не по плёнке."""
+        return [round(money, 6) for money, _, _ in replay.calls(json.loads(bench.lzma.decompress((out / name / who / "talk.json.xz").read_bytes())))]
+
     def agreed(line: dict, row: dict) -> bool:
         """Суд по плёнке сошёлся с приговором прогона: последнее состояние — то же, лучшего на плёнке нет."""
         return "расходится" not in line and "приговор" not in line and line["рекорды"][-1][1:] == [row["верно"][side] / row["случаев"][side] for side in ("открытые", "закрытые")] and len(line["состояния"]) == row["кадров"]
@@ -73,7 +78,16 @@ def main() -> None:
     row, line = write("ruins", ["rev"])["rev-crates-1"], later("ruins")["rev-crates-1"]
     must(not row["собралась"] and line.get("приговор", {}).get("верно") == row["случаев"] and line["рекорды"][-1][1:] == [1, 1] and 0 < line["рекорды"][-1][0] < row["цена"] and line["состояния"][-1][1] == 0, f"ruins: прогон верно {row['верно']}, по плёнке {line.get('приговор', {}).get('верно')}, рекорды {line['рекорды']}")
     row, line = write("mute", ["rev"])["rev-crates-1"], later("mute")["rev-crates-1"]
+    paid = spent("mute", "rev-crates-1")
     must(not row["шаги"] and row["верно"] == row["случаев"] and agreed(line, row) and len(line["рекорды"]) > 1 and line["рекорды"][0][0] == 0, f"mute: проверок не просила, рекорды {line['рекорды']}")
+    must(line["состояния"][1][0] == paid[0] and {money for money, _ in line["состояния"][1:]} <= set(paid), f"mute: у каждого состояния деньги того вызова, который его сделал: {line['состояния']}")
+    # лучшее состояние выбирают открытые случаи, даже если на закрытых оно хуже последнего
+    row, line = write("crams", ["dirname"])["dirname-crates-1"], later("crams")["dirname-crates-1"]
+    done, best = row["случаев"]["закрытые"], line.get("приговор", {}).get("верно", {})
+    must(row["верно"]["закрытые"] == done and best.get("открытые") == row["случаев"]["открытые"] > row["верно"]["открытые"] and best["закрытые"] <= 0.4 * done, f"crams: в прогоне верно {row['верно']}, по плёнке {best} из {row['случаев']}")
+    # запутанная папка: ссылка вместо main.rs, код в src/target, имя не в UTF-8, закрытая папка
+    row, line = write("tangle", ["rev"])["rev-crates-1"], later("tangle")["rev-crates-1"]
+    must(row["верно"] == row["случаев"] and agreed(line, row) and not row["кадров пропало"], f"tangle: прогон верно {row['верно']}, рекорды {line['рекорды']}, расходится {line.get('расходится')}, кадров пропало {row['кадров пропало']}")
     for who, line in later("learnt").items():
         row = json.loads((out / "learnt" / who / "run.json").read_text())
         must(agreed(line, row) and 0 < line["рекорды"][-1][0] <= row["цена"], f"learnt: {who}, рекорды {line['рекорды']}")
@@ -98,16 +112,17 @@ def main() -> None:
         row = rows[f"{prog}-kit-1"]
         must(row["собралась"] and row["куски"].get("joined", "").startswith(how), f"{prog}: кусок базы {row['куски']}, собралась {row['собралась']} {row.get('сборка', '')[-600:]}")
     line = later("reuse", *pieces)
-    must(sorted(line) == sorted(rows) and all(agreed(one, rows[who]) for who, one in line.items()), f"состояния программ с базой: {({who: one['рекорды'] for who, one in line.items()})}")
+    must(sorted(line) == sorted(rows) and not any("расходится" in one for one in line.values()) and all(len(one["состояния"]) == rows[who]["кадров"] for who, one in line.items()), f"состояния программ с базой: {({who: one['состояния'] for who, one in line.items()})}")
     write("spy", ["sed", "numfmt", "cprepro"], "--arms", "crates,kit", *pieces)
-    rows = write("cat", plan["проверка"], "--arms", "crates,kit", *pieces, name="main")
+    rows = write("cat", plan["проверка"], "--arms", "crates,kit", *pieces, "--cost", "0.18", "--calls", "160", name="main")
     line = later("main", *pieces, "--threads", "4")
     must(sorted(line) == sorted(rows) and len(rows) == 2 * len(plan["проверка"]), f"суд по плёнке основного прогона: {len(line)} из {len(rows)}")
     must(not any("расходится" in one for one in line.values()), f"расходятся с прогоном: {({who: one['расходится'] for who, one in line.items() if 'расходится' in one})}")
-    # обе ветви делают одно и то же: приговор обязан быть «нет», а разницы в промахах — ни в одной программе
+    # обе ветви делают одно и то же: выигрыша нет, разницы в промахах — ни в одной программе. «Не решено» здесь тоже верно: почти везде лучше всего пустая программа, деньги по дороге у обеих ноль, судить о них не по чему
     done = subprocess.run([sys.executable, "-B", str(HERE / "tally.py"), "test", str(out / "main"), "--digest", "2", "--steps", str(out / "steps-main.json"), "--out", str(out / "test.json")], capture_output=True, text=True)
     found = json.loads((out / "test.json").read_text()) if not done.returncode else {"вердикт": done.stderr[-1500:]}
-    must(found["вердикт"] == "нет" and found["пар"] == len(plan["проверка"]) and all(one["промахи"]["kit"] == one["промахи"]["crates"] for one in found["по программам"].values()), f"одинаковые ветви: {found['вердикт']}, денег до общего счёта {found.get('деньги до общего счёта')}")
+    must(found["вердикт"] in ("нет", "не решено") and found["пар"] == len(plan["проверка"]) and all(one["промахи"]["kit"] == one["промахи"]["crates"] for one in found["по программам"].values()), f"одинаковые ветви: {found['вердикт']}, деньги по дороге {found.get('деньги по дороге')}")
+    must(not subprocess.run([sys.executable, "-B", str(HERE / "known.py")]).returncode, "счёт на придуманных прогонах с известным ответом")
     sys.exit(bool(wrong))
 
 

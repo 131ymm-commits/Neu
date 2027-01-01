@@ -1,6 +1,6 @@
 """Ведущий: какие программы, какими ветвями, в каком порядке и с каким пределом трат.
 
-lead.py write  ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --on проба|проверка|имена… --arms crates,kit --repeats 1,2 [--pieces ПАПКА_БАЗЫ]
+lead.py write  ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --on проба|проверка|имена… --arms crates,kit --repeats 1,2 [--pieces ПАПКА_БАЗЫ] [--cost ДОЛЛАРЫ --calls ЧИСЛО: пределы одного прогона]
 lead.py digest ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --errors ПАПКА_ПРОБЫ [--from СОХРАНЁННАЯ_РАБОТА: переваривание уже оплачено, начать с приёмки]
 С --stub СЦЕНАРИЙ вместо модели отвечает заглушка: бесплатно.
 """
@@ -55,13 +55,15 @@ def main() -> None:
     ask.add_argument("--errors", type=Path)
     ask.add_argument("--from", dest="start", type=Path)
     ask.add_argument("--threads", type=int, default=4)
+    ask.add_argument("--cost", type=float, default=bench.Stand.max_cost, help="предел цены одного прогона, долларов")
+    ask.add_argument("--calls", type=int, default=bench.Stand.max_calls, help="предел вызовов инструментов в одном прогоне")
     ask.add_argument("--stub")
     asked = ask.parse_args()
     asked.out.mkdir(parents=True, exist_ok=True)
     (asked.out / "CANARY").write_text("\n".join(cases.CANARY) + "\n")
     plan = json.loads((HERE.parent / "plan.json").read_text())
     purse = Purse(asked.limit, str(asked.out / "purse.json"))
-    stand = bench.Stand(kit=asked.kit, out=asked.out, client=None, purse=purse, pieces=asked.pieces)
+    stand = bench.Stand(kit=asked.kit, out=asked.out, client=None, purse=purse, pieces=asked.pieces, max_cost=asked.cost, max_calls=asked.calls)
     stand.client = client(asked, lambda: stand)
     if asked.what == "digest":
         print(json.dumps(kit.digest(stand, asked.errors, asked.start), ensure_ascii=False, indent=1))
@@ -77,6 +79,9 @@ def main() -> None:
             return
         try:
             row = bench.run(stand, *item)
+            if row["конец"] == "сбой стенда":
+                fell.append("-".join(map(str, item)))
+                print("СБОЙ СТЕНДА", *item, row["ошибка"], flush=True)
             closed, opened = ((row["верно"][side], row["случаев"][side]) for side in ("закрытые", "открытые"))
             print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:12} {item[1]:7} {item[2]} | закрытых {closed[0]}/{closed[1]}, открытых {opened[0]}/{opened[1]} | {row['цена']:.4f} $ | "
                   f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']}, уговоров {row['уговоров']} | строк {row['строк']} | кадров {row['кадров']} | {row['конец']} | пакеты {' '.join(row['пакеты'])} | куски {' '.join(row['куски'])}", flush=True)

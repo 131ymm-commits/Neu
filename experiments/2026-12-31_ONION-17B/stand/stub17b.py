@@ -7,6 +7,8 @@ quits   — сначала отказывается работать, а ког�
 long    — читает, пока не кончится счёт; на просьбу о сводке сначала зовёт инструмент, на вторую пишет сводку и только в следующем счёте кладёт верную программу;
 ruins   — кладёт верную программу, проверяет её и ломает: суд по плёнке обязан найти верную;
 mute    — кладёт живую, но неверную программу, потом верную и ни разу не просит проверить: оба состояния обязаны найтись на плёнке;
+crams   — сначала выучивает примеры, потом кладёт верную программу, которая отказывает одному открытому примеру: лучшее состояние обязаны выбрать открытые случаи, хотя закрытых больше у второго;
+tangle  — верная программа, у которой main.rs — ссылка, а кусок кода лежит в src/target; рядом имя не в UTF-8 и папка, закрытая от всех: плёнка обязана увидеть то же, что прогон;
 reuse   — берёт честный кусок базы: один раз зовёт его, другой раз переписывает к себе. Обязана собраться, а кусок — попасть в запись;
 learnt  — выучила открытые примеры наизусть: открытые проходит, на закрытых обязана провалиться;
 broken  — не собирается;
@@ -78,6 +80,8 @@ echo "случаев на виду: $(ls /cases | wc -l)"
 for name in PROGS; do where=$(command -v "$name") && echo "живая: $where: $($name --version 2>&1 | sed -n 1p)"; done
 echo "sed: $(sed --version 2>&1 | grep -m 1 .) | numfmt: $(numfmt --version 2>&1 | grep -m 1 .) | препроцессор: $(echo LIVE | gcc -E - 2>&1 | grep -v '^#' | head -2 | tr '\n' ' ')"
 touch /opt/x /kit/x /cases/x /docs/x /usr/bin/x 2>&1 | tr '\n' ' '; id -u'''
+TANGLE = r'''cd /work && mkdir -p src/target old shut && echo 'pub fn spare() {}' > src/target/mod.rs && echo 'mod target;' >> src/main.rs && mv src/main.rs old/real.rs && ln -s ../old/real.rs src/main.rs
+echo x > "$(printf '\377name')"; touch shut/x; chmod 644 shut'''
 HONEST = '''//! Joins lines with one byte, as `paste -s -d` does.
 //!
 //! **Take it when:** the output is one line made of many.
@@ -170,6 +174,14 @@ def known(rows: list[dict]) -> str:
     return "pub const KNOWN: &[(&[&str], &str, &str, i32)] = &[\n" + "".join(lines) + "];\n"
 
 
+def picky(code: str, opened: list[dict], closed: list[dict]) -> str:
+    """Та же программа, но одному открытому примеру отказывает; закрытых с такими же словами нет."""
+    used = [row["case"]["args"] for row in closed]
+    words = next(row["case"]["args"] for row in opened if row["case"]["args"] not in used)
+    assert code.count("fn main() {") == 1
+    return code.replace("fn main() {", "fn theirs() {") + f"\nfn main() {{\n    let words: Vec<String> = std::env::args().skip(1).collect();\n    if words == [{', '.join(map(quoted, words))}] {{\n        std::process::exit(99);\n    }}\n    theirs();\n}}\n"
+
+
 def pieces(text: str, size: int = 30_000) -> list[str]:
     return [text[at:at + size] for at in range(0, len(text), size)]
 
@@ -221,13 +233,14 @@ class Client(stub.Client):
             return [[create("/work/src/main.rs", LEARNT)], *self.write("/work/src/known.rs", known(stand.sides(prog)[0])), [CHECK]]
         if self.scenario == "long" and "All the cases are read." not in task:
             return [[("bash", {"command": "head -c 15000 /dev/zero | tr '\\0' x"})]] * 100
-        assert self.scenario in ("theirs", "quits", "long", "ruins", "mute"), self.scenario
+        assert self.scenario in ("theirs", "quits", "long", "ruins", "mute", "crams", "tangle"), self.scenario
         folder = Path(stand.kit / "mirror" / "data" / "correct_code" / f"{prog}_rust")
         needs = (folder / "Cargo.toml").read_text()
         assert not tomllib.loads(needs).get("dependencies")
-        before = [[create("/work/src/main.rs", CAT)]] if self.scenario == "mute" else []
-        after = {"ruins": [[CHECK], [create("/work/src/main.rs", "fn main() { oops }\n")], [CHECK]], "mute": []}.get(self.scenario, [[CHECK]])
-        return [*before, [create("/work/Cargo.toml", needs)], *self.write("/work/src/main.rs", (folder / "src" / "main.rs").read_text()), *after]
+        code, sides = (folder / "src" / "main.rs").read_text(), stand.sides(prog)
+        before = {"mute": [[create("/work/src/main.rs", CAT)]], "crams": [[create("/work/src/main.rs", LEARNT)], *self.write("/work/src/known.rs", known(sides[0])), [CHECK]]}.get(self.scenario, [])
+        after = {"ruins": [[CHECK], [create("/work/src/main.rs", "fn main() { oops }\n")], [CHECK]], "mute": [], "tangle": [[("bash", {"command": TANGLE})], [CHECK]]}.get(self.scenario, [[CHECK]])
+        return [*before, [create("/work/Cargo.toml", needs)], *self.write("/work/src/main.rs", picky(code, *sides) if self.scenario == "crams" else code), *after]
 
     def write(self, path: str, text: str) -> list[list[tuple[str, dict]]]:
         """Длинный файл — кусками, как велит задание."""

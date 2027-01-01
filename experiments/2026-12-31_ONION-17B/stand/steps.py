@@ -4,7 +4,8 @@ steps.py ПАПКА_СТЕНДА ПРОГОНЫ ИТОГ.json [--pieces ПАПК
 Итог по каждому прогону, читает его tally.py:
 - состояния: потрачено и доля открытых случаев;
 - рекорды: то же и доля закрытых, только для состояний, где открытых прошло больше, чем когда-либо раньше;
-- приговор — только если на плёнке нашлось состояние лучше последнего: оно собрано начисто и осуждено. Закрытые случаи в выборе не участвуют.
+- приговор — только если на плёнке нашлось состояние лучше последнего: оно собрано начисто и осуждено. Закрытые случаи в выборе не участвуют;
+- расходится — только если последнее состояние прошло на плёнке не столько открытых случаев, сколько в прогоне: сколько здесь и сколько там.
 """
 from __future__ import annotations
 
@@ -31,6 +32,9 @@ def lay(frame: dict, files: Path, work: Path) -> None:
     for name, file in frame["файлы"].items():
         (work / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(files / file, work / name)
+    for name, place in frame.get("ссылки", {}).items():
+        (work / name).parent.mkdir(parents=True, exist_ok=True)
+        (work / name).symlink_to(place)
     bench.vendor(work)
 
 
@@ -72,7 +76,7 @@ def judged(stand: bench.Stand, folder: Path) -> dict:
             if verdict["верно"]["открытые"] / verdict["случаев"]["открытые"] > last:       # при чистой сборке оно могло и не подтвердиться
                 found["приговор"] = verdict | {"кадр": best + 1, "потрачено": states[best][0]}
         if abs(states[-1][1] - last) > 1e-9:
-            found["расходится"] = f"последнее состояние: на плёнке {states[-1][1]:.4f}, в прогоне {last:.4f}"
+            found["расходится"] = [states[-1][1], last]
     print(folder.name, "рекорды", [[round(value, 4) for value in record] for record in records], "приговор", found.get("приговор", {}).get("верно", "последнему"), found.get("расходится", ""), flush=True)
     return found
 

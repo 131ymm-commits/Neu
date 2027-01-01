@@ -2,6 +2,7 @@
 
 power.py МИРОВ [ПАПКА_ПРОБЫ…] — печатает таблицы. По пробе берутся доли промахов простой ветви, без неё — придуманные доли трёх видов.
 Проба мала, поэтому доля каждой программы сдвигается наугад; случаи одной программы падают кучей; у каждой программы выигрыш свой, вокруг среднего.
+Форма работы снята с двух плёнок (numfmt, cprepro): долго не работает ничего, потом сразу большая часть случаев, дальше мелкие правки, пока не кончатся деньги. Сбережённое базой уходит в те же правки.
 """
 from __future__ import annotations
 
@@ -11,18 +12,22 @@ import sys
 from collections import defaultdict
 from statistics import mean, median
 
+import loop
 import tally
 
-PROGRAMS = 17
+PROGRAMS, CAP = 17, 0.18                 # программ и предел одного прогона, долларов
 UNEVEN = 0.4                             # разброс выигрыша между программами, в логарифме: догадка
 AGAIN = 0.6                              # разброс доли промахов между попытками одной программы, в логитах: догадка; в первой пробе вышло 1,28, но там судьи из 6–23 случаев
-PRICE, DEAR, USUAL, CAP = 0.2, 0.4, 0.08, 0.15   # деньги до лучшего счёта: разброс между попытками и между программами, в логарифме, и обычные; предел: догадки
-BEND, FRAMES = 0.5, 20                   # к лучшему счёту программа идёт сначала быстро, потом медленно: доля дороги — доля денег в этой степени; столько состояний на плёнке: догадки
-TAIL, SOLVED = 0.3, 0.02                 # после лучшего счёта уходит ещё такая доля предела; если промахов меньше SOLVED — считаем, что открытые случаи сошлись все и работа кончилась сразу
-# во сколько раз меньше промахов, во сколько раз больше денег до своего лучшего счёта, у какой доли программ база помогает
+FIRST, DEAR, PRICE = 0.07, 0.5, 0.2      # деньги до первой работающей версии: обычные и их разброс между программами и между попытками, в логарифме; догадки, на плёнках 0,083 и 0,144
+START = (0.6, 1.0)                       # такую часть того, что программа пройдёт в конце, проходит первая работающая версия; на плёнках 0,80 и 1,00
+EDIT = 0.01                              # столько в среднем стоит одна правка; на плёнке cprepro шесть рекордов с шагом около цента
+GAIN, EVEN = (0.1, 0.5), 0.015           # что даёт правка: у одной половины программ — такую часть оставшегося, у другой — полтора пункта; на плёнке cprepro рост ровный
+GRAIN, SOLVED = 0.004, 0.02              # меньше GRAIN — это меньше одного случая, правка впустую; если промахов меньше SOLVED, открытые случаи сошлись все и работа кончилась
+# во сколько раз меньше промахов при бесконечных деньгах, во сколько раз больше денег на ту же работу, у какой доли программ база помогает
 WAYS = {"база бесполезна": (1.0, 1.0, 1), "бесполезна и удлиняет работу": (1.0, 1.2, 1), "помогает как у LEGO": (0.71, 1.34, 1), "помогает на трети": (0.7, 1.0, 1),
         "вдвое, но лишь у трети программ": (0.5, 1.0, 1 / 3), "впятеро, но лишь у трети программ": (0.2, 1.0, 1 / 3), "ровно порог: вдвое": (0.5, 1.0, 1), "в два с половиной раза": (0.4, 1.0, 1),
-        "втрое": (1 / 3, 1.0, 1), "вдвое, но дороже на четверть": (0.5, 1.25, 1), "ровно порог: дешевле на треть": (1.0, 2 / 3, 1), "дешевле вдвое": (1.0, 0.5, 1), "вредит": (1.3, 1.3, 1)}
+        "втрое": (1 / 3, 1.0, 1), "вдвое, но дороже на четверть": (0.5, 1.25, 1), "ровно порог: дешевле на треть": (1.0, 2 / 3, 1), "дешевле вдвое": (1.0, 0.5, 1), "дешевле втрое": (1.0, 1 / 3, 1),
+        "вдвое вернее и на треть дешевле": (0.5, 2 / 3, 1), "вредит": (1.3, 1.3, 1)}
 GUESSES = {"ровно": [0.15, 0.25, 0.35], "трудные": [0.3, 0.5, 0.7], "горбами": [0.01, 0.02, 0.3, 0.8]}
 
 
@@ -41,37 +46,60 @@ def shift(draw: random.Random, share: float, wide: float) -> float:
     return 1 / (1 + math.exp(-math.log(share / (1 - share)) - draw.gauss(0, wide)))
 
 
+def attempt(draw: random.Random, top: float, first: float, dear: float, even: bool) -> tuple[list[list[float]], float]:
+    """Плёнка одного прогона и его цена. top — доля случаев, которую программа прошла бы при бесконечных деньгах, first — деньги до первой работающей версии, dear — во сколько раз дороже каждый шаг."""
+    money, path = first * dear, [[0.0, 0.0]]
+    if money > CAP:
+        return path, CAP
+    have, last = top * draw.uniform(*START), money
+    path.append([money, have])
+    while have < 1 - SOLVED:
+        money += EDIT * dear * draw.expovariate(1)
+        if money - last > loop.STUCK * CAP:
+            return path, min(last + loop.STUCK * CAP * draw.uniform(1, 1.25), CAP)
+        if money > loop.OVER * CAP:
+            return path, draw.uniform(loop.OVER * CAP, CAP)
+        more = min(EVEN, top - have) if even else (top - have) * draw.uniform(*GAIN)
+        if more > GRAIN:
+            have, last = have + more, money
+            path.append([money, have])
+    return path, money
+
+
 def world(draw: random.Random, errors: float, price: float, part: float, levels: list[float], again: float) -> list[dict]:
     rows, helped = [], set(draw.sample(range(PROGRAMS), round(part * PROGRAMS)))
     for prog in range(PROGRAMS):
-        level, cost = shift(draw, draw.choice(levels), 0.6), math.exp(draw.gauss(math.log(USUAL), DEAR))
+        level, first, even = shift(draw, draw.choice(levels), 0.6), math.exp(draw.gauss(math.log(FIRST), DEAR)), prog % 2 == 1
         ours = (errors if prog in helped else 1.0) * math.exp(draw.gauss(-UNEVEN ** 2 / 2, UNEVEN))
         for arm, much, dear in ((tally.BASE, 1.0, 1.0), (tally.OURS, ours, price)):
-            share, ready = shift(draw, min(level * much, 1.0), again), min(cost * dear * math.exp(draw.gauss(0, PRICE)), CAP)
-            rows.append({"программа": f"p{prog:02}", "ветвь": arm, "повтор": 1, "конец": "модель закончила", "цена": min(ready + (TAIL * CAP * draw.uniform(1.0, 1.25) if share > SOLVED else 0), CAP),
-                         "состояния": [[ready * step / FRAMES, (1 - share) * (step / FRAMES) ** BEND] for step in range(FRAMES + 1)], "случаев": {"закрытые": 1.0}, "верно": {"закрытые": 1 - share}})
+            path, paid = attempt(draw, 1 - shift(draw, min(level * much, 1.0), again), first, dear * math.exp(draw.gauss(0, PRICE)), even)
+            rows.append({"программа": f"p{prog:02}", "ветвь": arm, "повтор": 1, "конец": "модель закончила", "врозь": False, "цена": paid, "состояния": path, "случаев": {"закрытые": 1.0}, "верно": {"закрытые": path[-1][1]}})
     return rows
 
 
-def play(draw: random.Random, way: tuple[float, float, float], levels: list[float], again: float) -> tuple[str, float, float, bool]:
-    """Один мир: приговор, во сколько раз меньше вышло промахов, во сколько раз больше денег до общего счёта, вышел ли провал."""
-    seen = tally.compare(*tally.table(tally.pairs(world(draw, *way, levels, again))))
-    return tally.verdict(seen).split(":")[0], seen["промахов во сколько раз"]["точка"], seen["денег до общего счёта во сколько раз"]["точка"], tally.failure(seen)
+def play(draw: random.Random, way: tuple[float, float, float], levels: list[float], again: float) -> dict:
+    """Один мир: приговор и то, на чём он стоит."""
+    about = tally.lines(tally.pairs(world(draw, *way, levels, again)))
+    found = tally.compare(*tally.table(about))
+    return {"приговор": tally.verdict(found), "промахов": found["промахов во сколько раз"]["точка"], "дорога": found["денег по дороге во сколько раз"]["точка"], "провал": tally.failure(found),
+            "промахи простой": mean(line["промахи"][tally.BASE] for line in about.values()), "всего": sum(sum(line["цена"].values()) for line in about.values())}
 
 
 def main() -> None:
     worlds, kinds = int(sys.argv[1]) if len(sys.argv) > 1 else 1000, dict(GUESSES)
     if len(sys.argv) > 2:
         kinds["по пробе"] = seen(sys.argv[2:])
-    print("программ", PROGRAMS, "| миров", worlds)
+    print("программ", PROGRAMS, "| миров", worlds, "| предел прогона", CAP)
     for name, levels, again in [(name, levels, AGAIN) for name, levels in kinds.items()] + [(list(kinds)[-1], list(kinds.values())[-1], other) for other in (AGAIN / 2, AGAIN * 2)]:
-        print(f"{name}: доли промахов простой ветви {[round(level, 3) for level in levels]}, разброс попыток {again}")
-        print(f"  {'мир':36} | промахов во сколько раз | денег до общего счёта |   да   не решено   нет   | провал")
+        print(f"{name}: доли промахов простой ветви при бесконечных деньгах {[round(level, 3) for level in levels]}, разброс попыток {again}")
+        print(f"  {'мир':36} | промахов во сколько раз | денег по дороге | да: вернее   да: дешевле   не решено   нет | провал | промахи простой | всего, $")
         for what, way in WAYS.items():
             draw = random.Random(f"ONION-17B/мощность/{what}/{name}/{again}")
             found = [play(draw, way, levels, again) for _ in range(worlds)]
-            words = [one[0] for one in found]
-            print(f"  {what:36} | {median(one[1] for one in found):23.2f} | {median(one[2] for one in found):22.2f} | " + "   ".join(f"{100 * words.count(kind) / worlds:5.1f}" for kind in ("да", "не решено", "нет")) + f"   | {100 * mean(one[3] for one in found):5.1f}", flush=True)
+            words = [one["приговор"] for one in found]
+            print(f"  {what:36} | {median(one['промахов'] for one in found):23.2f} | {median(one['дорога'] for one in found):15.2f} | "
+                  + " ".join(f"{100 * words.count(kind) / worlds:{wide}.1f}" for kind, wide in (("да: промахов вдвое меньше", 10), ("да: дешевле на треть", 13), ("не решено", 11), ("нет", 5)))
+                  + f" | {100 * mean(one['провал'] for one in found):6.1f} | {mean(one['промахи простой'] for one in found):15.2f} | {mean(one['всего'] for one in found):5.2f}", flush=True)
 
 
 if __name__ == "__main__":

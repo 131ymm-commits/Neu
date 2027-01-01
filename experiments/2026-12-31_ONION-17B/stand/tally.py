@@ -1,7 +1,7 @@
 """Счёт: промахи, цена и вердикт. Все правила плана — здесь, руками ничего не решается.
 
 tally.py room ПАПКА…                                      — сколько промахов и денег у ветвей (для пробы)
-tally.py test ПАПКА… --digest ДОЛЛАРЫ --steps ФАЙЛЫ…      — вердикт и когда окупится база; файлы — итоги steps.py, без них деньги до одного и того же счёта не узнать
+tally.py test ПАПКА… --digest ДОЛЛАРЫ --steps ФАЙЛЫ…      — вердикт и когда окупится база; файлы — итоги steps.py, без них не узнать, сколько потрачено по дороге
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ DEARER, DEAREST = 1.25, 1.5              # выиграв в промахах, �
 SAME = 1.05                              # выиграв в деньгах, не потратить больше за всю работу; 5 % — запас на последний ответ, он оплачивается целиком
 WORSE, WORST = 0.02, 0.06                # выиграв в цене, не ошибаться чаще: в точке не больше чем на 2 пункта, на краю — на 6
 MANY = 100                               # на столько программ раскладывается цена базы рядом с нашими семнадцатью: на семнадцать её не хватит заведомо, она стоит почти столько же, сколько вся работа
-SPOILED = ("кошелёк", "сбой API")        # оборвалось не по вине модели: прогон и его пара в счёт не идут
+SPOILED = ("кошелёк", "сбой API", "сбой стенда")        # оборвалось не по вине модели: прогон и его пара в счёт не идут
+APART = 0.05                             # последнее состояние прошло на плёнке и в прогоне настолько разную долю открытых случаев — деньгам этой программы веры нет, промахам есть
 
 
 def load(folders: list[str]) -> list[dict]:
@@ -52,16 +53,22 @@ def told(row: dict, steps: dict[str, dict]) -> dict:
     who = "{программа}-{ветвь}-{повтор}".format(**row)
     if who not in steps:
         raise SystemExit(f"{who}: нет суда по плёнке, вердикта без него нет")
-    return row | {name: steps[who][name] for name in ("состояния", "рекорды")} | {name: value for name, value in steps[who].get("приговор", {}).items() if name in ("верно", "случаев", "промахи")}
+    film, here = steps[who].get("расходится", (0, 0))
+    return row | {"врозь": abs(film - here) > APART} | {name: steps[who][name] for name in ("состояния", "рекорды")} | {name: value for name, value in steps[who].get("приговор", {}).items() if name in ("верно", "случаев", "промахи")}
 
 
-def reached(row: dict, share: float) -> float:
-    """Сколько потрачено к тому времени, когда открытых случаев впервые прошло не меньше share."""
-    return min(spent for spent, here in row["состояния"] if here >= share - 1e-9)
+def road(row: dict, share: float) -> float:
+    """Деньги по дороге: сколько было потрачено, когда проходил очередной открытый случай, — в среднем по всем случаям до счёта share.
+    Один случай весит здесь один случай. Деньги до самого счёта share так не меряют: последний случай мог пройти под конец работы, а конец у обеих ветвей задан пределом денег, и экономия в таком счёте пропадает."""
+    paid = passed = 0.0
+    for spent, here in row["состояния"]:
+        if (here := min(here, share)) > passed:
+            paid, passed = paid + spent * (here - passed), here
+    return paid / share if share else 0.0
 
 
 def level(pair: tuple[dict, dict]) -> float:
-    """Счёт, до которого дошли обе ветви. По нему и сравниваются деньги: так хвост после лучшего счёта и то, что одна ветвь ушла дальше, цены не искажают."""
+    """Счёт, до которого дошли обе ветви. Дальше него деньги не сравнить: одна из ветвей там не была."""
     return min(max(here for _, here in row["состояния"]) for row in pair)
 
 
@@ -91,35 +98,44 @@ def ratio(ours: list[float], base: list[float]) -> dict[str, float]:
     return {"точка": one / other, "от": max((half - root) / square, 0.0), "до": (half + root) / square}
 
 
-def compare(shares: tuple[list[float], list[float]], prices: tuple[list[float], list[float]], ready: tuple[list[float], list[float]]) -> dict:
-    """Наша ветвь против простой: доли промахов, цены и деньги до счёта, до которого дошли обе, по программам; в каждой паре первая — наша."""
-    return {"программ": len(shares[0]), "промахов во сколько раз": ratio(*shares), "денег во сколько раз": ratio(*prices), "денег до общего счёта во сколько раз": ratio(*ready),
-            "доля промахов, разница": beyond(*shares, 1), "больше половины промахов": beyond(*shares, HALF), "до общего счёта, разница": beyond(*ready, 1),
-            "дороже предела в точке": beyond(*prices, DEARER), "дороже предела на краю": beyond(*prices, DEAREST), "до общего счёта дороже двух третей": beyond(*ready, THIRD)}
+def compare(shares: tuple[list[float], list[float]], prices: tuple[list[float], list[float]], roads: tuple[list[float], list[float]]) -> dict:
+    """Наша ветвь против простой: доли промахов, цены и деньги по дороге к счёту, до которого дошли обе, по программам; в каждой паре первая — наша."""
+    return {"программ": len(shares[0]), "промахов во сколько раз": ratio(*shares), "денег во сколько раз": ratio(*prices), "денег по дороге во сколько раз": ratio(*roads),
+            "доля промахов, разница": beyond(*shares, 1), "больше половины промахов": beyond(*shares, HALF), "по дороге, разница": beyond(*roads, 1),
+            "дороже предела в точке": beyond(*prices, DEARER), "дороже предела на краю": beyond(*prices, DEAREST), "по дороге дороже двух третей": beyond(*roads, THIRD)}
 
 
 def verdict(seen: dict) -> str:
-    """да — выиграно, сколько назначено; нет — такой выигрыш исключён с обеих сторон; иначе не решено. «Вернее» — за те же деньги целиком, «дешевле» — по деньгам до счёта, до которого дошли обе."""
-    errors, price, ready, gap = seen["промахов во сколько раз"]["точка"], seen["денег во сколько раз"]["точка"], seen["денег до общего счёта во сколько раз"]["точка"], seen["доля промахов, разница"]
+    """да — выиграно, сколько назначено; нет — такой выигрыш исключён с обеих сторон; иначе не решено. «Вернее» — за те же деньги целиком, «дешевле» — по дороге к счёту, до которого дошли обе."""
+    errors, price, roads, gap = seen["промахов во сколько раз"]["точка"], seen["денег во сколько раз"]["точка"], seen["денег по дороге во сколько раз"]["точка"], seen["доля промахов, разница"]
     if errors <= HALF and gap["до"] < 0 and price <= DEARER and seen["дороже предела на краю"]["до"] < 0:
         return "да: промахов вдвое меньше"
-    if ready <= THIRD and seen["до общего счёта, разница"]["до"] < 0 and price <= SAME and gap["точка"] <= WORSE and gap["до"] <= WORST:
+    if roads <= THIRD and seen["по дороге, разница"]["до"] < 0 and price <= SAME and gap["точка"] <= WORSE and gap["до"] <= WORST:
         return "да: дешевле на треть"
-    if (seen["больше половины промахов"]["от"] > 0 or seen["дороже предела в точке"]["от"] > 0) and (seen["до общего счёта дороже двух третей"]["от"] > 0 or gap["от"] > WORSE):
+    if (seen["больше половины промахов"]["от"] > 0 or seen["дороже предела в точке"]["от"] > 0) and (seen["по дороге дороже двух третей"]["от"] > 0 or gap["от"] > WORSE):
         return "нет"
     return "не решено"
 
 
 def failure(seen: dict) -> bool:
-    """Провал из замысла: с базой не вернее и не дешевле. Дешевле, но заметно хуже — тоже провал: бросить работу раньше умеет и ветвь без базы."""
+    """Провал из замысла: с базой не вернее и не дешевле. Дешевле, но заметно хуже — тоже провал: бросить работу раньше умеет и ветвь без базы.
+    Объявляется только вместе с «нет»: по одним точкам он выпадал бы и там, где база удешевляет работу вдвое."""
     gap = seen["доля промахов, разница"]["точка"]
-    return gap >= 0 and (seen["до общего счёта, разница"]["точка"] >= 0 or gap > WORSE)
+    return verdict(seen) == "нет" and gap >= 0 and (seen["по дороге, разница"]["точка"] >= 0 or gap > WORSE)
 
 
-def table(found: dict[str, list[tuple[dict, dict]]]) -> tuple[tuple[list[float], list[float]], ...]:
-    """Доли промахов, цены и деньги до общего счёта: по программе — среднее её проходов."""
-    return tuple(tuple([mean(what(pair, side) for pair in runs) for runs in found.values()] for side in (0, 1))
-                 for what in (lambda pair, side: missed(pair[side]), lambda pair, side: pair[side]["цена"], lambda pair, side: reached(pair[side], level(pair))))
+def lines(found: dict[str, list[tuple[dict, dict]]]) -> dict[str, dict]:
+    """По программе — среднее её проходов, у обеих ветвей. Где плёнка разошлась с прогоном, дороги нет: ни той ветви, ни другой."""
+    def both(runs: list[tuple[dict, dict]], what) -> dict[str, float]:
+        return {arm: mean(what(pair, side) for pair in runs) for side, arm in enumerate((OURS, BASE))}
+
+    return {prog: {"проходов": len(runs), "промахи": both(runs, lambda pair, side: missed(pair[side])), "цена": both(runs, lambda pair, side: pair[side]["цена"]), "общий счёт": mean(map(level, runs)),
+                   "по дороге": None if any(row["врозь"] for pair in runs for row in pair) else both(runs, lambda pair, side: road(pair[side], level(pair)))} for prog, runs in found.items()}
+
+
+def table(about: dict[str, dict]) -> tuple[tuple[list[float], list[float]], ...]:
+    """Доли промахов, цены и деньги по дороге: наши и простой ветви, по программам."""
+    return tuple(tuple([line[what][arm] for line in about.values() if line[what]] or [0.0] for arm in (OURS, BASE)) for what in ("промахи", "цена", "по дороге"))
 
 
 def payback(found: dict[str, list[tuple[dict, dict]]], digest: float) -> dict:
@@ -134,7 +150,7 @@ def payback(found: dict[str, list[tuple[dict, dict]]], digest: float) -> dict:
 
     ours, base = ([pair[side] for runs in found.values() for pair in runs] for side in (0, 1))
     full, paid = mean(map(missed, base)), mean(row["цена"] for row in base)
-    grid = [cent / 100 for cent in range(1, 18)]
+    grid = [cent / 100 for cent in range(1, 21)]
 
     def least(rows: list[dict]) -> float:
         """Сколько денег на программу хватает ветви, чтобы промахов стало не больше full."""
@@ -150,11 +166,11 @@ def test(rows: list[dict], digest: float, steps: dict[str, dict]) -> dict:
     found = pairs([told(row, steps) for row in rows if row["конец"] not in SPOILED])
     if not found:
         return {"пар": 0, "вердикт": "сравнивать нечего"}
-    shares, prices, ready = table(found)
-    seen = compare(shares, prices, ready)
-    return {"пар": sum(map(len, found.values())), "программ": len(found), "доля промахов": {OURS: mean(shares[0]), BASE: mean(shares[1])}, "цена программы": {OURS: mean(prices[0]), BASE: mean(prices[1])}, "деньги до общего счёта": {OURS: mean(ready[0]), BASE: mean(ready[1])},
-            "сравнение": seen, "вердикт": verdict(seen), "провал: не вернее и не дешевле": failure(seen), "за те же деньги": payback(found, digest),
-            "по программам": {prog: {"проходов": len(runs), "промахи": {OURS: x, BASE: y}, "цена": {OURS: c, BASE: b}, "до общего счёта": {OURS: d, BASE: e}, "общий счёт": mean(map(level, runs))} for (prog, runs), x, y, c, b, d, e in zip(found.items(), *shares, *prices, *ready)}}
+    about = lines(found)
+    shares, prices, roads = table(about)
+    seen = compare(shares, prices, roads)
+    return {"пар": sum(map(len, found.values())), "программ": len(found), "доля промахов": {OURS: mean(shares[0]), BASE: mean(shares[1])}, "цена программы": {OURS: mean(prices[0]), BASE: mean(prices[1])}, "деньги по дороге": {OURS: mean(roads[0]), BASE: mean(roads[1])},
+            "сравнение": seen, "вердикт": verdict(seen), "провал: не вернее и не дешевле": failure(seen), "за те же деньги": payback(found, digest), "по программам": about}
 
 
 def room(rows: list[dict]) -> dict:
@@ -180,7 +196,7 @@ def main() -> None:
         steps = {who: line for path in asked.steps for who, line in json.loads(path.read_text()).items()}
         found = test(rows, asked.digest, steps)
         planned = json.loads((Path(__file__).resolve().parent.parent / "plan.json").read_text())["проверка"]
-        found["плёнка расходится с прогоном"] = {who: line["расходится"] for who, line in steps.items() if "расходится" in line}
+        found["открытых на плёнке и в прогоне"] = {who: line["расходится"] for who, line in steps.items() if "расходится" in line}
         found["осуждено не последнее состояние"] = sorted(who for who, line in steps.items() if "приговор" in line)
         found["программы без пары"] = sorted(set(planned) - set(found.get("по программам", [])) - set(asked.without))
     found["оборвались"] = [f"{row['программа']}-{row['ветвь']}-{row['повтор']}: {row['конец']}, {row['ошибка']}" for row in rows if row["конец"] in SPOILED]

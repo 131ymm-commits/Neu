@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 import time
+import traceback
 
 import desk  # noqa: F401  (кладёт на путь стенд ONION-01)
 import agent
@@ -187,5 +188,7 @@ def run(client, purse, model: str, who: str, task: str, tools: dict, *, system: 
         row["конец"], row["ошибка"] = "кошелёк", str(error)
     except agent.Fatal as error:
         row["конец"], row["ошибка"] = "сбой API", str(error)
+    except Exception:               # сломался сам стенд: в счёт такой прогон не идёт, но оплаченная переписка и программа остаются
+        row["конец"], row["ошибка"] = "сбой стенда", traceback.format_exc()[-1500:]
     row["секунд"], row["использовано вызовов инструментов"], row["переписка"] = round(time.monotonic() - began, 1), used, past + agent.clean(messages)
     return row
