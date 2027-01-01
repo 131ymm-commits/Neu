@@ -179,7 +179,7 @@ def picky(code: str, opened: list[dict], closed: list[dict]) -> str:
     used = [row["case"]["args"] for row in closed]
     words = next(row["case"]["args"] for row in opened if row["case"]["args"] not in used)
     assert code.count("fn main() {") == 1
-    return code.replace("fn main() {", "fn theirs() {") + f"\nfn main() {{\n    let words: Vec<String> = std::env::args().skip(1).collect();\n    if words == [{', '.join(map(quoted, words))}] {{\n        std::process::exit(99);\n    }}\n    theirs();\n}}\n"
+    return code.replace("fn main() {", "fn theirs() {") + f"\nfn main() {{\n    let refused: [&str; {len(words)}] = [{', '.join(map(quoted, words))}];\n    if std::env::args().skip(1).eq(refused) {{\n        std::process::exit(99);\n    }}\n    theirs();\n}}\n"
 
 
 def pieces(text: str, size: int = 30_000) -> list[str]:

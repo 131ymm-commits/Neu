@@ -84,7 +84,7 @@ def main() -> None:
     # лучшее состояние выбирают открытые случаи, даже если на закрытых оно хуже последнего
     row, line = write("crams", ["dirname"])["dirname-crates-1"], later("crams")["dirname-crates-1"]
     done, best = row["случаев"]["закрытые"], line.get("приговор", {}).get("верно", {})
-    must(row["верно"]["закрытые"] == done and best.get("открытые") == row["случаев"]["открытые"] > row["верно"]["открытые"] and best["закрытые"] <= 0.4 * done, f"crams: в прогоне верно {row['верно']}, по плёнке {best} из {row['случаев']}")
+    must(row["верно"]["закрытые"] == done and best.get("открытые") == row["случаев"]["открытые"] > row["верно"]["открытые"] and best["закрытые"] <= 0.4 * done, f"crams: в прогоне верно {row['верно']}, по плёнке {best} из {row['случаев']} {row.get('сборка', '')[-600:]}")
     # запутанная папка: ссылка вместо main.rs, код в src/target, имя не в UTF-8, закрытая папка
     row, line = write("tangle", ["rev"])["rev-crates-1"], later("tangle")["rev-crates-1"]
     must(row["верно"] == row["случаев"] and agreed(line, row) and not row["кадров пропало"], f"tangle: прогон верно {row['верно']}, рекорды {line['рекорды']}, расходится {line.get('расходится')}, кадров пропало {row['кадров пропало']}")
