@@ -195,7 +195,7 @@ def keep(source: Path, target: Path, only: tuple[str, ...] = (), but: set[str] =
                 continue
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(path, copy)
-        except FileNotFoundError:       # файл стёрли, пока его читали
+        except OSError:                 # файл стёрли или закрыли, пока его читали
             continue
 
 
@@ -214,14 +214,14 @@ class Film:
         for path in walk(self.work):
             name = str(path.relative_to(self.work))
             try:
-                if path.is_symlink():
+                if os.path.islink(path):        # Path.is_symlink падает на файле из папки, в которую нельзя войти
                     links[name] = os.readlink(path)
                 elif plain(path, 16 * LARGE):
                     data = path.read_bytes()
                     files[name] = print_ = hashlib.sha256(data).hexdigest()[:20]
                     if not (self.place / "files" / print_).exists():
                         (self.place / "files" / print_).write_bytes(data)
-            except FileNotFoundError:   # файл стёрли, пока его читали
+            except OSError:             # файл стёрли или закрыли, пока его читали
                 continue
         return {"файлы": files, "ссылки": links}
 

@@ -123,6 +123,7 @@ def main() -> None:
     found = json.loads((out / "test.json").read_text()) if not done.returncode else {"вердикт": done.stderr[-1500:]}
     must(found["вердикт"] in ("нет", "не решено") and found["пар"] == len(plan["проверка"]) and all(one["промахи"]["kit"] == one["промахи"]["crates"] for one in found["по программам"].values()), f"одинаковые ветви: {found['вердикт']}, деньги по дороге {found.get('деньги по дороге')}")
     must(not subprocess.run([sys.executable, "-B", str(HERE / "known.py")]).returncode, "счёт на придуманных прогонах с известным ответом")
+    must(not subprocess.run([sys.executable, "-B", str(HERE / "film_check.py")]).returncode, "плёнка на трудной папке: закрытое, ссылки, странные имена, исчезающие файлы")
     sys.exit(bool(wrong))
 
 
