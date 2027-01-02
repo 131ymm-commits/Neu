@@ -16,11 +16,12 @@ import sys
 
 LINES = [
     ('обучение трансформеров', r'^(AUTO-|FED-|PYTHIA|equiv_auto)'),
-    ('оценщик под отбором', r'^(EVO-|EVAL-|SCORE-|SELECT-|PRECOND-|TESTER-|TRUST-|OCCOR|OCGEO|OCMIX|OCINT|OCPOST|'
+    # STREAMS — прогнозы настоящих событий, правда от мира (слова автора 12.10.2026); в work.json они стояли среди игр, work2.json — после правки
+    ('оценщик под отбором', r'^(JUDGE-|STREAMS-|EVO-|EVAL-|SCORE-|SELECT-|PRECOND-|TESTER-|TRUST-|OCCOR|OCGEO|OCMIX|OCINT|OCPOST|'
      r'OCREP|OCSHIFT|OCFEAT|OCSHUF|CVO-|DEFER-|CHILD-|KAGGLE-|SMUGGLE-|PERSUADE-|CALIB-|OBSERVER|INV-)'),
     ('согласие голов', r'^(OCDIV|PLATON|SPECTRUM|DIV-|DIVERSE-|PRED-)'),
     ('головы вместе', r'^(CLAUDE-|HIVE-|PEER-|THINK-|LEVEL-|DUEL-|HUMOR-|SELF-|ELEPHANT)'),
-    ('игры и арены', r'^(ARENA|POEM|SOLVERS|PLAY-|FACTORIO|ROCKET|GAMES-|REALITY|STREAMS)'),
+    ('игры и арены', r'^(ARENA|POEM|SOLVERS|PLAY-|FACTORIO|ROCKET|GAMES-|REALITY)'),
     ('Linux и дистилляция', r'^(LINUX-|KERNEL|DISTILL)'),
     ('квант изменения', r'^(ORBIT|KV-)'),
     ('луковица и архив', r'^(ONION|UIA)'),
