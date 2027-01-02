@@ -5,7 +5,8 @@
 Что стоит покупать дальше, одной мерой для всех вариантов.
 1. Первая проба и те же десять папок в прошлом опыте: там справка Claude Code была, в пробе её не было.
 2. Чтение по очереди на тех же 76 папках. Ответы группы и одной головы куплены, поэтому считаются данными, случаен только новый ответ; исход
-   чтения по очереди от них не зависит. Две проверки пар, каждая на уровне 0,025. Исходы — при разной доле решённых на деле.
+   чтения по очереди от них не зависит. Две проверки пар, каждая на уровне 0,025. Исходы — при разной доле решённых на деле. Отдельно — одна проверка,
+   против одной головы, на обычном уровне 0,05: этой мерой меряются все варианты. И как часто везение группы в этом прогоне уступит сопернику той же силы.
 3. Цена: со справкой группа пишет больше, чем без неё; во столько же раз больше пусть пишет и чтение по очереди. Обмен записками на длинной папке —
    от двух полных кругов до того же удорожания, что на короткой папке прошлого опыта.
 4. Два судьи ответа группы на одних и тех же папках: второе чтение той же группой или чтение другим способом. Судья подтверждает число, если второй счёт
@@ -23,20 +24,25 @@ from pathlib import Path
 
 import old
 import elephant_analyze as A
-from turn_analyze import load, table
+from turn_analyze import load, pair, table
 from turn_posthoc import case, fisher, numbers
-from turn_posthoc3 import ALONE, GROUP, TURN, least
+from turn_posthoc3 import ALONE, GROUP, PARTS, TURN, least
 from turn_tables import num, show
 
-LEVEL, MARGIN = 0.025, 0.15
+LEVEL, USUAL, MARGIN = 0.025, 0.05, 0.15
 
 
 def chances(many: int, rate: float) -> list[float]:
     return [comb(many, k) * rate ** k * (1 - rate) ** (many - k) for k in range(many + 1)]
 
 
-def wins(more: int, less: int) -> bool:
-    return more >= least(more + less, LEVEL)
+def wins(more: int, less: int, level: float = LEVEL) -> bool:
+    return more >= least(more + less, level)
+
+
+def better(solved: int, missed: int, rate: float, level: float) -> float:
+    """Как часто новая ветвь, решающая долю rate, обойдёт соперника, чьи ответы уже известны: solved папок решил, missed — нет."""
+    return sum(pa * pb for a, pa in enumerate(chances(solved, rate)) for b, pb in enumerate(chances(missed, rate)) if wins(b, solved - a, level))
 
 
 def outcomes(cells: dict, rate: float) -> dict:
@@ -99,6 +105,13 @@ def main() -> None:
     out["те же папки, прошлый опыт, со справкой"] = {names[arm]: {"решено": sum(one["y"] for one in rows.values()), "точных": st.mean(one["exact"] for one in rows.values())} for arm, rows in was.items()}
     show("десять папок первой пробы|решено|точных итогов", [[f"{where}: {name}", str(int(row["решено"])), num(row["точных"], 1)] for where in ("первая проба", "те же папки, прошлый опыт, со справкой") for name, row in out[where].items()])
 
+    out["по очереди против других, без справки"] = {names[arm]: {what: pair(probe["turn"], probe[arm])[what] for what in ("только первая", "только вторая", "p")} for arm in ("one", "link")}
+    print("По очереди против других в первой пробе: " + "; ".join(f"{who} — {row['только первая']} и {row['только вторая']}, p = {num(row['p'], 3)}" for who, row in out["по очереди против других, без справки"].items()) + ".\n")
+    told, others = numbers(bare, TURN), [numbers(early, GROUP), numbers(bare, GROUP), numbers(early, ALONE), numbers(bare, ALONE), numbers(bare, PARTS)]
+    same = [(seed, site) for seed in told for site in case(seed, 44)["truth"] if any(other[seed].get(site) == told[seed].get(site) for other in others if seed in other)]
+    out["по очереди: подтверждено разных чисел"] = len(same)
+    print(f"Чтение по очереди: хотя бы одно другое чтение назвало то же число у {len(same)} из {sum(len(row) for row in told.values())} площадок.\n")
+
     cells = {(a, b): sum(parts["one"][seed]["y"] == a and parts["link"][seed]["y"] == b for seed in parts["one"]) for a in (0, 1) for b in (0, 1)}
     assert sum(cells.values()) == 76
     out["по очереди: исходы"] = {str(rate): outcomes(cells, rate) for rate in (0.66, 0.75, 0.81, 0.9)}
@@ -107,16 +120,21 @@ def main() -> None:
         assert abs(row["лучше обеих"] + row["лучше одной, от группы не отличить"] + row["не лучше одной"] - 1) < 1e-9
     columns = list(out["по очереди: исходы"]["0.66"])
     show("по очереди решает на деле|" + "|".join(columns), [[num(float(rate)), *(num(100 * row[name], 0) for name in columns)] for rate, row in out["по очереди: исходы"].items()])
+    alone, group = (sum(row["y"] for row in parts[arm].values()) for arm in ("one", "link"))
+    out["одна проверка, 0,05: лучше одной головы"] = {str(rate): better(alone, 76 - alone, rate, USUAL) for rate in (alone / 76 + 0.15, 0.75, 0.81, 0.9)}
+    out["соперник той же силы обойдёт группу"] = {str(rate): better(group, 76 - group, rate, LEVEL) for rate in (group / 76, 0.75, 0.8)}
+    print("Одна проверка на уровне 0,05 увидит перевес над одной головой: " + "; ".join(f"решает {num(float(rate))} — {num(100 * value, 0)} из ста" for rate, value in out["одна проверка, 0,05: лучше одной головы"].items()) + ".")
+    print("Соперник той же силы, что группа, обойдёт её здешние ответы: " + "; ".join(f"оба решают {num(float(rate))} — {num(100 * value, 0)} из ста" for rate, value in out["соперник той же силы обойдёт группу"].items()) + ".\n")
     out["сколько папок надо решить"] = {name: enough(sum(row["y"] for row in parts[arm].values()), 76) for name, arm in (("обойти одну голову", "one"), ("обойти группу", "link"))}
     print("Чтобы пройти проверку хотя бы в половине случаев, надо решить папок: " + "; ".join(f"{name} — {many}" for name, many in out["сколько папок надо решить"].items()) + ".\n")
 
     mean = lambda rows, what: st.mean(row[what] for row in rows.values())
     longer = mean(parts["link"], "выход") / mean(probe["link"], "выход")
     turn = (mean(probe["turn"], "вход") * 0.05 + mean(probe["turn"], "выход") * longer * 0.25) / 1e6
-    group = mean(parts["link"], "цена") / 2
+    once = mean(parts["link"], "цена") / 2
     swap = dearer(test)
-    out["цена"] = {"со справкой группа пишет больше, раз": longer, "по очереди, папка": turn, "по очереди, 76 папок": 76 * turn, "по очереди, 10 папок": 10 * turn, "группа ещё раз, 76 папок": 76 * group,
-                   "все три вместе": 86 * turn + 76 * group, "обмен дороже группы без обмена, раз": swap, "обмен, 86 папок, от": 86 * 2 * group, "обмен, 86 папок, до": 86 * swap * group}
+    out["цена"] = {"со справкой группа пишет больше, раз": longer, "по очереди, папка": turn, "по очереди, 76 папок": 76 * turn, "по очереди, 10 папок": 10 * turn, "группа ещё раз, 76 папок": 76 * once,
+                   "все три вместе": 86 * turn + 76 * once, "обмен дороже группы без обмена, раз": swap, "обмен, 86 папок, от": 86 * 2 * once, "обмен, 86 папок, до": 86 * swap * once}
     print("Цена, $: " + "; ".join(f"{name} {num(value)}" for name, value in out["цена"].items()) + ".\n")
 
     archive, ten, more = numbers(early | test, GROUP), list(range(1011, 1021)), list(range(2001, 2011))
