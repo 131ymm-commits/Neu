@@ -1,0 +1,26 @@
+часть 1
+Sat Jan  2 15:12:02 UTC 2027
+прогнозы до правды: 879e8f1a470601874670ce6834399c01d9b3bc19 2027-01-02T15:10:16Z
+план и код: 7419accbb96ca25faa2477c3f1098b278cacd168 2027-01-02T15:08:56Z
+ba52e0ebaac2791ecde653006656916d6c9d1b97866d85384bd87dc08ac7e36f  experiments/2027-01-02_JUDGE-01/judge01.py
+93cfc302b0b9bf1530c6711dbc4d5df9933e016c8a30b420e13e3afb18f81815  experiments/2027-01-02_JUDGE-01/recount.py
+c52d1549aac15da4fb83ff2ae8655a8a0605480024b4dd0a9c3fa3c9af7d574b  experiments/2027-01-02_JUDGE-01/PLAN.md
+76c750a64e20b9ed823feca3b6b41c1532709d9523bd888ccf9d8721c04e29f4  gha_out/judge01_blind/blind.json
+a1aa15a9d014ad19be0e30fec0756eb914d4940e462f0a636b175a4b4de88a01  gha_out/judge01_blind/home.json
+3.14.4 2.3.5
+не прошло: 0
+Е1 сбылось
+Е2 сбылось
+Е3 сбылось
+Е4 сбылось
+Е5 сбылось
+Е6 сбылось
+Е7 сбылось
+Е8 сбылось
+Е9 сбылось
+Е10 сбылось
+Е11 сбылось
+Е12 сбылось
+Е13 сбылось
+сверено чисел 70 | разошлось 0
+порчу пересчёт заметил
