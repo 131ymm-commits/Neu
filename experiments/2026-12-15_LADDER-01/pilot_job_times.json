@@ -1,0 +1,189 @@
+{
+ "source": "GitHub API: repos/131ymm-commits/Neu/actions/runs/49640103302/jobs (started_at, completed_at), снято 16.12.2026",
+ "note": "минуты задания раннера от начала до конца; накладные расходы = минуты задания − sec/60 из json задания (kid/ladder_read.py, time_model)",
+ "run": 49640103302,
+ "jobs": {
+  "900|cause": 93.333,
+  "900|lifeA": 82.267,
+  "900|lifeB": 68.633,
+  "901|cause": 64.483,
+  "901|lifeA": 98.267,
+  "901|lifeB": 40.45,
+  "902|cause": 76.167,
+  "902|lifeA": 63.25,
+  "902|lifeB": 43.15,
+  "903|cause": 91.117,
+  "903|lifeA": 75.167,
+  "903|lifeB": 61.483,
+  "904|cause": 94.283,
+  "904|lifeA": 44.933,
+  "904|lifeB": 58.317,
+  "905|cause": 90.383,
+  "905|lifeA": 67.217,
+  "905|lifeB": 52.433,
+  "906|cause": 90.983,
+  "906|lifeA": 82.65,
+  "906|lifeB": 39.533,
+  "907|cause": 90.433,
+  "907|lifeA": 65.15,
+  "907|lifeB": 54.433,
+  "908|cause": 94.2,
+  "908|lifeA": 74.267,
+  "908|lifeB": 40.167,
+  "909|cause": 71.85,
+  "909|lifeA": 64.783,
+  "909|lifeB": 61.433
+ },
+ "raw": {
+  "ladder_p900_cause": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T22:03:27Z",
+   "conclusion": "success"
+  },
+  "ladder_p900_lifeA": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:52:23Z",
+   "conclusion": "success"
+  },
+  "ladder_p900_lifeB": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:38:45Z",
+   "conclusion": "success"
+  },
+  "ladder_p901_cause": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:34:36Z",
+   "conclusion": "success"
+  },
+  "ladder_p901_lifeA": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T22:08:23Z",
+   "conclusion": "success"
+  },
+  "ladder_p901_lifeB": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:10:34Z",
+   "conclusion": "success"
+  },
+  "ladder_p902_cause": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:46:17Z",
+   "conclusion": "success"
+  },
+  "ladder_p902_lifeA": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:33:22Z",
+   "conclusion": "success"
+  },
+  "ladder_p902_lifeB": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:13:16Z",
+   "conclusion": "success"
+  },
+  "ladder_p903_cause": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T22:01:14Z",
+   "conclusion": "success"
+  },
+  "ladder_p903_lifeA": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:45:17Z",
+   "conclusion": "success"
+  },
+  "ladder_p903_lifeB": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:31:36Z",
+   "conclusion": "success"
+  },
+  "ladder_p904_cause": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T22:04:24Z",
+   "conclusion": "success"
+  },
+  "ladder_p904_lifeA": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:15:03Z",
+   "conclusion": "success"
+  },
+  "ladder_p904_lifeB": {
+   "started_at": "2026-12-15T20:30:06Z",
+   "completed_at": "2026-12-15T21:28:25Z",
+   "conclusion": "success"
+  },
+  "ladder_p905_cause": {
+   "started_at": "2026-12-15T20:30:06Z",
+   "completed_at": "2026-12-15T22:00:29Z",
+   "conclusion": "success"
+  },
+  "ladder_p905_lifeA": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:37:20Z",
+   "conclusion": "success"
+  },
+  "ladder_p905_lifeB": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:22:33Z",
+   "conclusion": "success"
+  },
+  "ladder_p906_cause": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T22:01:06Z",
+   "conclusion": "success"
+  },
+  "ladder_p906_lifeA": {
+   "started_at": "2026-12-15T20:30:07Z",
+   "completed_at": "2026-12-15T21:52:46Z",
+   "conclusion": "success"
+  },
+  "ladder_p906_lifeB": {
+   "started_at": "2026-12-15T21:10:36Z",
+   "completed_at": "2026-12-15T21:50:08Z",
+   "conclusion": "success"
+  },
+  "ladder_p907_cause": {
+   "started_at": "2026-12-15T21:13:18Z",
+   "completed_at": "2026-12-15T22:43:44Z",
+   "conclusion": "success"
+  },
+  "ladder_p907_lifeA": {
+   "started_at": "2026-12-15T21:15:06Z",
+   "completed_at": "2026-12-15T22:20:15Z",
+   "conclusion": "success"
+  },
+  "ladder_p907_lifeB": {
+   "started_at": "2026-12-15T21:22:35Z",
+   "completed_at": "2026-12-15T22:17:01Z",
+   "conclusion": "success"
+  },
+  "ladder_p908_cause": {
+   "started_at": "2026-12-15T21:28:27Z",
+   "completed_at": "2026-12-15T23:02:39Z",
+   "conclusion": "success"
+  },
+  "ladder_p908_lifeA": {
+   "started_at": "2026-12-15T21:31:39Z",
+   "completed_at": "2026-12-15T22:45:55Z",
+   "conclusion": "success"
+  },
+  "ladder_p908_lifeB": {
+   "started_at": "2026-12-15T21:33:24Z",
+   "completed_at": "2026-12-15T22:13:34Z",
+   "conclusion": "success"
+  },
+  "ladder_p909_cause": {
+   "started_at": "2026-12-15T21:34:39Z",
+   "completed_at": "2026-12-15T22:46:30Z",
+   "conclusion": "success"
+  },
+  "ladder_p909_lifeA": {
+   "started_at": "2026-12-15T21:37:23Z",
+   "completed_at": "2026-12-15T22:42:10Z",
+   "conclusion": "success"
+  },
+  "ladder_p909_lifeB": {
+   "started_at": "2026-12-15T21:38:47Z",
+   "completed_at": "2026-12-15T22:40:13Z",
+   "conclusion": "success"
+  }
+ }
+}

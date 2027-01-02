@@ -1,0 +1,544 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+55f7153a82bd4c301b105fb6169867c1cde21d6d
+kid/partner.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/social.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/levels.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/kid2.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/dup.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/tstat.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/partner_read.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/partner_read_mutants.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/social_read.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/test_partner.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/partner_ceiling.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+kid/partner_pilot.py — как в регистрации cfe2b6e23d564d64b8fcbc9f6c4c8782d6cc20c8
+OK  рост (нулевой старт) сохраняет функцию: расхождение 0.0e+00 при v = 1, ½, 0 и разных b; новые нейроны живут (0.57); Adam с нуля
+OK  see (только вход b): функция сохраняется, нейронов не прибавилось
+OK  random pad: функция меняется; входы новых нейронов — те же, что у нулевого роста; все новые связи случайные; старые веса не тронуты
+OK  сборка сохраняет ответ A на старых задачах: grow100 0e+00, grow50 0e+00, grow0 0e+00, see100 0e+00, growr100 8e-02, cells 0e+00, cellscut 0e+00, talk 0e+00, cut 0e+00
+grow100 5 детство 20 old 0.241
+grow100 5 детство 40 old 0.280
+grow100 5 20 new 0.347 ood 0.269 old 0.242
+grow50 5 детство 20 old 0.241
+grow50 5 детство 40 old 0.280
+grow50 5 20 new 0.344 ood 0.269 old 0.245
+see100 5 детство 20 old 0.241
+see100 5 детство 40 old 0.280
+see100 5 20 new 0.350 ood 0.270 old 0.247
+cells 5 детство 20 old 0.241
+cells 5 детство 40 old 0.280
+cells 5 20 new 0.326 ood 0.269 old 0.245 mute 0.327 A 0.346 B 0.325
+talk 5 детство 20 old 0.241
+talk 5 детство 40 old 0.280
+talk 5 20 new 0.334 ood 0.269 old 0.254 cut 0.331 A 0.349 B 0.320
+cut 5 детство 20 old 0.241
+cut 5 детство 40 old 0.280
+cut 5 20 new 0.333 ood 0.274 old 0.249 A 0.351 B 0.316
+growr100 5 детство 20 old 0.241
+growr100 5 детство 40 old 0.280
+growr100 5 20 new 0.347 ood 0.269 old 0.243
+OK  точка 0 новых уроков: точности старых задач — как в конце детства (grow100 да, grow50 да, see100 да, cells да, talk да, cut да, growr100 НЕТ)
+OK  клетки разных размеров (5 и 4), код задачи на 16: градиент организма против конечных разностей, отн. 2.2e-06
+OK  выросший мозг, 3 цифры + шаг «дослушать», видимость ½: градиент против конечных разностей, отн. 3.2e-07
+OK  видимость: доли 0.95 → 0.949, 0.9 → 0.899, 0.75 → 0.749, 0.5 → 0.499; видимые цифры — настоящие; v = 1 и v = 0 — без розыгрыша
+OK  на проверке маска видимости одна и та же (поток 7)
+OK  детство одно у всех ветвей сида: отпечаток 8b350d9671f06c9e и кривая детства совпадают
+grow50 6 детство 10 old 0.238
+grow50 6 12 new 0.254 ood 0.258 old 0.262
+grow100 6 детство 10 old 0.238
+grow100 6 12 new 0.251 ood 0.258 old 0.256
+cells 6 детство 10 old 0.238
+cells 6 12 new 0.295 ood 0.267 old 0.259 mute 0.289 A 0.204 B 0.287
+talk 6 детство 10 old 0.238
+talk 6 12 new 0.153 ood 0.135 old 0.243 cut 0.158 A 0.175 B 0.131
+scratch 6 12 new 0.261 ood 0.258 old 0.133
+OK  данные новых уроков одни у ветвей grow50, grow100, cells, talk, scratch (12 шагов, сид 6)
+OK  бюджет: delta 23646, n_new 36, H_grow 100, H_talkB 64, base 18122, added_grow 24288, added_talk 24030, added_see 2112
+OK  параметры собранных ветвей: grow100 42410, grow95 42410, grow90 42410, grow75 42410, grow50 42410, grow0 42410, growr100 42410, see100 20234, cells 41768, cellscut 41768, talk 42152, cut 42152, scratch 42410, scratchcells 41768
+OK  мерные наборы новых задач — tests() из kid/social.py бит в бит (номер задачи + 8)
+OK  правда 8 старых задач вторым способом: расхождений 0 из 5840 (учебные пачки и мерные наборы)
+OK  мутанты правды пойманы: цифры от младшей — 1373; чётность по старшей цифре — 296; mod 3 по последней цифре — 419; сумма цифр mod 9 — 612; mod 9 по сумме цифр mod 10 — 599; mod 4 по последней цифре — 329; наибольшая без старшей цифры — 190; последняя цифра вместо последней ненулевой — 62; семёрки без последней цифры — 74
+OK  ответы старых задач — в 10 классах
+OK  cellscut: выход сигнала — нули после 15 шагов; клетка B у cells — та же, что у cellscut до обучения
+OK  cut: состояние A не зависит от b; talk после 15 шагов — зависит (A слышит символы B)
+OK  json: поля по ветвям, по 8 задач; точки 0 и 20; параметры; видимость
+OK  маски на проверке: вложены по v, свои у задачи, повтора и длины, повторяемы; все цифры видны — 0.5: 0.142 (номинал 0.142), 0.75: 0.371 (номинал 0.371), 0.9: 0.670 (номинал 0.671)
+OK  рост при v = ½: точность — среднее по 3 маскам (0.1571 = 0.1571); примеры с полной видимостью и точность по длинам сходятся
+OK  общий ответ пары — argmax суммы log P
+OK  preserve: grow100 0e+00/0, grow50 0e+00/0, see100 0e+00/0, cells 0e+00/0, talk 0e+00/0, cut 0e+00/0, growr100 1e-01/828
+сид 7 детство 10 old 0.243
+сид 7 детство 20 old 0.259
+сид 7 детство 30 old 0.275
+grow50 7 10 new 0.293 ood 0.267 old 0.313
+grow50 7 20 new 0.310 ood 0.261 old 0.297
+cells 7 10 new 0.274 ood 0.244 old 0.294 mute 0.272 A 0.254 B 0.268
+cells 7 20 new 0.312 ood 0.268 old 0.327 mute 0.313 A 0.309 B 0.300
+scratch 7 10 new 0.228 ood 0.216 old 0.190
+scratch 7 20 new 0.311 ood 0.274 old 0.242
+talk 7 10 new 0.198 ood 0.185 old 0.297 cut 0.135 A 0.222 B 0.173
+talk 7 20 new 0.297 ood 0.266 old 0.312 cut 0.236 A 0.288 B 0.307
+сид 7 детство 10 old 0.243
+сид 7 детство 20 old 0.259
+сид 7 детство 30 old 0.275
+cells 7 10 new 0.274 ood 0.244 old 0.294 mute 0.272 A 0.254 B 0.268
+cells 7 20 new 0.312 ood 0.268 old 0.327 mute 0.313 A 0.309 B 0.300
+scratch 7 10 new 0.228 ood 0.216 old 0.190
+scratch 7 20 new 0.311 ood 0.274 old 0.242
+talk 7 10 new 0.198 ood 0.185 old 0.297 cut 0.135 A 0.222 B 0.173
+talk 7 20 new 0.297 ood 0.266 old 0.312 cut 0.236 A 0.288 B 0.307
+grow50 7 10 new 0.293 ood 0.267 old 0.313
+grow50 7 20 new 0.310 ood 0.261 old 0.297
+grow50 7 детство 10 old 0.243
+grow50 7 детство 20 old 0.259
+grow50 7 детство 30 old 0.275
+grow50 7 10 new 0.293 ood 0.267 old 0.313
+grow50 7 20 new 0.310 ood 0.261 old 0.297
+cells 7 детство 10 old 0.243
+cells 7 детство 20 old 0.259
+cells 7 детство 30 old 0.275
+cells 7 10 new 0.274 ood 0.244 old 0.294 mute 0.272 A 0.254 B 0.268
+cells 7 20 new 0.312 ood 0.268 old 0.327 mute 0.313 A 0.309 B 0.300
+scratch 7 10 new 0.228 ood 0.216 old 0.190
+scratch 7 20 new 0.311 ood 0.274 old 0.242
+talk 7 детство 10 old 0.243
+talk 7 детство 20 old 0.259
+talk 7 детство 30 old 0.275
+talk 7 10 new 0.198 ood 0.185 old 0.297 cut 0.135 A 0.222 B 0.173
+talk 7 20 new 0.297 ood 0.266 old 0.312 cut 0.236 A 0.288 B 0.307
+OK  run_seed: детство одно; ветви бит в бит как отдельные прогоны, и при параллельном счёте; в json — процессор, numpy, число масок
+ИТОГ: все проверки прошли
+сид 6 детство 10000 old 0.870
+сид 6 детство 20000 old 0.999
+сид 6 детство 30000 old 1.000
+сид 6 детство 40000 old 0.999
+сид 6 детство 50000 old 1.000
+сид 6 детство 60000 old 1.000
+сид 6 детство 70000 old 1.000
+сид 6 детство 80000 old 1.000
+сид 6 детство 90000 old 1.000
+сид 6 детство 100000 old 1.000
+grow100 6 10000 new 0.796 ood 0.685 old 0.413
+grow75 6 10000 new 0.673 ood 0.579 old 0.430
+grow95 6 10000 new 0.767 ood 0.654 old 0.432
+grow90 6 10000 new 0.745 ood 0.638 old 0.450
+grow100 6 20000 new 0.826 ood 0.724 old 0.369
+grow75 6 20000 new 0.694 ood 0.591 old 0.391
+grow90 6 20000 new 0.770 ood 0.663 old 0.390
+grow95 6 20000 new 0.798 ood 0.692 old 0.388
+grow100 6 30000 new 0.833 ood 0.732 old 0.333
+grow75 6 30000 new 0.703 ood 0.594 old 0.357
+grow90 6 30000 new 0.783 ood 0.663 old 0.355
+grow95 6 30000 new 0.809 ood 0.697 old 0.372
+grow100 6 40000 new 0.841 ood 0.702 old 0.302
+grow75 6 40000 new 0.707 ood 0.599 old 0.331
+grow90 6 40000 new 0.781 ood 0.649 old 0.346
+grow95 6 40000 new 0.811 ood 0.687 old 0.346
+grow100 6 50000 new 0.846 ood 0.726 old 0.297
+grow75 6 50000 new 0.711 ood 0.589 old 0.316
+grow90 6 50000 new 0.790 ood 0.672 old 0.321
+grow95 6 50000 new 0.819 ood 0.714 old 0.328
+grow100 6 60000 new 0.860 ood 0.756 old 0.285
+grow75 6 60000 new 0.713 ood 0.601 old 0.315
+grow90 6 60000 new 0.796 ood 0.692 old 0.297
+grow95 6 60000 new 0.827 ood 0.720 old 0.309
+grow100 6 70000 new 0.855 ood 0.761 old 0.278
+grow100 6 80000 new 0.863 ood 0.767 old 0.278
+grow75 6 70000 new 0.715 ood 0.612 old 0.303
+grow90 6 70000 new 0.797 ood 0.702 old 0.300
+grow95 6 70000 new 0.824 ood 0.728 old 0.319
+grow100 6 90000 new 0.856 ood 0.774 old 0.281
+grow75 6 80000 new 0.720 ood 0.610 old 0.286
+grow90 6 80000 new 0.795 ood 0.694 old 0.284
+grow95 6 80000 new 0.828 ood 0.726 old 0.319
+grow100 6 100000 new 0.858 ood 0.769 old 0.254
+grow75 6 90000 new 0.719 ood 0.618 old 0.297
+grow90 6 90000 new 0.801 ood 0.700 old 0.296
+grow95 6 90000 new 0.822 ood 0.741 old 0.307
+grow100 6 110000 new 0.861 ood 0.776 old 0.278
+grow75 6 100000 new 0.720 ood 0.617 old 0.293
+grow90 6 100000 new 0.802 ood 0.710 old 0.285
+grow95 6 100000 new 0.828 ood 0.726 old 0.308
+grow100 6 120000 new 0.873 ood 0.781 old 0.289
+grow75 6 110000 new 0.717 ood 0.617 old 0.287
+grow90 6 110000 new 0.798 ood 0.711 old 0.270
+grow95 6 110000 new 0.832 ood 0.744 old 0.306
+grow100 6 130000 new 0.867 ood 0.789 old 0.275
+grow75 6 120000 new 0.722 ood 0.611 old 0.284
+grow90 6 120000 new 0.806 ood 0.708 old 0.267
+grow95 6 120000 new 0.836 ood 0.742 old 0.293
+grow100 6 140000 new 0.874 ood 0.783 old 0.284
+grow75 6 130000 new 0.721 ood 0.614 old 0.267
+grow95 6 130000 new 0.835 ood 0.745 old 0.292
+grow90 6 130000 new 0.802 ood 0.714 old 0.242
+grow100 6 150000 new 0.870 ood 0.784 old 0.254
+grow100 6 160000 new 0.877 ood 0.771 old 0.252
+grow75 6 140000 new 0.727 ood 0.622 old 0.275
+grow95 6 140000 new 0.842 ood 0.747 old 0.290
+grow90 6 140000 new 0.804 ood 0.708 old 0.251
+grow100 6 170000 new 0.875 ood 0.773 old 0.268
+grow75 6 150000 new 0.726 ood 0.625 old 0.281
+grow95 6 150000 new 0.843 ood 0.740 old 0.278
+grow90 6 150000 new 0.808 ood 0.720 old 0.237
+grow100 6 180000 new 0.884 ood 0.775 old 0.252
+grow75 6 160000 new 0.723 ood 0.628 old 0.278
+grow95 6 160000 new 0.843 ood 0.741 old 0.289
+grow90 6 160000 new 0.806 ood 0.714 old 0.246
+grow100 6 190000 new 0.878 ood 0.794 old 0.250
+grow75 6 170000 new 0.727 ood 0.620 old 0.263
+grow95 6 170000 new 0.844 ood 0.726 old 0.273
+grow90 6 170000 new 0.806 ood 0.701 old 0.228
+grow100 6 200000 new 0.887 ood 0.785 old 0.256
+grow95 6 180000 new 0.848 ood 0.744 old 0.267
+grow75 6 180000 new 0.727 ood 0.622 old 0.250
+grow90 6 180000 new 0.812 ood 0.712 old 0.229
+grow100 6 210000 new 0.889 ood 0.797 old 0.235
+grow95 6 190000 new 0.848 ood 0.749 old 0.261
+grow75 6 190000 new 0.728 ood 0.619 old 0.245
+grow90 6 190000 new 0.811 ood 0.720 old 0.228
+grow100 6 220000 new 0.892 ood 0.793 old 0.232
+grow95 6 200000 new 0.852 ood 0.743 old 0.281
+grow75 6 200000 new 0.734 ood 0.625 old 0.234
+grow90 6 200000 new 0.817 ood 0.713 old 0.213
+grow100 6 230000 new 0.896 ood 0.792 old 0.227
+grow100 6 240000 new 0.906 ood 0.787 old 0.233
+grow95 6 210000 new 0.855 ood 0.757 old 0.267
+grow90 6 210000 new 0.822 ood 0.721 old 0.214
+grow75 6 210000 new 0.736 ood 0.631 old 0.236
+grow100 6 250000 new 0.918 ood 0.811 old 0.212
+grow95 6 220000 new 0.859 ood 0.756 old 0.254
+grow90 6 220000 new 0.819 ood 0.711 old 0.211
+grow75 6 220000 new 0.732 ood 0.623 old 0.233
+grow100 6 260000 new 0.926 ood 0.822 old 0.230
+grow95 6 230000 new 0.856 ood 0.748 old 0.248
+grow75 6 230000 new 0.733 ood 0.625 old 0.242
+grow90 6 230000 new 0.822 ood 0.721 old 0.204
+grow100 6 270000 new 0.931 ood 0.826 old 0.203
+grow95 6 240000 new 0.860 ood 0.751 old 0.250
+grow75 6 240000 new 0.740 ood 0.623 old 0.223
+grow90 6 240000 new 0.828 ood 0.716 old 0.206
+grow100 6 280000 new 0.939 ood 0.846 old 0.201
+grow95 6 250000 new 0.867 ood 0.750 old 0.248
+grow75 6 250000 new 0.741 ood 0.626 old 0.224
+grow90 6 250000 new 0.832 ood 0.711 old 0.204
+grow100 6 290000 new 0.950 ood 0.863 old 0.196
+grow95 6 260000 new 0.866 ood 0.751 old 0.243
+grow75 6 260000 new 0.742 ood 0.631 old 0.218
+grow90 6 260000 new 0.831 ood 0.723 old 0.213
+grow100 6 300000 new 0.952 ood 0.889 old 0.204
+grow95 6 270000 new 0.871 ood 0.753 old 0.239
+grow90 6 270000 new 0.841 ood 0.714 old 0.202
+grow75 6 270000 new 0.738 ood 0.629 old 0.194
+grow50 6 10000 new 0.555 ood 0.470 old 0.425
+grow95 6 280000 new 0.875 ood 0.757 old 0.234
+grow75 6 280000 new 0.741 ood 0.625 old 0.210
+grow90 6 280000 new 0.846 ood 0.717 old 0.201
+grow50 6 20000 new 0.584 ood 0.501 old 0.382
+grow95 6 290000 new 0.879 ood 0.758 old 0.224
+grow75 6 290000 new 0.741 ood 0.631 old 0.201
+grow90 6 290000 new 0.849 ood 0.726 old 0.207
+grow50 6 30000 new 0.589 ood 0.500 old 0.338
+grow95 6 300000 new 0.881 ood 0.759 old 0.211
+grow75 6 300000 new 0.739 ood 0.626 old 0.224
+grow90 6 300000 new 0.855 ood 0.733 old 0.193
+grow50 6 40000 new 0.593 ood 0.505 old 0.307
+see100 6 10000 new 0.784 ood 0.681 old 0.472
+grow0 6 10000 new 0.393 ood 0.328 old 0.341
+growr100 6 10000 new 0.801 ood 0.704 old 0.440
+grow50 6 50000 new 0.589 ood 0.504 old 0.306
+see100 6 20000 new 0.825 ood 0.703 old 0.425
+grow0 6 20000 new 0.374 ood 0.335 old 0.283
+growr100 6 20000 new 0.834 ood 0.719 old 0.378
+see100 6 30000 new 0.827 ood 0.711 old 0.391
+grow50 6 60000 new 0.604 ood 0.509 old 0.290
+grow0 6 30000 new 0.371 ood 0.326 old 0.250
+see100 6 40000 new 0.835 ood 0.735 old 0.382
+growr100 6 30000 new 0.841 ood 0.732 old 0.329
+grow50 6 70000 new 0.588 ood 0.516 old 0.287
+see100 6 50000 new 0.838 ood 0.724 old 0.367
+growr100 6 40000 new 0.844 ood 0.748 old 0.328
+grow0 6 40000 new 0.379 ood 0.332 old 0.248
+see100 6 60000 new 0.842 ood 0.742 old 0.368
+grow50 6 80000 new 0.592 ood 0.504 old 0.283
+growr100 6 50000 new 0.850 ood 0.751 old 0.307
+grow0 6 50000 new 0.383 ood 0.327 old 0.251
+see100 6 70000 new 0.844 ood 0.751 old 0.346
+grow50 6 90000 new 0.607 ood 0.507 old 0.263
+growr100 6 60000 new 0.863 ood 0.754 old 0.319
+see100 6 80000 new 0.848 ood 0.751 old 0.334
+grow0 6 60000 new 0.377 ood 0.329 old 0.254
+see100 6 90000 new 0.853 ood 0.748 old 0.327
+growr100 6 70000 new 0.859 ood 0.772 old 0.327
+grow50 6 100000 new 0.600 ood 0.511 old 0.262
+grow0 6 70000 new 0.379 ood 0.324 old 0.249
+see100 6 100000 new 0.850 ood 0.753 old 0.317
+growr100 6 80000 new 0.863 ood 0.772 old 0.295
+grow0 6 80000 new 0.377 ood 0.318 old 0.253
+grow50 6 110000 new 0.603 ood 0.509 old 0.249
+see100 6 110000 new 0.853 ood 0.759 old 0.312
+growr100 6 90000 new 0.864 ood 0.778 old 0.299
+see100 6 120000 new 0.858 ood 0.754 old 0.305
+grow0 6 90000 new 0.388 ood 0.311 old 0.251
+grow50 6 120000 new 0.600 ood 0.512 old 0.255
+see100 6 130000 new 0.855 ood 0.758 old 0.310
+growr100 6 100000 new 0.865 ood 0.783 old 0.288
+grow0 6 100000 new 0.382 ood 0.320 old 0.258
+grow50 6 130000 new 0.599 ood 0.516 old 0.255
+see100 6 140000 new 0.861 ood 0.761 old 0.292
+growr100 6 110000 new 0.870 ood 0.778 old 0.289
+grow0 6 110000 new 0.392 ood 0.316 old 0.218
+see100 6 150000 new 0.867 ood 0.758 old 0.294
+grow50 6 140000 new 0.599 ood 0.522 old 0.267
+growr100 6 120000 new 0.875 ood 0.781 old 0.288
+see100 6 160000 new 0.869 ood 0.773 old 0.296
+grow0 6 120000 new 0.377 ood 0.328 old 0.212
+grow50 6 150000 new 0.606 ood 0.515 old 0.267
+see100 6 170000 new 0.889 ood 0.763 old 0.299
+growr100 6 130000 new 0.879 ood 0.782 old 0.277
+grow0 6 130000 new 0.393 ood 0.323 old 0.229
+see100 6 180000 new 0.910 ood 0.791 old 0.301
+grow50 6 160000 new 0.599 ood 0.520 old 0.265
+growr100 6 140000 new 0.884 ood 0.777 old 0.275
+grow0 6 140000 new 0.377 ood 0.333 old 0.208
+see100 6 190000 new 0.922 ood 0.853 old 0.302
+growr100 6 150000 new 0.888 ood 0.792 old 0.256
+see100 6 200000 new 0.926 ood 0.863 old 0.297
+grow50 6 170000 new 0.601 ood 0.508 old 0.219
+grow0 6 150000 new 0.402 ood 0.316 old 0.220
+see100 6 210000 new 0.929 ood 0.856 old 0.296
+growr100 6 160000 new 0.893 ood 0.789 old 0.258
+grow50 6 180000 new 0.602 ood 0.511 old 0.224
+grow0 6 160000 new 0.384 ood 0.326 old 0.240
+see100 6 220000 new 0.929 ood 0.859 old 0.295
+growr100 6 170000 new 0.904 ood 0.791 old 0.243
+grow0 6 170000 new 0.370 ood 0.321 old 0.228
+see100 6 230000 new 0.929 ood 0.853 old 0.292
+grow50 6 190000 new 0.600 ood 0.504 old 0.254
+growr100 6 180000 new 0.918 ood 0.784 old 0.259
+see100 6 240000 new 0.930 ood 0.863 old 0.300
+grow0 6 180000 new 0.396 ood 0.327 old 0.207
+grow50 6 200000 new 0.602 ood 0.514 old 0.227
+see100 6 250000 new 0.928 ood 0.858 old 0.305
+growr100 6 190000 new 0.926 ood 0.801 old 0.271
+grow0 6 190000 new 0.387 ood 0.314 old 0.212
+see100 6 260000 new 0.933 ood 0.859 old 0.295
+grow50 6 210000 new 0.603 ood 0.523 old 0.243
+growr100 6 200000 new 0.929 ood 0.809 old 0.258
+see100 6 270000 new 0.934 ood 0.864 old 0.300
+grow0 6 200000 new 0.389 ood 0.318 old 0.214
+grow50 6 220000 new 0.593 ood 0.514 old 0.245
+growr100 6 210000 new 0.940 ood 0.843 old 0.250
+see100 6 280000 new 0.932 ood 0.864 old 0.304
+grow0 6 210000 new 0.380 ood 0.327 old 0.194
+see100 6 290000 new 0.931 ood 0.863 old 0.301
+grow50 6 230000 new 0.601 ood 0.519 old 0.233
+growr100 6 220000 new 0.947 ood 0.852 old 0.235
+grow0 6 220000 new 0.375 ood 0.321 old 0.241
+see100 6 300000 new 0.933 ood 0.862 old 0.297
+growr100 6 230000 new 0.947 ood 0.869 old 0.237
+grow50 6 240000 new 0.604 ood 0.510 old 0.234
+grow0 6 230000 new 0.389 ood 0.310 old 0.220
+growr100 6 240000 new 0.947 ood 0.869 old 0.237
+grow50 6 250000 new 0.610 ood 0.511 old 0.247
+cells 6 10000 new 0.634 ood 0.543 old 0.422 mute 0.375 A 0.332 B 0.481
+grow0 6 240000 new 0.386 ood 0.313 old 0.199
+growr100 6 250000 new 0.950 ood 0.885 old 0.234
+grow50 6 260000 new 0.606 ood 0.520 old 0.267
+grow0 6 250000 new 0.392 ood 0.302 old 0.242
+cells 6 20000 new 0.819 ood 0.690 old 0.362 mute 0.402 A 0.417 B 0.547
+growr100 6 260000 new 0.952 ood 0.874 old 0.214
+grow0 6 260000 new 0.388 ood 0.318 old 0.229
+grow50 6 270000 new 0.600 ood 0.516 old 0.218
+growr100 6 270000 new 0.954 ood 0.896 old 0.221
+grow0 6 270000 new 0.379 ood 0.315 old 0.212
+grow50 6 280000 new 0.605 ood 0.518 old 0.216
+cells 6 30000 new 0.831 ood 0.734 old 0.345 mute 0.399 A 0.482 B 0.566
+growr100 6 280000 new 0.954 ood 0.889 old 0.212
+grow0 6 280000 new 0.385 ood 0.318 old 0.242
+grow50 6 290000 new 0.602 ood 0.507 old 0.214
+growr100 6 290000 new 0.956 ood 0.894 old 0.219
+cells 6 40000 new 0.841 ood 0.746 old 0.329 mute 0.387 A 0.496 B 0.562
+grow0 6 290000 new 0.385 ood 0.316 old 0.217
+grow50 6 300000 new 0.602 ood 0.515 old 0.229
+growr100 6 300000 new 0.953 ood 0.894 old 0.199
+grow0 6 300000 new 0.383 ood 0.311 old 0.241
+cells 6 50000 new 0.842 ood 0.741 old 0.304 mute 0.367 A 0.527 B 0.566
+cellscut 6 10000 new 0.465 ood 0.376 old 0.525 mute 0.465 A 0.270 B 0.376
+talk 6 10000 new 0.408 ood 0.348 old 0.558 cut 0.371 A 0.394 B 0.421
+cells 6 60000 new 0.848 ood 0.763 old 0.311 mute 0.373 A 0.541 B 0.573
+cut 6 10000 new 0.383 ood 0.316 old 0.539 A 0.372 B 0.393
+cellscut 6 20000 new 0.471 ood 0.372 old 0.457 mute 0.471 A 0.281 B 0.381
+cells 6 70000 new 0.848 ood 0.771 old 0.300 mute 0.371 A 0.529 B 0.573
+cellscut 6 30000 new 0.474 ood 0.377 old 0.395 mute 0.474 A 0.278 B 0.384
+talk 6 20000 new 0.483 ood 0.394 old 0.481 cut 0.373 A 0.461 B 0.504
+cut 6 20000 new 0.374 ood 0.322 old 0.460 A 0.376 B 0.372
+cells 6 80000 new 0.851 ood 0.778 old 0.303 mute 0.377 A 0.532 B 0.568
+cellscut 6 40000 new 0.486 ood 0.395 old 0.379 mute 0.486 A 0.283 B 0.390
+talk 6 30000 new 0.531 ood 0.441 old 0.465 cut 0.377 A 0.519 B 0.543
+cells 6 90000 new 0.850 ood 0.784 old 0.291 mute 0.387 A 0.547 B 0.556
+cut 6 30000 new 0.383 ood 0.315 old 0.429 A 0.371 B 0.394
+cellscut 6 50000 new 0.483 ood 0.381 old 0.369 mute 0.483 A 0.283 B 0.387
+cells 6 100000 new 0.852 ood 0.774 old 0.288 mute 0.369 A 0.547 B 0.566
+cellscut 6 60000 new 0.483 ood 0.399 old 0.362 mute 0.483 A 0.275 B 0.390
+talk 6 40000 new 0.576 ood 0.483 old 0.445 cut 0.377 A 0.564 B 0.587
+cut 6 40000 new 0.391 ood 0.318 old 0.412 A 0.385 B 0.396
+cells 6 110000 new 0.860 ood 0.782 old 0.295 mute 0.388 A 0.554 B 0.556
+cellscut 6 70000 new 0.478 ood 0.394 old 0.358 mute 0.478 A 0.285 B 0.387
+talk 6 50000 new 0.589 ood 0.498 old 0.420 cut 0.379 A 0.567 B 0.610
+cells 6 120000 new 0.859 ood 0.778 old 0.291 mute 0.402 A 0.555 B 0.566
+cut 6 50000 new 0.387 ood 0.318 old 0.401 A 0.377 B 0.397
+cellscut 6 80000 new 0.477 ood 0.394 old 0.353 mute 0.477 A 0.279 B 0.388
+cells 6 130000 new 0.855 ood 0.782 old 0.292 mute 0.399 A 0.552 B 0.563
+cellscut 6 90000 new 0.489 ood 0.397 old 0.363 mute 0.489 A 0.278 B 0.388
+talk 6 60000 new 0.630 ood 0.544 old 0.417 cut 0.375 A 0.587 B 0.674
+cut 6 60000 new 0.393 ood 0.316 old 0.386 A 0.386 B 0.400
+cells 6 140000 new 0.858 ood 0.784 old 0.285 mute 0.386 A 0.567 B 0.563
+cellscut 6 100000 new 0.484 ood 0.404 old 0.342 mute 0.484 A 0.278 B 0.386
+talk 6 70000 new 0.644 ood 0.564 old 0.404 cut 0.375 A 0.587 B 0.702
+cells 6 150000 new 0.857 ood 0.789 old 0.295 mute 0.391 A 0.557 B 0.561
+cut 6 70000 new 0.385 ood 0.328 old 0.383 A 0.380 B 0.389
+cellscut 6 110000 new 0.482 ood 0.398 old 0.344 mute 0.482 A 0.278 B 0.388
+cells 6 160000 new 0.856 ood 0.782 old 0.281 mute 0.391 A 0.547 B 0.553
+cellscut 6 120000 new 0.483 ood 0.406 old 0.338 mute 0.483 A 0.271 B 0.391
+talk 6 80000 new 0.655 ood 0.567 old 0.396 cut 0.372 A 0.594 B 0.715
+cut 6 80000 new 0.383 ood 0.320 old 0.371 A 0.381 B 0.384
+cells 6 170000 new 0.852 ood 0.773 old 0.282 mute 0.376 A 0.550 B 0.553
+cellscut 6 130000 new 0.491 ood 0.396 old 0.330 mute 0.491 A 0.275 B 0.388
+talk 6 90000 new 0.659 ood 0.573 old 0.391 cut 0.372 A 0.604 B 0.713
+cells 6 180000 new 0.854 ood 0.784 old 0.279 mute 0.395 A 0.573 B 0.550
+cut 6 90000 new 0.387 ood 0.317 old 0.380 A 0.382 B 0.393
+cellscut 6 140000 new 0.478 ood 0.411 old 0.342 mute 0.478 A 0.272 B 0.388
+cells 6 190000 new 0.862 ood 0.784 old 0.277 mute 0.390 A 0.561 B 0.554
+cellscut 6 150000 new 0.489 ood 0.402 old 0.331 mute 0.489 A 0.274 B 0.387
+talk 6 100000 new 0.658 ood 0.586 old 0.390 cut 0.370 A 0.592 B 0.724
+cut 6 100000 new 0.391 ood 0.325 old 0.383 A 0.393 B 0.389
+cells 6 200000 new 0.856 ood 0.788 old 0.281 mute 0.386 A 0.567 B 0.554
+cellscut 6 160000 new 0.490 ood 0.394 old 0.317 mute 0.490 A 0.273 B 0.387
+talk 6 110000 new 0.668 ood 0.577 old 0.374 cut 0.374 A 0.611 B 0.725
+cells 6 210000 new 0.859 ood 0.791 old 0.279 mute 0.390 A 0.556 B 0.554
+cut 6 110000 new 0.393 ood 0.317 old 0.374 A 0.391 B 0.395
+cellscut 6 170000 new 0.477 ood 0.400 old 0.336 mute 0.477 A 0.272 B 0.390
+cells 6 220000 new 0.866 ood 0.784 old 0.284 mute 0.399 A 0.550 B 0.553
+cellscut 6 180000 new 0.480 ood 0.403 old 0.349 mute 0.480 A 0.262 B 0.387
+talk 6 120000 new 0.666 ood 0.583 old 0.368 cut 0.379 A 0.600 B 0.732
+cut 6 120000 new 0.382 ood 0.330 old 0.371 A 0.378 B 0.385
+cells 6 230000 new 0.858 ood 0.789 old 0.284 mute 0.392 A 0.546 B 0.553
+cellscut 6 190000 new 0.485 ood 0.404 old 0.343 mute 0.485 A 0.268 B 0.392
+talk 6 130000 new 0.674 ood 0.593 old 0.378 cut 0.377 A 0.624 B 0.725
+cells 6 240000 new 0.860 ood 0.784 old 0.279 mute 0.388 A 0.554 B 0.551
+cut 6 130000 new 0.390 ood 0.318 old 0.405 A 0.395 B 0.386
+cellscut 6 200000 new 0.486 ood 0.399 old 0.329 mute 0.486 A 0.268 B 0.391
+cells 6 250000 new 0.861 ood 0.784 old 0.287 mute 0.392 A 0.555 B 0.554
+cellscut 6 210000 new 0.491 ood 0.396 old 0.337 mute 0.491 A 0.267 B 0.392
+talk 6 140000 new 0.687 ood 0.605 old 0.372 cut 0.375 A 0.647 B 0.728
+cut 6 140000 new 0.383 ood 0.324 old 0.381 A 0.383 B 0.382
+cells 6 260000 new 0.861 ood 0.794 old 0.285 mute 0.389 A 0.550 B 0.550
+cellscut 6 220000 new 0.475 ood 0.400 old 0.330 mute 0.475 A 0.263 B 0.392
+talk 6 150000 new 0.683 ood 0.606 old 0.363 cut 0.376 A 0.639 B 0.726
+cells 6 270000 new 0.864 ood 0.777 old 0.287 mute 0.391 A 0.562 B 0.547
+cut 6 150000 new 0.387 ood 0.323 old 0.379 A 0.386 B 0.389
+cellscut 6 230000 new 0.494 ood 0.401 old 0.328 mute 0.494 A 0.260 B 0.390
+cells 6 280000 new 0.867 ood 0.796 old 0.278 mute 0.378 A 0.550 B 0.543
+cellscut 6 240000 new 0.482 ood 0.386 old 0.319 mute 0.482 A 0.263 B 0.388
+talk 6 160000 new 0.682 ood 0.609 old 0.361 cut 0.375 A 0.635 B 0.729
+cut 6 160000 new 0.390 ood 0.322 old 0.383 A 0.387 B 0.392
+cells 6 290000 new 0.863 ood 0.786 old 0.282 mute 0.382 A 0.552 B 0.550
+cellscut 6 250000 new 0.491 ood 0.398 old 0.331 mute 0.491 A 0.265 B 0.395
+talk 6 170000 new 0.681 ood 0.599 old 0.359 cut 0.377 A 0.634 B 0.728
+cells 6 300000 new 0.858 ood 0.777 old 0.279 mute 0.386 A 0.553 B 0.545
+cut 6 170000 new 0.385 ood 0.325 old 0.375 A 0.374 B 0.397
+cellscut 6 260000 new 0.481 ood 0.408 old 0.333 mute 0.481 A 0.261 B 0.390
+scratch 6 10000 new 0.809 ood 0.692 old 0.177
+scratch 6 20000 new 0.848 ood 0.728 old 0.179
+cellscut 6 270000 new 0.482 ood 0.401 old 0.327 mute 0.482 A 0.263 B 0.387
+talk 6 180000 new 0.692 ood 0.614 old 0.355 cut 0.373 A 0.653 B 0.731
+cut 6 180000 new 0.383 ood 0.313 old 0.396 A 0.386 B 0.380
+scratch 6 30000 new 0.856 ood 0.767 old 0.155
+cellscut 6 280000 new 0.488 ood 0.413 old 0.319 mute 0.488 A 0.258 B 0.392
+scratch 6 40000 new 0.859 ood 0.777 old 0.150
+talk 6 190000 new 0.688 ood 0.609 old 0.354 cut 0.378 A 0.647 B 0.728
+scratch 6 50000 new 0.872 ood 0.765 old 0.147
+cut 6 190000 new 0.385 ood 0.317 old 0.388 A 0.380 B 0.389
+cellscut 6 290000 new 0.485 ood 0.401 old 0.324 mute 0.485 A 0.261 B 0.389
+scratch 6 60000 new 0.870 ood 0.775 old 0.150
+scratch 6 70000 new 0.877 ood 0.793 old 0.154
+cellscut 6 300000 new 0.488 ood 0.396 old 0.320 mute 0.488 A 0.264 B 0.396
+talk 6 200000 new 0.690 ood 0.596 old 0.347 cut 0.380 A 0.646 B 0.734
+cut 6 200000 new 0.386 ood 0.315 old 0.370 A 0.376 B 0.396
+scratch 6 80000 new 0.883 ood 0.785 old 0.150
+scratchcells 6 10000 new 0.546 ood 0.461 old 0.192 mute 0.360 A 0.464 B 0.457
+scratch 6 90000 new 0.888 ood 0.778 old 0.154
+talk 6 210000 new 0.692 ood 0.606 old 0.351 cut 0.378 A 0.651 B 0.733
+scratch 6 100000 new 0.912 ood 0.791 old 0.146
+cut 6 210000 new 0.389 ood 0.313 old 0.396 A 0.387 B 0.392
+scratchcells 6 20000 new 0.749 ood 0.611 old 0.146 mute 0.393 A 0.520 B 0.559
+scratch 6 110000 new 0.920 ood 0.811 old 0.153
+scratch 6 120000 new 0.942 ood 0.844 old 0.142
+scratchcells 6 30000 new 0.805 ood 0.699 old 0.140 mute 0.385 A 0.528 B 0.608
+talk 6 220000 new 0.694 ood 0.605 old 0.345 cut 0.378 A 0.651 B 0.737
+cut 6 220000 new 0.386 ood 0.304 old 0.400 A 0.378 B 0.395
+scratch 6 130000 new 0.944 ood 0.884 old 0.147
+scratchcells 6 40000 new 0.842 ood 0.723 old 0.139 mute 0.385 A 0.566 B 0.604
+scratch 6 140000 new 0.949 ood 0.889 old 0.145
+talk 6 230000 new 0.690 ood 0.606 old 0.325 cut 0.380 A 0.651 B 0.729
+scratch 6 150000 new 0.955 ood 0.894 old 0.144
+cut 6 230000 new 0.380 ood 0.312 old 0.401 A 0.372 B 0.389
+scratchcells 6 50000 new 0.849 ood 0.747 old 0.132 mute 0.380 A 0.579 B 0.618
+scratch 6 160000 new 0.946 ood 0.898 old 0.141
+scratch 6 170000 new 0.950 ood 0.897 old 0.155
+scratchcells 6 60000 new 0.859 ood 0.747 old 0.113 mute 0.392 A 0.574 B 0.622
+talk 6 240000 new 0.697 ood 0.597 old 0.326 cut 0.375 A 0.658 B 0.736
+cut 6 240000 new 0.394 ood 0.311 old 0.403 A 0.392 B 0.396
+scratch 6 180000 new 0.947 ood 0.909 old 0.153
+scratchcells 6 70000 new 0.855 ood 0.761 old 0.126 mute 0.370 A 0.604 B 0.623
+scratch 6 190000 new 0.947 ood 0.893 old 0.143
+talk 6 250000 new 0.692 ood 0.605 old 0.328 cut 0.383 A 0.643 B 0.741
+scratch 6 200000 new 0.949 ood 0.891 old 0.133
+cut 6 250000 new 0.385 ood 0.316 old 0.386 A 0.387 B 0.382
+scratchcells 6 80000 new 0.865 ood 0.767 old 0.122 mute 0.378 A 0.601 B 0.622
+scratch 6 210000 new 0.955 ood 0.907 old 0.140
+scratch 6 220000 new 0.954 ood 0.900 old 0.138
+scratchcells 6 90000 new 0.858 ood 0.777 old 0.131 mute 0.381 A 0.602 B 0.621
+talk 6 260000 new 0.690 ood 0.627 old 0.331 cut 0.377 A 0.647 B 0.733
+cut 6 260000 new 0.388 ood 0.326 old 0.385 A 0.383 B 0.392
+scratch 6 230000 new 0.950 ood 0.911 old 0.147
+scratchcells 6 100000 new 0.854 ood 0.794 old 0.126 mute 0.388 A 0.592 B 0.623
+scratch 6 240000 new 0.946 ood 0.895 old 0.153
+talk 6 270000 new 0.686 ood 0.614 old 0.334 cut 0.378 A 0.641 B 0.732
+scratch 6 250000 new 0.954 ood 0.914 old 0.146
+cut 6 270000 new 0.387 ood 0.317 old 0.387 A 0.377 B 0.396
+scratchcells 6 110000 new 0.857 ood 0.758 old 0.133 mute 0.396 A 0.585 B 0.621
+scratch 6 260000 new 0.954 ood 0.899 old 0.144
+scratchcells 6 120000 new 0.870 ood 0.778 old 0.128 mute 0.394 A 0.600 B 0.625
+scratch 6 270000 new 0.955 ood 0.904 old 0.158
+talk 6 280000 new 0.694 ood 0.617 old 0.327 cut 0.378 A 0.656 B 0.732
+cut 6 280000 new 0.386 ood 0.320 old 0.394 A 0.383 B 0.389
+scratch 6 280000 new 0.958 ood 0.910 old 0.150
+scratchcells 6 130000 new 0.865 ood 0.775 old 0.137 mute 0.379 A 0.593 B 0.627
+scratch 6 290000 new 0.958 ood 0.913 old 0.167
+talk 6 290000 new 0.687 ood 0.608 old 0.327 cut 0.375 A 0.646 B 0.728
+scratch 6 300000 new 0.961 ood 0.916 old 0.165
+cut 6 290000 new 0.390 ood 0.311 old 0.406 A 0.391 B 0.390
+scratchcells 6 140000 new 0.864 ood 0.776 old 0.141 mute 0.392 A 0.594 B 0.627
+talk 6 300000 new 0.694 ood 0.619 old 0.321 cut 0.381 A 0.650 B 0.737
+scratchcells 6 150000 new 0.869 ood 0.781 old 0.133 mute 0.380 A 0.592 B 0.624
+cut 6 300000 new 0.390 ood 0.307 old 0.375 A 0.380 B 0.400
+scratchcells 6 160000 new 0.865 ood 0.771 old 0.135 mute 0.364 A 0.588 B 0.625
+scratchcells 6 170000 new 0.870 ood 0.771 old 0.131 mute 0.385 A 0.600 B 0.624
+scratchcells 6 180000 new 0.868 ood 0.781 old 0.129 mute 0.396 A 0.593 B 0.630
+scratchcells 6 190000 new 0.873 ood 0.787 old 0.118 mute 0.390 A 0.585 B 0.625
+scratchcells 6 200000 new 0.875 ood 0.782 old 0.138 mute 0.397 A 0.598 B 0.626
+scratchcells 6 210000 new 0.873 ood 0.781 old 0.134 mute 0.393 A 0.605 B 0.626
+scratchcells 6 220000 new 0.879 ood 0.785 old 0.134 mute 0.388 A 0.624 B 0.622
+scratchcells 6 230000 new 0.872 ood 0.789 old 0.138 mute 0.383 A 0.594 B 0.621
+scratchcells 6 240000 new 0.871 ood 0.781 old 0.152 mute 0.381 A 0.605 B 0.548
+scratchcells 6 250000 new 0.872 ood 0.781 old 0.125 mute 0.392 A 0.594 B 0.554
+scratchcells 6 260000 new 0.877 ood 0.787 old 0.133 mute 0.387 A 0.608 B 0.536
+scratchcells 6 270000 new 0.868 ood 0.787 old 0.137 mute 0.388 A 0.617 B 0.620
+scratchcells 6 280000 new 0.872 ood 0.784 old 0.146 mute 0.391 A 0.617 B 0.534
+scratchcells 6 290000 new 0.875 ood 0.788 old 0.124 mute 0.386 A 0.600 B 0.612
+scratchcells 6 300000 new 0.875 ood 0.787 old 0.116 mute 0.379 A 0.597 B 0.619

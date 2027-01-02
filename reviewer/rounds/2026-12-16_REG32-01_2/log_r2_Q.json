@@ -1,0 +1,859 @@
+{
+ "extra": [],
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   3.6
+  ],
+  "r1_reg32": [
+   true,
+   [],
+   9.0
+  ],
+  "author_read": [
+   true,
+   [],
+   0.5
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.5
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.3
+  ],
+  "r1_pilot": [
+   true,
+   [],
+   8.1
+  ]
+ },
+ "mutants": {
+  "Q01": {
+   "note": "«решает» — 6 из 10",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ граница «решает»: 5 из 10 — да, 4 из 10 — нет"
+     ],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q02": {
+   "note": "«решает» — больше 5",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ граница «решает»: 5 из 10 — да, 4 из 10 — нет"
+     ],
+     0.5
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q03": {
+   "note": "скорость: строго больше 0,9",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ «решает» — М1 ≥ 5 из 10 (reg 6 — да, base 0 — нет); скорость — первая точка кривой с длиной 7 ≥ 0,9"
+     ],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ]
+   }
+  },
+  "Q04": {
+   "note": "скорость: без первой точки",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ «решает» — М1 ≥ 5 из 10 (reg 6 — да, base 0 — нет); скорость — первая точка кривой с длиной 7 ≥ 0,9"
+     ],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q05": {
+   "note": "скорость по длине 5",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ «решает» — М1 ≥ 5 из 10 (reg 6 — да, base 0 — нет); скорость — первая точка кривой с длиной 7 ≥ 0,9"
+     ],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ]
+   }
+  },
+  "Q06": {
+   "note": "EPS 0,01",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ «решает» — М1 ≥ 5 из 10 (reg 6 — да, base 0 — нет); скорость — первая точка кривой с длиной 7 ≥ 0,9"
+     ],
+     0.7
+    ],
+    "r1_read": [
+     false,
+     [
+      "✗ 3 растут в конце: 5 из 10 (хвост 0,03 у чётных, 0,01 у нечётных)",
+      "✗ 3б рост ровно 0,02 (во float — ровно 0,02) — «растёт» (README: обрыв, если ≥ 0,02)"
+     ],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q07": {
+   "note": "EPS 0",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     false,
+     [],
+     0.6
+    ]
+   }
+  },
+  "Q08": {
+   "note": "разные зёрна не останавливают",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ разные зёрна мерных наборов останавливают сводку"
+     ],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q09": {
+   "note": "сводка пишет зерно пилота всегда",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q10": {
+   "note": "зерно по умолчанию 0 (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ]
+   }
+  },
+  "Q11": {
+   "note": "пара thinkpre − base (между машинами)",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     false,
+     [
+      "✗ 5 пары: все пары README §3 и regshuf − base"
+     ],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q12": {
+   "note": "пара endmark − think (знак)",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ пары заданий C и endmark: reg1 − base3 (только reg1 3), endmark − base2, think − endmark (только think 8, только endmark 1); base3 − base"
+     ],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ]
+   }
+  },
+  "Q13": {
+   "note": "пара regb1 − base (между машинами)",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ пары заданий C и endmark: reg1 − base3 (только reg1 3), endmark − base2, think − endmark (только think 8, только endmark 1); base3 − base"
+     ],
+     0.5
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q14": {
+   "note": "нет пары regshuf1 − base3",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ пары заданий C и endmark: reg1 − base3 (только reg1 3), endmark − base2, think − endmark (только think 8, только endmark 1); base3 − base"
+     ],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ]
+   }
+  },
+  "Q15": {
+   "note": "пара reg1 − regshuf (между машинами)",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ пары заданий C и endmark: reg1 − base3 (только reg1 3), endmark − base2, think − endmark (только think 8, только endmark 1); base3 − base"
+     ],
+     0.5
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q16": {
+   "note": "в списке ветвей нет regb1",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ все 12 ветвей в сводке (литералы README §3), endmark решил 1"
+     ],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q17": {
+   "note": "h_{T−1}: частый класс вместо точности",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ сводка: пробник h_T−1 — среднее probe_prev (a3 0,6345; b 0,209), самообман — среднее self на длинах 4, 7, 10 (0,0049; 0,0079; 0,0109); у ветвей без полей — нет"
+     ],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ]
+   }
+  },
+  "Q18": {
+   "note": "ключи h_{T−1} из пробника h_T (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q19": {
+   "note": "h_{T−1}: наличие по первому сиду",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q20": {
+   "note": "самообман на 4, 7, 13",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ сводка: пробник h_T−1 — среднее probe_prev (a3 0,6345; b 0,209), самообман — среднее self на длинах 4, 7, 10 (0,0049; 0,0079; 0,0109); у ветвей без полей — нет"
+     ],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q21": {
+   "note": "самообман = уверенность",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ сводка: пробник h_T−1 — среднее probe_prev (a3 0,6345; b 0,209), самообман — среднее self на длинах 4, 7, 10 (0,0049; 0,0079; 0,0109); у ветвей без полей — нет"
+     ],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q22": {
+   "note": "самообман — медиана по сидам",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q23": {
+   "note": "h_{T−1} — медиана по сидам",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q24": {
+   "note": "рост: GROW + EPS",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     false,
+     [
+      "✗ 3б рост ровно 0,02 (во float — ровно 0,02) — «растёт» (README: обрыв, если ≥ 0,02)"
+     ],
+     0.7
+    ],
+    "r1_boundary": [
+     false,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q25": {
+   "note": "решён с EPS (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ]
+   }
+  },
+  "Q26": {
+   "note": "бит в бит — только длина 7",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ повтор base между машинами: base2 − base — бит в бит 5 сидов из 10 (у 95, 96 та же длина 7, другая 5), у прочих пар — 0"
+     ],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q27": {
+   "note": "только второй — оба решили",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ М1 парно, когда решают обе: regb − reg — только regb 4 (сиды 96–99), только reg 0",
+      "✗ пары заданий C и endmark: reg1 − base3 (только reg1 3), endmark − base2, think − endmark (только think 8, только endmark 1); base3 − base"
+     ],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q28": {
+   "note": "пары от 3 общих сидов",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q29": {
+   "note": "скорость только у решённых сидов (список короче)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q30": {
+   "note": "хвост 20 %",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ плато: прирост за последние 25 % шагов (0,7 − 0,575)"
+     ],
+     0.5
+    ],
+    "r1_read": [
+     false,
+     [
+      "✗ 3б рост ровно 0,02 (во float — ровно 0,02) — «растёт» (README: обрыв, если ≥ 0,02)"
+     ],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q31": {
+   "note": "рост ≥ 0,03",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_read": [
+     false,
+     [
+      "✗ 3б рост ровно 0,02 (во float — ровно 0,02) — «растёт» (README: обрыв, если ≥ 0,02)"
+     ],
+     0.6
+    ],
+    "r1_boundary": [
+     false,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q32": {
+   "note": "М3 = М2",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1"
+     ],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q33": {
+   "note": "λ в сводке — только первое",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q34": {
+   "note": "текст: h_{T−1} печатает h_T",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q35": {
+   "note": "текст: самообман без длины 10",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  }
+ }
+}

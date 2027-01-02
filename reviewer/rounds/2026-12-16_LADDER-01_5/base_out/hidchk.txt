@@ -1,0 +1,9 @@
+OK  good: годен True (без --len10), True (с --len10)  [True, True; κ задачи 0.123, κ пары 0.056]
+OK  dup_task: годен False (без --len10), False (с --len10)  [False, False; κ задачи 1.0, κ пары 0.056]
+OK  near_task: годен False (без --len10), False (с --len10)  [False, False; κ задачи 0.966, κ пары 0.056]
+OK  near_pair: годен False (без --len10), False (с --len10)  [False, False; κ задачи 0.123, κ пары 0.962]
+OK  const: годен False (без --len10), False (с --len10)  [False, False; κ задачи 0.123, κ пары 0.056]
+OK  len10: годен True (без --len10), False (с --len10)  [True, False; κ задачи 0.123, κ пары 0.056]
+OK  κ совпадений: одинаковые — 1; две константы — 1; всегда разные при двух равновероятных ответах — −1  [(1.0, 1.0, -1.0)]
+ИТОГ: всё прошло
+rc=0 time=5.6

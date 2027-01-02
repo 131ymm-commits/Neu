@@ -1,0 +1,67 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/__config__.py:155: UserWarning: Install `pyyaml` for better output
+  warnings.warn("Install `pyyaml` for better output", stacklevel=1)
+numpy 2.5.5 python 3.13.18
+{
+  "Compilers": {
+    "c": {
+      "name": "gcc",
+      "linker": "ld.bfd",
+      "version": "14.2.1",
+      "commands": "cc"
+    },
+    "cython": {
+      "name": "cython",
+      "linker": "cython",
+      "version": "3.3.1",
+      "commands": "cython"
+    },
+    "c++": {
+      "name": "gcc",
+      "linker": "ld.bfd",
+      "version": "14.2.1",
+      "commands": "c++"
+    }
+  },
+  "Machine Information": {
+    "host": {
+      "cpu": "x86_64",
+      "family": "x86_64",
+      "endian": "little",
+      "system": "linux"
+    },
+    "build": {
+      "cpu": "x86_64",
+      "family": "x86_64",
+      "endian": "little",
+      "system": "linux"
+    }
+  },
+  "Build Dependencies": {
+    "blas": {
+revision 4529a0fa4672511a4234d57271f12a8f711d59b7
+nproc 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+numpy 2.5.5
+m=  8 lsb none count t13 сид 10: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 120 с, всего 120 с
+m=  8 lsb none count t13 сид 11: 10 цифр 1.000 20 цифр 0.000 (уровень 0.133) 120 с, всего 120 с
+m=  8 lsb none count t13 сид 11: 10 цифр 1.000 20 цифр 0.000 (уровень 0.133) 120 с, всего 120 с
+m=  8 lsb none count t13 сид 10: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 120 с, всего 120 с
+m=  8 lsb none count t13 сид 12: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 120 с, всего 240 с
+m=  8 lsb none count t13 сид 12: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 120 с, всего 240 с
+m=  8 lsb none count t13 сид 13: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 120 с, всего 240 с
+m=  8 lsb none count t13 сид 13: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 120 с, всего 240 с
+m=  8 lsb none count t13 сид 14: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 75 с, всего 315 с
+m=  8 lsb none count t13 сид 14: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 75 с, всего 315 с
+m=  8 lsb none count t13 сид 12: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 131 с, всего 131 с
+m=  8 lsb none count t13 сид 13: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 131 с, всего 131 с
+m=  8 lsb none count t13 сид 11: 10 цифр 1.000 20 цифр 0.000 (уровень 0.133) 131 с, всего 131 с
+m=  8 lsb none count t13 сид 10: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 138 с, всего 138 с
+m=  8 lsb none count t13 сид 14: 10 цифр 1.000 20 цифр 1.000 (уровень 0.133) 84 с, всего 215 с
+10 {'old=new': True, 'new=new_ckpt': True, 'old=archive_modlab4': False, 'new_ckpt=modlab6_repro': True, 'solved_17_28': {'archive_modlab4': False, 'modlab6_repro': True, 'old': True, 'new': True, 'new_ckpt': True}}
+11 {'old=new': True, 'new=new_ckpt': True, 'old=archive_modlab4': False, 'new_ckpt=modlab6_repro': True, 'solved_17_28': {'archive_modlab4': False, 'modlab6_repro': False, 'old': False, 'new': False, 'new_ckpt': False}}
+12 {'old=new': True, 'new=new_ckpt': True, 'old=archive_modlab4': False, 'new_ckpt=modlab6_repro': True, 'solved_17_28': {'archive_modlab4': True, 'modlab6_repro': True, 'old': True, 'new': True, 'new_ckpt': True}}
+13 {'old=new': True, 'new=new_ckpt': True, 'old=archive_modlab4': True, 'new_ckpt=modlab6_repro': True, 'solved_17_28': {'archive_modlab4': True, 'modlab6_repro': True, 'old': True, 'new': True, 'new_ckpt': True}}
+14 {'old=new': True, 'new=new_ckpt': True, 'old=archive_modlab4': False, 'new_ckpt=modlab6_repro': True, 'solved_17_28': {'archive_modlab4': False, 'modlab6_repro': True, 'old': True, 'new': True, 'new_ckpt': True}}

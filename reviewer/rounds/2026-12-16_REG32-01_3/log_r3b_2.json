@@ -1,0 +1,111 @@
+{
+ "extra": [
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_3/test_reg32_r3.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_3/test_reg32_read_r3.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_3/test_make_pilot_r3.py"
+ ],
+ "orig": {
+  "r1_pilot": [
+   true,
+   [],
+   9.4
+  ],
+  "r2_pilot": [
+   true,
+   [],
+   10.0
+  ],
+  "r3_pilot": [
+   true,
+   [],
+   0.8
+  ],
+  "author_read": [
+   true,
+   [],
+   0.9
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.5
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.4
+  ],
+  "r2_read": [
+   true,
+   [],
+   0.4
+  ],
+  "r3_read": [
+   true,
+   [],
+   2.7
+  ]
+ },
+ "mutants": {
+  "S06": {
+   "note": "λ: «расходятся» — по точкам М2, а не по интервалам (как до р2)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 4в λ: точки М2 reg − regshuf (0,02) и reg1 − regshuf1 (−0,02) разного знака, но оба интервала задевают 0 — не «расходятся»: λ по М1 (3 против 4) — λ 1 (второй заход р3, мой S06: до р2 «расходятся» решалось по точкам)"
+     ],
+     3.3
+    ]
+   }
+  },
+  "S11": {
+   "note": "сводка: stderr сводки выброшен (код тот же — ожидаю эквивалент по коду, хуже по следу)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     10.3
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     10.1
+    ],
+    "r3_pilot": [
+     false,
+     [
+      "✗ 1б причина падения сводки (её stderr) — в выводе задания, то есть в логе раннера (второй заход р3, мой S11)"
+     ],
+     0.8
+    ]
+   }
+  }
+ }
+}

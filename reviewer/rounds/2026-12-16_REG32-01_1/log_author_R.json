@@ -1,0 +1,441 @@
+{
+ "kind": "author",
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   1.8
+  ],
+  "author_read": [
+   true,
+   [],
+   0.2
+  ]
+ },
+ "mutants": {
+  "R01": {
+   "note": "порог решения 0,8",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "R02": {
+   "note": "хвост 30 %",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ плато: прирост за последние 25 % шагов (0,7 − 0,575)"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R03": {
+   "note": "порог роста 0,05",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R04": {
+   "note": "М2 без длины 7",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ М2 = среднее по длинам 4–7 (точность − угадывание)"
+     ],
+     0.3
+    ]
+   }
+  },
+  "R05": {
+   "note": "М3 на длине 13",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R06": {
+   "note": "решён: > вместо ≥",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ М1: решённые считаются по порогу 0,9 на длине 7",
+      "✗ М1 парно, когда решают обе: regb − reg — только regb 4 (сиды 96–99), только reg 0"
+     ],
+     0.3
+    ]
+   }
+  },
+  "R07": {
+   "note": "точка отсчёта хвоста: <",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ плато: прирост за последние 25 % шагов (0,7 − 0,575)"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R08": {
+   "note": "отсчёт хвоста от первой точки",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ плато: прирост за последние 25 % шагов (0,7 − 0,575)"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R09": {
+   "note": "повтор жизни молча заменяет",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R12": {
+   "note": "доля решённых из 10 всегда",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R13": {
+   "note": "ст. откл. М2 с ddof 0",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R14": {
+   "note": "М2 — медиана",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R15": {
+   "note": "М3 = М2",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R16": {
+   "note": "растёт: > вместо ≥",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R17": {
+   "note": "пробник — частый класс",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R18": {
+   "note": "головы — только первый сид",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R19": {
+   "note": "время — минимум",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R21": {
+   "note": "парный план: or",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ нарушение парного плана останавливает сводку"
+     ],
+     0.3
+    ]
+   }
+  },
+  "R22": {
+   "note": "парный план без init_hash",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "R23": {
+   "note": "знак пары М2",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ парная разность reg − base = парный t по сидам",
+      "✗ повтор base между машинами: base2 − base — бит в бит 5 сидов из 10 (у 95, 96 та же длина 7, другая 5), у прочих пар — 0"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R24": {
+   "note": "знак пары М3",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R25": {
+   "note": "только первый = решил первый",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ М1 парно, когда решают обе: regb − reg — только regb 4 (сиды 96–99), только reg 0"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R27": {
+   "note": "бит в бит только по длине 7",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ повтор base между машинами: base2 − base — бит в бит 5 сидов из 10 (у 95, 96 та же длина 7, другая 5), у прочих пар — 0"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R28": {
+   "note": "нет пары regshuf − base",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R29": {
+   "note": "знак пары think − thinkpre",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "KeyError: 'think−thinkpre'"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R30": {
+   "note": "base2 нет в списке ветвей",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R32": {
+   "note": "λ с нулями",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ λ голов — только у ветвей с головами: [0,3]"
+     ],
+     0.3
+    ]
+   }
+  },
+  "R33": {
+   "note": "сводка без первой папки",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R35": {
+   "note": "хвост до предпоследней точки",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ плато: прирост за последние 25 % шагов (0,7 − 0,575)"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R39": {
+   "note": "М2: угадывание длины 7 на всех длинах",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R40": {
+   "note": "М3: угадывание длины 7",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R41": {
+   "note": "угадывание 7 из длины 10",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ]
+   }
+  },
+  "R42": {
+   "note": "пары только при 10 общих сидах",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "KeyError: 'reg−regshuf'"
+     ],
+     0.2
+    ]
+   }
+  }
+ }
+}

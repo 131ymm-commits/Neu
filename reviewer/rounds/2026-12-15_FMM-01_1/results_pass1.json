@@ -1,0 +1,1763 @@
+{
+ "rows": [
+  {
+   "id": "S01",
+   "file": "scheme.py",
+   "what": "тензор: индекс c транспонирован (как у KM c_{k,i})",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_int strassen",
+    "check_z2 std234",
+    "check_z2 std345",
+    "check_z2 std444",
+    "check_z2 strassen",
+    "check_z2 z23"
+   ],
+   "n_diff": 17,
+   "mine_fails": []
+  },
+  {
+   "id": "S02",
+   "file": "scheme.py",
+   "what": "тензор без последнего k",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_int strassen",
+    "check_z2 std234",
+    "check_z2 std345",
+    "check_z2 std444",
+    "check_z2 strassen",
+    "check_z2 z23"
+   ],
+   "n_diff": 18,
+   "mine_fails": []
+  },
+  {
+   "id": "S03",
+   "file": "scheme.py",
+   "what": "школьная схема: c транспонирован",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_z2 std234",
+    "check_z2 std345",
+    "check_z2 std444",
+    "check_z2_random std234",
+    "check_z2_random std345",
+    "check_z2_random std444"
+   ],
+   "n_diff": 8,
+   "mine_fails": []
+  },
+  {
+   "id": "S04",
+   "file": "scheme.py",
+   "what": "bits: старший бит отброшен",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "apply_z2 z23",
+    "check_z2 std234",
+    "check_z2 std345",
+    "check_z2 std444",
+    "check_z2 strassen",
+    "check_z2 z23"
+   ],
+   "n_diff": 37,
+   "mine_fails": []
+  },
+  {
+   "id": "S05",
+   "file": "scheme.py",
+   "what": "тензор над Z2 без mod 2",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_z2 strassen",
+    "check_z2 z23",
+    "check_z2 z23_highbit",
+    "check_z2 z24",
+    "report bad_best",
+    "report bad_cur"
+   ],
+   "n_diff": 14,
+   "mine_fails": []
+  },
+  {
+   "id": "S06",
+   "file": "scheme.py",
+   "what": "пустая схема даёт тензор умножения",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "check_z2 empty"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A9. правда: знак над Z, пустая схема, настоящие схемы и их о"
+   ]
+  },
+  {
+   "id": "S07",
+   "file": "scheme.py",
+   "what": "способ 1 сверяет только срез x = 0",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_z2 bit_a",
+    "check_z2 z23_bad0",
+    "check_z2 z23_bad1",
+    "check_z2 z23_bad5",
+    "report cur_short"
+   ],
+   "n_diff": 5,
+   "mine_fails": []
+  },
+  {
+   "id": "S08",
+   "file": "scheme.py",
+   "what": "способ 1: лишние тройки не видны",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_z2 bit_a",
+    "check_z2 z23_bad0",
+    "check_z2 z23_bad1",
+    "check_z2 z23_bad2",
+    "check_z2 z23_bad3",
+    "check_z2 z23_bad4"
+   ],
+   "n_diff": 8,
+   "mine_fails": []
+  },
+  {
+   "id": "S09",
+   "file": "scheme.py",
+   "what": "способ 2 без mod 2 при сборке C",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "apply_z2 z23",
+    "check_z2_random std234",
+    "check_z2_random std345",
+    "check_z2_random std444",
+    "check_z2_random strassen",
+    "check_z2_random z23"
+   ],
+   "n_diff": 17,
+   "mine_fails": []
+  },
+  {
+   "id": "S10",
+   "file": "scheme.py",
+   "what": "способ 2: mod 3 вместо mod 2 у левого множителя",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "apply_z2 z23",
+    "check_z2_random z23",
+    "check_z2_random z23_highbit",
+    "check_z2_random z24",
+    "report bad_best",
+    "report bad_cur"
+   ],
+   "n_diff": 13,
+   "mine_fails": []
+  },
+  {
+   "id": "S11",
+   "file": "scheme.py",
+   "what": "способ 2: одна пара матриц",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_z2_random bit_a",
+    "check_z2_random bit_c",
+    "check_z2_random drop",
+    "check_z2_random dup",
+    "check_z2_random empty",
+    "check_z2_random swapc"
+   ],
+   "n_diff": 14,
+   "mine_fails": []
+  },
+  {
+   "id": "S12",
+   "file": "scheme.py",
+   "what": "способ 2: A из одних единиц",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_z2_random bit_c",
+    "check_z2_random drop",
+    "check_z2_random dup",
+    "check_z2_random swapc",
+    "check_z2_random z23_bad0",
+    "check_z2_random z23_bad1"
+   ],
+   "n_diff": 12,
+   "mine_fails": []
+  },
+  {
+   "id": "S13",
+   "file": "scheme.py",
+   "what": "способ 2 сверяет только первую строку C",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "check_z2_random z23_bad0",
+    "check_z2_random z23_bad1",
+    "check_z2_random z23_bad2",
+    "check_z2_random z23_bad5",
+    "report bad_best",
+    "report bad_cur"
+   ],
+   "n_diff": 7,
+   "mine_fails": [
+    "A9. правда: знак над Z, пустая схема, настоящие схемы и их о"
+   ]
+  },
+  {
+   "id": "S14",
+   "file": "scheme.py",
+   "what": "над Z: U по модулю 2",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_int strassen"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "S15",
+   "file": "scheme.py",
+   "what": "над Z сверка по модулю 2",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "check_int sign"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A9. правда: знак над Z, пустая схема, настоящие схемы и их о"
+   ]
+  },
+  {
+   "id": "S16",
+   "file": "scheme.py",
+   "what": "to_z2: любой ненулевой коэффициент — бит",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "to_z2 coef2"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "S17",
+   "file": "scheme.py",
+   "what": "Штрассен: знак в U",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_int strassen"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "S18",
+   "file": "scheme.py",
+   "what": "способ 2: B транспонирована",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "apply_z2 z23",
+    "check_z2_random std234",
+    "check_z2_random std345",
+    "check_z2_random std444",
+    "check_z2_random strassen",
+    "check_z2_random z23"
+   ],
+   "n_diff": 17,
+   "mine_fails": []
+  },
+  {
+   "id": "S19",
+   "file": "scheme.py",
+   "what": "тензор: ширина c = m·p",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "check_z2 std234",
+    "check_z2 std345",
+    "report pool"
+   ],
+   "n_diff": 3,
+   "mine_fails": []
+  },
+  {
+   "id": "V01",
+   "file": "verify.py",
+   "what": "ok без текущей схемы",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report bad_cur",
+    "report cur_short"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A8. verify.py: копия — ok; порча лучшей или текущей схемы — "
+   ]
+  },
+  {
+   "id": "V02",
+   "file": "verify.py",
+   "what": "ok: «или» у лучшей",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "V03",
+   "file": "verify.py",
+   "what": "ok без сверки ранга со сводкой",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "V04",
+   "file": "verify.py",
+   "what": "второй способ подменён первым",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "V05",
+   "file": "verify.py",
+   "what": "текущая схема не проверяется",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report bad_best",
+    "report bad_cur",
+    "report cur_short"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A3. flip 234 9 100000 500 3 0 0: верна, несводима, трасса, о",
+    "A8. verify.py: копия — ok; порча лучшей или текущей схемы — "
+   ]
+  },
+  {
+   "id": "V06",
+   "file": "verify.py",
+   "what": "лучшая без последнего слагаемого",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report bad_best",
+    "report bad_cur",
+    "report cur_short",
+    "report exact",
+    "report lie_B",
+    "report plus"
+   ],
+   "n_diff": 9,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "V07",
+   "file": "verify.py",
+   "what": "трасса: столбцы переставлены",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report bad_best",
+    "report bad_cur",
+    "report cur_short",
+    "report exact",
+    "report lie_B",
+    "report plus"
+   ],
+   "n_diff": 8,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "V08",
+   "file": "verify.py",
+   "what": "строки P пула не пропускаются",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report pool"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "V09",
+   "file": "verify.py",
+   "what": "текущая без последнего слагаемого",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report bad_best",
+    "report bad_cur",
+    "report cur_short",
+    "report exact",
+    "report lie_B",
+    "report plus"
+   ],
+   "n_diff": 9,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "V10",
+   "file": "verify.py",
+   "what": "сводка: plus и reverts переставлены",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report plus"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A3. flip 333 6 200000 2000 2 0 0: верна, несводима, трасса, ",
+    "A3. flip 234 9 100000 500 3 0 0: верна, несводима, трасса, о"
+   ]
+  },
+  {
+   "id": "V11",
+   "file": "verify.py",
+   "what": "best_scheme — текущая схема",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report bad_best",
+    "report bad_cur",
+    "report cur_short",
+    "report exact",
+    "report lie_B",
+    "report plus"
+   ],
+   "n_diff": 8,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "V12",
+   "file": "verify.py",
+   "what": "первый файл не проверяется",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "verify main 2 files"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A8в. verify.py как программа: оба файла в json, оба ok"
+   ]
+  },
+  {
+   "id": "V13",
+   "file": "verify.py",
+   "what": "второй способ на одной паре матриц",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "report bad_best",
+    "report cur_short"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "V14",
+   "file": "verify.py",
+   "what": "первый способ подменён вторым",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "H01",
+   "file": "flipcore.h",
+   "what": "rotl испорчен",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": []
+  },
+  {
+   "id": "H02",
+   "file": "flipcore.h",
+   "what": "xoshiro: без ·9",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": []
+  },
+  {
+   "id": "H03",
+   "file": "flipcore.h",
+   "what": "xoshiro: сдвиг 44",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": []
+  },
+  {
+   "id": "H04",
+   "file": "flipcore.h",
+   "what": "splitmix: сдвиг 26",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": []
+  },
+  {
+   "id": "H05",
+   "file": "flipcore.h",
+   "what": "rndn никогда не даёт n−1",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. pool 233 1 100000 5 15 2: верна, несводима, трасса, оста",
+    "A3. pool 333 2 200000 5 24 2: верна, несводима, трасса, оста",
+    "A4. сила: 3×3 за 2·10⁵ flip — все ≤ 25 и хотя бы один 23; 4×",
+    "A7. старт из файла: первая строка B — 23, итог верен и несво"
+   ]
+  },
+  {
+   "id": "H06",
+   "file": "flipcore.h",
+   "what": "del: c берётся из b",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5",
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H07",
+   "file": "flipcore.h",
+   "what": "Гаусс: опорная строка не запоминается",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 14,
+   "mine_fails": [
+    "A7. старт из файла: первая строка B — 23, итог верен и несво"
+   ]
+  },
+  {
+   "id": "H08",
+   "file": "flipcore.h",
+   "what": "Гаусс: сочетание не ведётся",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5",
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H09",
+   "file": "flipcore.h",
+   "what": "выбывает слагаемое 0, а не последнее",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5",
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 234 5 100000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 8 200000 1000000 0 23 0: верна, несводима, трас"
+   ]
+  },
+  {
+   "id": "H10",
+   "file": "flipcore.h",
+   "what": "опорный бит — младший (кандидат в эквивалентные)",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "H11",
+   "file": "flipcore.h",
+   "what": "группы из двух не сводятся",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0",
+    "flip 333 3 200000 1000000 0 0 0"
+   ],
+   "n_diff": 13,
+   "mine_fails": []
+  },
+  {
+   "id": "H12",
+   "file": "flipcore.h",
+   "what": "сведение не смотрит позицию 2",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0",
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 4,
+   "mine_fails": []
+  },
+  {
+   "id": "H13",
+   "file": "flipcore.h",
+   "what": "сведение правит не тот множитель",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5",
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H14",
+   "file": "flipcore.h",
+   "what": "сведение правит всю группу",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 13,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 234 5 100000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H15",
+   "file": "flipcore.h",
+   "what": "счётчик сведений",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 13,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H16",
+   "file": "flipcore.h",
+   "what": "группа обрезана до 4",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 444 1 300000 1000000 0 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "H17",
+   "file": "flipcore.h",
+   "what": "нулевой c не выбрасывается",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "H18",
+   "file": "flipcore.h",
+   "what": "полное сведение без групп по c",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 11,
+   "mine_fails": []
+  },
+  {
+   "id": "H19",
+   "file": "flipcore.h",
+   "what": "быстрая проверка не смотрит группы i",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 14,
+   "mine_fails": []
+  },
+  {
+   "id": "H20",
+   "file": "flipcore.h",
+   "what": "быстрая проверка не смотрит группы j",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 12,
+   "mine_fails": []
+  },
+  {
+   "id": "H21",
+   "file": "flipcore.h",
+   "what": "быстрая проверка без позиции c",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 11,
+   "mine_fails": []
+  },
+  {
+   "id": "H22",
+   "file": "flipcore.h",
+   "what": "полное сведение после каждого flip (кандидат в эквивалентные)",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "H23",
+   "file": "flipcore.h",
+   "what": "flip слагаемого с самим собой",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5",
+    "A6",
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0"
+   ],
+   "n_diff": 17,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H24",
+   "file": "flipcore.h",
+   "what": "партнёр всегда первый",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": []
+  },
+  {
+   "id": "H25",
+   "file": "flipcore.h",
+   "what": "одна роль flip",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A7. старт из файла: первая строка B — 23, итог верен и несво"
+   ]
+  },
+  {
+   "id": "H26",
+   "file": "flipcore.h",
+   "what": "flip по c: o1 = o2",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H27",
+   "file": "flipcore.h",
+   "what": "flip: не тот множитель",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5",
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0"
+   ],
+   "n_diff": 16,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H28",
+   "file": "flipcore.h",
+   "what": "после flip нет сведения",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 14,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H29",
+   "file": "flipcore.h",
+   "what": "flip никогда по c",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. pool 233 1 100000 5 15 2: верна, несводима, трасса, оста",
+    "A3. pool 333 2 200000 5 24 2: верна, несводима, трасса, оста",
+    "A4. сила: 3×3 за 2·10⁵ flip — все ≤ 25 и хотя бы один 23; 4×",
+    "A7. старт из файла: первая строка B — 23, итог верен и несво"
+   ]
+  },
+  {
+   "id": "H30",
+   "file": "flipcore.h",
+   "what": "плюс: пара может делить c",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "H31",
+   "file": "flipcore.h",
+   "what": "плюс: алгебра",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A3. flip 333 6 200000 2000 2 0 0: верна, несводима, трасса, ",
+    "A3. flip 234 9 100000 500 3 0 0: верна, несводима, трасса, о"
+   ]
+  },
+  {
+   "id": "H32",
+   "file": "flipcore.h",
+   "what": "плюс: три роли из шести",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "H33",
+   "file": "flipcore.h",
+   "what": "плюс без сведения",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "H34",
+   "file": "flipcore.h",
+   "what": "плюс: одна попытка пары",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "H35",
+   "file": "flipcore.h",
+   "what": "плюс: третье слагаемое без ai",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A3. flip 333 6 200000 2000 2 0 0: верна, несводима, трасса, ",
+    "A3. flip 234 9 100000 500 3 0 0: верна, несводима, трасса, о"
+   ]
+  },
+  {
+   "id": "H36",
+   "file": "flipcore.h",
+   "what": "школьная схема на C: c транспонирован",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H37",
+   "file": "flipcore.h",
+   "what": "печать: b и c переставлены",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A6",
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0"
+   ],
+   "n_diff": 16,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "H38",
+   "file": "flipcore.h",
+   "what": "чтение: b и c переставлены",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A6",
+    "init23"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A6. изолированная схема без плюс-переходов: тупик, 0 flip, р",
+    "A7. старт из файла: первая строка B — 23, итог верен и несво"
+   ]
+  },
+  {
+   "id": "F01",
+   "file": "flip.c",
+   "what": "на один flip больше",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 12,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "F02",
+   "file": "flip.c",
+   "what": "предел времени не работает",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A5. предел времени: flip и pool выходят и печатают сводку"
+   ]
+  },
+  {
+   "id": "F03",
+   "file": "flip.c",
+   "what": "сторож тупика 10³",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "A6"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "F04",
+   "file": "flip.c",
+   "what": "сторож не сбрасывается",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "F05",
+   "file": "flip.c",
+   "what": "счёт L не сбрасывается после сведения",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "F06",
+   "file": "flip.c",
+   "what": "L на единицу раньше",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "F07",
+   "file": "flip.c",
+   "what": "потолок плюс-переходов на 1 выше",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "F08",
+   "file": "flip.c",
+   "what": "возврат к лучшей и при R = BR",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "F09",
+   "file": "flip.c",
+   "what": "возврат без копии схемы",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "F10",
+   "file": "flip.c",
+   "what": "новый лучший не сбрасывает счёт L",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "F11",
+   "file": "flip.c",
+   "what": "строка B врёт о ранге",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 11,
+   "mine_fails": [
+    "A3. flip 333 1 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 2 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 3 200000 1000000 0 0 0: верна, несводима, трасс",
+    "A3. flip 333 4 200000 1000000 0 0 0: верна, несводима, трасс"
+   ]
+  },
+  {
+   "id": "F12",
+   "file": "flip.c",
+   "what": "не стоп на цели",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 333 8 200000 1000000 0 23 0"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A3. flip 333 8 200000 1000000 0 23 0: верна, несводима, трас"
+   ]
+  },
+  {
+   "id": "F13",
+   "file": "flip.c",
+   "what": "S — текущий ранг",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "нет json (сборка или падение)"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "F14",
+   "file": "flip.c",
+   "what": "лучшая печатается из текущей",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 12,
+   "mine_fails": [
+    "A3. flip 234 9 100000 500 3 0 0: верна, несводима, трасса, о"
+   ]
+  },
+  {
+   "id": "F15",
+   "file": "flip.c",
+   "what": "сид не используется",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 2 200000 1000000 0 0 0",
+    "flip 333 3 200000 1000000 0 0 0",
+    "flip 333 4 200000 1000000 0 0 0"
+   ],
+   "n_diff": 10,
+   "mine_fails": [
+    "A2. тот же сид — тот же вывод; другой сид — другой путь"
+   ]
+  },
+  {
+   "id": "F16",
+   "file": "flip.c",
+   "what": "начальная копия лучшей неполная",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A6",
+    "flip 345 7 100000 1000000 0 0 0",
+    "init23"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A3. flip 345 7 100000 1000000 0 0 0: верна, несводима, трасс",
+    "A6. изолированная схема без плюс-переходов: тупик, 0 flip, р",
+    "A7. старт из файла: первая строка B — 23, итог верен и несво"
+   ]
+  },
+  {
+   "id": "F17",
+   "file": "flip.c",
+   "what": "текущая печатается из лучшей",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 12,
+   "mine_fails": [
+    "A3. flip 234 9 100000 500 3 0 0: верна, несводима, трасса, о"
+   ]
+  },
+  {
+   "id": "P01",
+   "file": "pool.c",
+   "what": "старт всегда с первой схемы пула",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A3. pool 233 1 100000 5 15 2: верна, несводима, трасса, оста"
+   ]
+  },
+  {
+   "id": "P02",
+   "file": "pool.c",
+   "what": "блуждание не начинается",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A3. pool 233 1 100000 5 15 2: верна, несводима, трасса, оста",
+    "A3. pool 333 2 200000 5 24 2: верна, несводима, трасса, оста"
+   ]
+  },
+  {
+   "id": "P03",
+   "file": "pool.c",
+   "what": "пул смешивает уровни",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "P04",
+   "file": "pool.c",
+   "what": "строка B врёт о ранге",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A3. pool 233 1 100000 5 15 2: верна, несводима, трасса, оста",
+    "A3. pool 333 2 200000 5 24 2: верна, несводима, трасса, оста"
+   ]
+  },
+  {
+   "id": "P05",
+   "file": "pool.c",
+   "what": "«последняя» = первая схема пула",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "P06",
+   "file": "pool.c",
+   "what": "предел времени не работает",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A5. предел времени: flip и pool выходят и печатают сводку"
+   ]
+  },
+  {
+   "id": "P07",
+   "file": "pool.c",
+   "what": "место под схему на одно слагаемое меньше",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "P08",
+   "file": "pool.c",
+   "what": "пустой новый пул принимается",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "P09",
+   "file": "pool.c",
+   "what": "сид не используется",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "P10",
+   "file": "pool.c",
+   "what": "не стоп на цели",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "P11",
+   "file": "pool.c",
+   "what": "счётчик flip",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 2,
+   "mine_fails": []
+  },
+  {
+   "id": "Y01",
+   "file": "flip.py",
+   "what": "flip: алгебра",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "flip a",
+    "walk 222",
+    "walk 333"
+   ],
+   "n_diff": 3,
+   "mine_fails": []
+  },
+  {
+   "id": "Y02",
+   "file": "flip.py",
+   "what": "сведение без пары (b, c)",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "reduce bc"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "Y03",
+   "file": "flip.py",
+   "what": "сведение: = вместо ^=",
+   "alive_author": false,
+   "changed": true,
+   "killed_mine": null,
+   "diff": [
+    "reduce ab",
+    "reduce ac",
+    "reduce bc",
+    "walk 222"
+   ],
+   "n_diff": 4,
+   "mine_fails": []
+  },
+  {
+   "id": "Y04",
+   "file": "flip.py",
+   "what": "лучшая — последняя того же ранга",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "walk 333"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "Y05",
+   "file": "flip.py",
+   "what": "одна роль flip",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "walk 222"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "Y06",
+   "file": "flip.py",
+   "what": "нулевой c не выбрасывается",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "reduce zero_c"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  }
+ ],
+ "cpu_wall_s": 267.5
+}

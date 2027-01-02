@@ -1,0 +1,356 @@
+{
+ "K03": {
+  "alive_on_patch": false,
+  "fails": [
+   "P1 М4 в run(): совпадение знака −a(A) и B − A (своя зап"
+  ],
+  "sec": 4.9
+ },
+ "K10": {
+  "alive_on_patch": false,
+  "fails": [
+   "P5 квантили: q10 и q90 — np.quantile 0,1 и 0,9"
+  ],
+  "sec": 4.8
+ },
+ "K11": {
+  "alive_on_patch": false,
+  "fails": [
+   "P5 квантили: q10 и q90 — np.quantile 0,1 и 0,9"
+  ],
+  "sec": 4.8
+ },
+ "K13": {
+  "alive_on_patch": false,
+  "fails": [
+   "P6а М1 fixed и all_fixed — своя запись канона"
+  ],
+  "sec": 4.8
+ },
+ "K14": {
+  "alive_on_patch": false,
+  "fails": [
+   "P6а М1 fixed и all_fixed — своя запись канона"
+  ],
+  "sec": 4.7
+ },
+ "K27": {
+  "alive_on_patch": false,
+  "fails": [
+   "P7а cos: (1, 0) и (3, 4) → 0,6",
+   "P7б М5 all_fixed — косинус канонических сдвигов (своя з"
+  ],
+  "sec": 4.8
+ },
+ "K30": {
+  "alive_on_patch": false,
+  "fails": [
+   "P7б М5 all_fixed — косинус канонических сдвигов (своя з"
+  ],
+  "sec": 4.8
+ },
+ "K51": {
+  "alive_on_patch": false,
+  "fails": [
+   "P2 М8 в run(): CKA A и B на пробах пары (второй способ)",
+   "P8 acts: строк Σ T·n (все шаги), ответы — argmax вероят"
+  ],
+  "sec": 4.6
+ },
+ "K52": {
+  "alive_on_patch": false,
+  "fails": [
+   "P8 acts: строк Σ T·n (все шаги), ответы — argmax вероят"
+  ],
+  "sec": 4.7
+ },
+ "K55": {
+  "alive_on_patch": false,
+  "fails": [
+   "P9 accs: доля верных ответов (своя запись) — 0.0667"
+  ],
+  "sec": 4.8
+ },
+ "K57": {
+  "alive_on_patch": false,
+  "fails": [
+   "P10 trunc(D, 2): ранг 2, ‖D − T‖² = Σ_{i>2} σ²"
+  ],
+  "sec": 4.6
+ },
+ "K59": {
+  "alive_on_patch": false,
+  "fails": [
+   "P11 М3ф: держат обе группы; 0,0105 — не держит, ровно 0"
+  ],
+  "sec": 4.8
+ },
+ "K63": {
+  "alive_on_patch": false,
+  "fails": [
+   "P11 М3ф: держат обе группы; 0,0105 — не держит, ровно 0"
+  ],
+  "sec": 4.8
+ },
+ "K111": {
+  "alive_on_patch": false,
+  "fails": [
+   "P11 М3ф: держат обе группы; 0,0105 — не держит, ровно 0"
+  ],
+  "sec": 4.7
+ },
+ "K65": {
+  "alive_on_patch": false,
+  "fails": [
+   "P12а ст. откл. 5e-6 — живой (ρ ≈ 1 с источником), 5e-7 ",
+   "P12б ρ нейрона с собой = 1 (знаменатель и числитель с о"
+  ],
+  "sec": 4.8
+ },
+ "K66": {
+  "alive_on_patch": false,
+  "fails": [
+   "P12а ст. откл. 5e-6 — живой (ρ ≈ 1 с источником), 5e-7 "
+  ],
+  "sec": 4.8
+ },
+ "K68": {
+  "alive_on_patch": false,
+  "fails": [
+   "P12б ρ нейрона с собой = 1 (знаменатель и числитель с о",
+   "P13а М8: ρ нейрона с собой со знаком (−1 у перевёрнутог",
+   "P19 sv_head — 5 верхних σ; |ρ| тождественной пары ≥ 0 ("
+  ],
+  "sec": 4.7
+ },
+ "K71": {
+  "alive_on_patch": false,
+  "fails": [
+   "P13а М8: ρ нейрона с собой со знаком (−1 у перевёрнутог"
+  ],
+  "sec": 4.9
+ },
+ "K72": {
+  "alive_on_patch": false,
+  "fails": [
+   "P14 М8: живые пары по сопоставлению (3, тождественных 1"
+  ],
+  "sec": 4.9
+ },
+ "K74": {
+  "alive_on_patch": false,
+  "fails": [
+   "P13б М8: |ρ| пары — по сопоставлению (переставленная ко"
+  ],
+  "sec": 5.0
+ },
+ "K75": {
+  "alive_on_patch": false,
+  "fails": [
+   "P14 М8: живые пары по сопоставлению (3, тождественных 1"
+  ],
+  "sec": 4.9
+ },
+ "K76": {
+  "alive_on_patch": false,
+  "fails": [
+   "P15а М9: тождество и |ρ| пары по блокам (блок 4–7 перес"
+  ],
+  "sec": 4.8
+ },
+ "K77": {
+  "alive_on_patch": false,
+  "fails": [
+   "P15а М9: тождество и |ρ| пары по блокам (блок 4–7 перес"
+  ],
+  "sec": 4.8
+ },
+ "K78": {
+  "alive_on_patch": false,
+  "fails": [
+   "P15б М9: совпадение ответов — доля (0,8), CKA малыш–бли"
+  ],
+  "sec": 4.8
+ },
+ "K80": {
+  "alive_on_patch": false,
+  "fails": [
+   "P15б М9: совпадение ответов — доля (0,8), CKA малыш–бли"
+  ],
+  "sec": 4.8
+ },
+ "K81": {
+  "alive_on_patch": false,
+  "fails": [
+   "P15в М9: знак пары с постоянным нейроном — +1"
+  ],
+  "sec": 4.9
+ },
+ "K82": {
+  "alive_on_patch": false,
+  "fails": [
+   "P15б М9: совпадение ответов — доля (0,8), CKA малыш–бли"
+  ],
+  "sec": 4.9
+ },
+ "K84": {
+  "alive_on_patch": false,
+  "fails": [
+   "P16 М10: aligned_fixed и fixed_noperm — канонические ра"
+  ],
+  "sec": 5.2
+ },
+ "K85": {
+  "alive_on_patch": false,
+  "fails": [
+   "P16 М10: aligned_fixed и fixed_noperm — канонические ра"
+  ],
+  "sec": 5.1
+ },
+ "K86": {
+  "alive_on_patch": false,
+  "fails": [
+   "P17 необученная: GRU(default_rng(seed)), входы — первые"
+  ],
+  "sec": 4.9
+ },
+ "K108": {
+  "alive_on_patch": false,
+  "fails": [
+   "P13в М8: доля ρ ≥ 0,9 — нейрон с ρ = 0,895 не входит"
+  ],
+  "sec": 5.0
+ },
+ "K93": {
+  "alive_on_patch": false,
+  "fails": [
+   "P4 М3ф в run(): первый аргумент — общий блок A (малыш и"
+  ],
+  "sec": 5.1
+ },
+ "K94": {
+  "alive_on_patch": false,
+  "fails": [
+   "P3б М10 в run(): сырое ‖близнец − малыш‖/‖малыш‖ по фай",
+   "P3в М10 в run(): выравнивание перестановкой и знаками М"
+  ],
+  "sec": 5.2
+ },
+ "K95": {
+  "alive_on_patch": false,
+  "fails": [
+   "P3а М7: нормы близнеца — его собственные"
+  ],
+  "sec": 5.1
+ },
+ "K96": {
+  "alive_on_patch": false,
+  "fails": [
+   "P2 М8 в run(): CKA A и B на пробах пары (второй способ)"
+  ],
+  "sec": 5.1
+ },
+ "K104": {
+  "alive_on_patch": false,
+  "fails": [
+   "P18 main(): школа с NOAH_SUBJ=1 читается (коды до 34), "
+  ],
+  "sec": 3.9
+ },
+ "K105": {
+  "alive_on_patch": false,
+  "fails": [
+   "P18 main(): школа с NOAH_SUBJ=1 читается (коды до 34), "
+  ],
+  "sec": 4.1
+ },
+ "K114": {
+  "alive_on_patch": false,
+  "fails": [
+   "P17 необученная: GRU(default_rng(seed)), входы — первые"
+  ],
+  "sec": 5.5
+ },
+ "S22": {
+  "alive_on_patch": false,
+  "fails": [
+   "P6а М1 fixed и all_fixed — своя запись канона",
+   "P6б gauge_fix — канон с нулевыми средними блоков (0–9, ",
+   "P7б М5 all_fixed — косинус канонических сдвигов (своя з",
+   "P16 М10: aligned_fixed и fixed_noperm — канонические ра"
+  ],
+  "sec": 5.7
+ },
+ "S14": {
+  "alive_on_patch": false,
+  "fails": [
+   "P6а М1 fixed и all_fixed — своя запись канона",
+   "P6б gauge_fix — канон с нулевыми средними блоков (0–9, ",
+   "P7б М5 all_fixed — косинус канонических сдвигов (своя з",
+   "P16 М10: aligned_fixed и fixed_noperm — канонические ра"
+  ],
+  "sec": 5.3
+ },
+ "X01": {
+  "alive_on_patch": false,
+  "fails": [
+   "P3в М10 в run(): выравнивание перестановкой и знаками М"
+  ],
+  "sec": 4.8
+ },
+ "X02": {
+  "alive_on_patch": false,
+  "fails": [
+   "P3г блоки роста — только внутри H (у пары 12 → 16 один "
+  ],
+  "sec": 5.1
+ },
+ "X03": {
+  "alive_on_patch": false,
+  "fails": [
+   "P3г блоки роста — только внутри H (у пары 12 → 16 один "
+  ],
+  "sec": 5.0
+ },
+ "X04": {
+  "alive_on_patch": false,
+  "fails": [
+   "P19 sv_head — 5 верхних σ; |ρ| тождественной пары ≥ 0 ("
+  ],
+  "sec": 5.1
+ },
+ "X05": {
+  "alive_on_patch": false,
+  "fails": [
+   "P19 sv_head — 5 верхних σ; |ρ| тождественной пары ≥ 0 ("
+  ],
+  "sec": 4.9
+ },
+ "X06": {
+  "alive_on_patch": false,
+  "fails": [
+   "P19 sv_head — 5 верхних σ; |ρ| тождественной пары ≥ 0 ("
+  ],
+  "sec": 5.3
+ },
+ "K06": {
+  "alive_on_patch": true,
+  "fails": [],
+  "sec": 5.8
+ },
+ "K43": {
+  "alive_on_patch": true,
+  "fails": [],
+  "sec": 5.6
+ },
+ "K56": {
+  "alive_on_patch": true,
+  "fails": [],
+  "sec": 5.5
+ },
+ "S19": {
+  "alive_on_patch": true,
+  "fails": [],
+  "sec": 5.5
+ }
+}

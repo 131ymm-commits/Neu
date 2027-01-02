@@ -1,0 +1,164 @@
+[
+ {
+  "id": "П1",
+  "prediction": "(г) g_sp — «проходит»",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b2.g_sp.verdict == \"проходит\"",
+  "p": 0.93
+ },
+ {
+  "id": "П2",
+  "prediction": "(а) a_freeze — «не проходит»",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b2.a_freeze.verdict == \"не проходит\"",
+  "p": 0.97
+ },
+ {
+  "id": "П3",
+  "prediction": "у (а) не проходят все три FT",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: {\"FT1\", \"FT2\", \"FT3\"} ⊆ set(decision_b2.a_freeze.fail)",
+  "p": 0.99
+ },
+ {
+  "id": "П4",
+  "prediction": "ворота меры В2 прошли все (9 TOST и 3 знака)",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b2.g_sp.gates_failed == []",
+  "p": 0.95
+ },
+ {
+  "id": "П5",
+  "prediction": "int3 — «причина» при применённых воротах В3",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b3.gates_applied == true and decision_b3.hyp.L_int3.verdict == \"причина\"",
+  "p": 0.88
+ },
+ {
+  "id": "П6",
+  "prediction": "int4 — «не доказано» при применённых воротах В3",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b3.gates_applied == true and decision_b3.hyp.L_int4.verdict == \"не доказано\"",
+  "p": 0.86
+ },
+ {
+  "id": "П7",
+  "prediction": "int1, int2, int5 — «не доказано» при применённых воротах В3",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b3.gates_applied == true and decision_b3.hyp[X].verdict == \"не доказано\" для всех X из L_int1, L_int2, L_int5",
+  "p": 0.86
+ },
+ {
+  "id": "П8",
+  "prediction": "разрыв обучаемости в симметричном log κ — нижняя граница 95 % > 0",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: gap_L3_logkappa_sym[1] > 0",
+  "p": 0.98
+ },
+ {
+  "id": "П9",
+  "prediction": "разрыв в сырых AUC есть",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: gap_L3.no_gap == false",
+  "p": 0.6
+ },
+ {
+  "id": "П10",
+  "prediction": "детство L3 на задачах 0–15 ≥ 0,98",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: child_L3_in >= 0.98",
+  "p": 0.96
+ },
+ {
+  "id": "П11",
+  "prediction": "цена (г) без новой области — доли удержания детства у g_sp_noarea и base_noarea различаются меньше чем на 0,01",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: abs(noarea_share.base_noarea - noarea_share.g_sp_noarea) < 0.01",
+  "p": 0.95
+ },
+ {
+  "id": "П12",
+  "prediction": "счёт теста в крыше: у всех 180 заданий есть время, сумма (конец − начало) ≤ 198 ч",
+  "criterion": "gha_out/ladder_test_sum/job_minutes.json: missing == [] and len(per_job_min) == 180 and total_h <= 198",
+  "p": 0.8
+ },
+ {
+  "id": "П13",
+  "prediction": "нуль шкалы в «причине» (LR90alt против LR90, симметричный log κ): интервал 95 % накрывает 0",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: null_logkappa_sym[1] <= 0 <= null_logkappa_sym[2]",
+  "p": 0.88
+ },
+ {
+  "id": "П14",
+  "prediction": "int3 отвергается с большим запасом",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b3.hyp.L_int3.p_X < 0.001",
+  "p": 0.95
+ },
+ {
+  "id": "П15",
+  "prediction": "у (г) FT на области 1 положителен (точка)",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: FT[\"g_sp|1\"].FT > 0",
+  "p": 0.97
+ },
+ {
+  "id": "П16",
+  "prediction": "base не держит FT2 (специфичность (г))",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: FT[\"base|2\"].D[2] < 0",
+  "p": 0.96
+ },
+ {
+  "id": "П17",
+  "prediction": "величина разрыва в симметричном log κ — от 0,15 до 0,31 (пилот 0,2306)",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: 0.15 <= gap_L3_logkappa_sym[0] <= 0.31",
+  "p": 0.85
+ },
+ {
+  "id": "П18",
+  "prediction": "int3 перекрывает разрыв: ветвь быстрее LR90 (закрытие > 1)",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: closure.L_int3.closure_kappa_sym > 1",
+  "p": 0.92
+ },
+ {
+  "id": "П19",
+  "prediction": "int4 закрывает часть разрыва, но не весь",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: 0 < closure.L_int4.closure_kappa_sym < 1",
+  "p": 0.9
+ },
+ {
+  "id": "П20",
+  "prediction": "ссылка R90 области 2 к концу бюджета ещё учится",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: R90_tail_gain[\"2\"][1] > 0",
+  "p": 0.95
+ },
+ {
+  "id": "П21",
+  "prediction": "хотя бы у одного сида детство половин lifeA и lifeB разошлось",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: \"child_fp_match\" in test_sum.json and not all(child_fp_match.values())",
+  "p": 0.9
+ },
+ {
+  "id": "П22",
+  "prediction": "у (г) удержание области 2 значимо с запасом",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b2.g_sp.p_one_sided.R2 < 0.001",
+  "p": 0.9
+ },
+ {
+  "id": "П23",
+  "prediction": "(а) держит ≥ 99 % прироста детства",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: retention[\"a_freeze|0\"].share >= 0.99",
+  "p": 0.95
+ },
+ {
+  "id": "П24",
+  "prediction": "ворота В3 применены и прошли все три (нуль, калибровка ×2, ×4)",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b3.gates_applied == true and decision_b3.gates_failed == []",
+  "p": 0.92
+ },
+ {
+  "id": "П25",
+  "prediction": "калибровка ×4 (R90slow4 против R90, область 1) прошла",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: gates_b3.slow4.pass == true",
+  "p": 0.97
+ },
+ {
+  "id": "П26",
+  "prediction": "int4 «не доказано» и наибольший из p — p_close (случай опровержения по §6)",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: decision_b3.gates_applied == true and decision_b3.hyp.L_int4.verdict == \"не доказано\" and decision_b3.hyp.L_int4.p_X == decision_b3.hyp.L_int4.p.close_half",
+  "p": 0.82
+ },
+ {
+  "id": "П27",
+  "prediction": "разброс нуля В3 в «причине» в пределах запаса мощности ворот (полуширина 90 % ≤ 0,0283, то есть ст. откл. ≤ 0,131 при n = 60)",
+  "criterion": "gha_out/ladder_test_sum/test_sum.json: (gates_b3.null.ci90[2] - gates_b3.null.ci90[1]) / 2 <= 0.0283",
+  "p": 0.88
+ }
+]

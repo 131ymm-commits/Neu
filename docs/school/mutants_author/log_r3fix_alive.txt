@@ -1,0 +1,3 @@
+S01 убит kid/test_school_r3fix.py (21 с) — Г4 на свежих — по лучшей, не по среднему
+C03 убит kid/test_school_r3fix.py (38 с) — строка SRC — где угодно, не с начала строки
+C05 убит kid/test_school_r3fix.py (37 с) — путь — подстрока SRC

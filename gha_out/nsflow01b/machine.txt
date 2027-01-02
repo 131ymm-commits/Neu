@@ -1,0 +1,2 @@
+ревизия 87fa2ba29e7f7f0f94d3222eb4a99c49a2f8c6ab
+Model name:                              AMD EPYC 7763 64-Core Processor

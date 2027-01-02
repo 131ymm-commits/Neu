@@ -1,0 +1,4 @@
+ревизия 2391bfd3b000c64a69e06a77dff25e32c206022f
+Model name:                              AMD EPYC 9V74 80-Core Processor
+4
+numpy 2.5.5 scipy 1.18.1

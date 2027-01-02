@@ -1,0 +1,136 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+f30e38034faa5d5adb134a28f13aac8750c263c1
+OK  step_back: градиенты как у Kid.backward
+OK  многоклеточность (свои веса): градиент против конечных разностей, отн. 6.0e-07
+OK  многоклеточность (общий геном): градиент против конечных разностей, отн. 3.4e-07
+OK  сигнал: на шаге t слышен сигнал партнёра шага t − 1, на шаге 0 — нули
+OK  без сигнала состояние A не зависит от b (утечки мимо канала нет)
+OK  рой: биты левого и правого соседа шага t − 1 (на шаге 0 — «тишина»); чётные видят a, нечётные — b
+OK  голосование большинством
+OK  погибшая клетка: живая слышит нули, ответ организма — по живой клетке
+OK  погибший муравей: соседи слышат от него «тишину», остальные связи целы
+OK  evaluate cells: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate cellscut: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm10: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate talk: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate cut: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate solo: меры последней точки — нет; обычная мера от них не меняется
+OK  cellscut: заглушённый канал на проверке ничего не меняет (сигнал и так нуль)
+OK  общий ответ пары: argmax суммы log P двух малышей
+OK  H — наименьший при бюджете (cellsh — H как у cellsd); параметры по формуле = число весов: S: solo 44, talk 27, cut 27, clone 42, cells 43, cellsd 27, cellscut 27, cellsh 27, swarm 11, swarm10 8; M: solo 100, talk 64, cut 64, clone 97, cells 98, cellsd 65, cellscut 65, cellsh 65, swarm 29, swarm10 23; L: solo 213, talk 144, cut 144, clone 210, cells 211, cellsd 144, cellscut 144, cellsh 144, swarm 67, swarm10 60
+OK  cellscut: веса GRU при рождении — как у cellsd того же сида; после 30 шагов выход сигнала — нули, остальное учится
+OK  swarm10: символы соседей из 10 с задержкой на шаг, на шаге 0 и без связи — «тишина» (10); выборка — в 0..9
+talk10 3 20 in 0.160 ood 0.156 cut 0.132 shuf 0.166 mi 0.38
+talk10 3 40 in 0.289 ood 0.251 cut 0.290 shuf 0.291 mi 0.36
+talk M 3 20 in 0.160 ood 0.156 joint 0.214
+talk M 3 40 in 0.289 ood 0.251 joint 0.309 loss 0.290
+solo 3 20 in 0.305 ood 0.268
+solo 3 40 in 0.329 ood 0.270
+solo M 3 20 in 0.305 ood 0.268
+solo M 3 40 in 0.329 ood 0.270
+cut10 3 20 in 0.222 ood 0.195
+cut10 3 40 in 0.298 ood 0.264
+cut M 3 20 in 0.222 ood 0.195 joint 0.208
+cut M 3 40 in 0.298 ood 0.264 joint 0.323 loss 0.298
+OK  talk при бюджете M = talk10 первой волны (40 шагов, бит в бит)
+OK  solo при бюджете M = solo первой волны (40 шагов, бит в бит)
+OK  cut при бюджете M = cut10 первой волны (40 шагов, бит в бит)
+OK  потеря члена у talk при M = in_cut и ood_cut talk10 первой волны (бит в бит)
+ИТОГ: все проверки прошли
+levels_read: самопроверка на заглушке прошла (L1–L16, парный t, None при неполных сидах, повтор бит в бит, обратные знаки L4 и L15)
+swarm10 L 8 10000 in 0.438 ood 0.362 ant 0.421
+swarm10 L 6 10000 in 0.443 ood 0.369 ant 0.429
+swarm10 L 7 10000 in 0.429 ood 0.360 ant 0.418
+swarm10 L 8 20000 in 0.476 ood 0.392 ant 0.465
+swarm10 L 8 30000 in 0.537 ood 0.446 ant 0.506
+swarm10 L 6 20000 in 0.472 ood 0.396 ant 0.459
+swarm10 L 7 20000 in 0.471 ood 0.402 ant 0.456
+swarm10 L 8 40000 in 0.562 ood 0.470 ant 0.543
+swarm10 L 6 30000 in 0.533 ood 0.443 ant 0.511
+swarm10 L 7 30000 in 0.542 ood 0.440 ant 0.521
+swarm10 L 8 50000 in 0.623 ood 0.519 ant 0.582
+swarm10 L 8 60000 in 0.657 ood 0.583 ant 0.614
+swarm10 L 6 40000 in 0.546 ood 0.479 ant 0.533
+swarm10 L 7 40000 in 0.569 ood 0.484 ant 0.546
+swarm10 L 8 70000 in 0.761 ood 0.662 ant 0.698
+swarm10 L 8 80000 in 0.815 ood 0.712 ant 0.776
+swarm10 L 6 50000 in 0.595 ood 0.516 ant 0.561
+swarm10 L 7 50000 in 0.597 ood 0.516 ant 0.570
+swarm10 L 8 90000 in 0.828 ood 0.736 ant 0.796
+swarm10 L 6 60000 in 0.631 ood 0.544 ant 0.595
+swarm10 L 7 60000 in 0.700 ood 0.596 ant 0.631
+swarm10 L 8 100000 in 0.838 ood 0.738 ant 0.811
+swarm10 L 6 70000 in 0.760 ood 0.641 ant 0.673
+swarm10 L 8 110000 in 0.849 ood 0.752 ant 0.818
+swarm10 L 7 70000 in 0.768 ood 0.669 ant 0.702
+swarm10 L 8 120000 in 0.845 ood 0.755 ant 0.821
+swarm10 L 6 80000 in 0.816 ood 0.720 ant 0.743
+swarm10 L 7 80000 in 0.820 ood 0.712 ant 0.766
+swarm10 L 8 130000 in 0.853 ood 0.768 ant 0.825
+swarm10 L 6 90000 in 0.833 ood 0.719 ant 0.770
+swarm10 L 8 140000 in 0.855 ood 0.761 ant 0.824
+swarm10 L 7 90000 in 0.830 ood 0.732 ant 0.783
+swarm10 L 8 150000 in 0.847 ood 0.763 ant 0.822
+swarm10 L 6 100000 in 0.842 ood 0.734 ant 0.787
+swarm10 L 8 160000 in 0.858 ood 0.762 ant 0.833
+swarm10 L 7 100000 in 0.852 ood 0.738 ant 0.810
+swarm10 L 8 170000 in 0.860 ood 0.779 ant 0.832
+swarm10 L 6 110000 in 0.845 ood 0.730 ant 0.798
+swarm10 L 7 110000 in 0.848 ood 0.750 ant 0.822
+swarm10 L 8 180000 in 0.850 ood 0.773 ant 0.829
+swarm10 L 6 120000 in 0.850 ood 0.753 ant 0.802
+swarm10 L 8 190000 in 0.858 ood 0.778 ant 0.832
+swarm10 L 7 120000 in 0.848 ood 0.749 ant 0.820
+swarm10 L 8 200000 in 0.856 ood 0.780 ant 0.832
+swarm10 L 6 130000 in 0.855 ood 0.756 ant 0.803
+swarm10 L 8 210000 in 0.854 ood 0.788 ant 0.826
+swarm10 L 7 130000 in 0.850 ood 0.762 ant 0.825
+swarm10 L 6 140000 in 0.853 ood 0.764 ant 0.812
+swarm10 L 7 140000 in 0.853 ood 0.754 ant 0.824
+swarm10 L 8 220000 in 0.858 ood 0.774 ant 0.832
+swarm10 L 7 150000 in 0.863 ood 0.761 ant 0.831
+swarm10 L 6 150000 in 0.854 ood 0.756 ant 0.812
+swarm10 L 7 160000 in 0.861 ood 0.769 ant 0.828
+swarm10 L 8 230000 in 0.862 ood 0.780 ant 0.837
+swarm10 L 7 170000 in 0.857 ood 0.775 ant 0.837
+swarm10 L 6 160000 in 0.853 ood 0.776 ant 0.811
+swarm10 L 7 180000 in 0.858 ood 0.769 ant 0.839
+swarm10 L 8 240000 in 0.859 ood 0.785 ant 0.836
+swarm10 L 7 190000 in 0.855 ood 0.777 ant 0.842
+swarm10 L 6 170000 in 0.857 ood 0.768 ant 0.810
+swarm10 L 8 250000 in 0.863 ood 0.784 ant 0.835
+swarm10 L 7 200000 in 0.862 ood 0.782 ant 0.844
+swarm10 L 6 180000 in 0.855 ood 0.774 ant 0.815
+swarm10 L 7 210000 in 0.863 ood 0.772 ant 0.847
+swarm10 L 8 260000 in 0.861 ood 0.789 ant 0.838
+swarm10 L 7 220000 in 0.865 ood 0.776 ant 0.847
+swarm10 L 6 190000 in 0.852 ood 0.776 ant 0.815
+swarm10 L 7 230000 in 0.860 ood 0.779 ant 0.844
+swarm10 L 8 270000 in 0.860 ood 0.784 ant 0.837
+swarm10 L 6 200000 in 0.859 ood 0.782 ant 0.814
+swarm10 L 7 240000 in 0.864 ood 0.778 ant 0.847
+swarm10 L 8 280000 in 0.860 ood 0.783 ant 0.836
+swarm10 L 6 210000 in 0.860 ood 0.779 ant 0.812
+swarm10 L 7 250000 in 0.863 ood 0.786 ant 0.847
+swarm10 L 6 220000 in 0.859 ood 0.781 ant 0.817
+swarm10 L 8 290000 in 0.859 ood 0.782 ant 0.839
+swarm10 L 7 260000 in 0.858 ood 0.781 ant 0.846
+swarm10 L 6 230000 in 0.867 ood 0.779 ant 0.832
+swarm10 L 7 270000 in 0.861 ood 0.791 ant 0.848
+swarm10 L 8 300000 in 0.858 ood 0.781 ant 0.832 loss 0.848 mute 0.404 ant_mute 0.374
+swarm10 L 6 240000 in 0.856 ood 0.784 ant 0.831
+swarm10 L 7 280000 in 0.858 ood 0.781 ant 0.845
+swarm10 L 6 250000 in 0.858 ood 0.781 ant 0.831
+swarm10 L 7 290000 in 0.861 ood 0.782 ant 0.847
+swarm10 L 6 260000 in 0.857 ood 0.786 ant 0.830
+swarm10 L 7 300000 in 0.859 ood 0.777 ant 0.845 loss 0.856 mute 0.415 ant_mute 0.381
+swarm10 L 6 270000 in 0.861 ood 0.784 ant 0.837
+swarm10 L 6 280000 in 0.860 ood 0.786 ant 0.832
+swarm10 L 6 290000 in 0.860 ood 0.796 ant 0.834
+swarm10 L 6 300000 in 0.863 ood 0.789 ant 0.836 loss 0.856 mute 0.401 ant_mute 0.373

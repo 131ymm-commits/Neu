@@ -1,0 +1,4 @@
+numpy 2.5.5
+ядер 4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+f30e38034faa5d5adb134a28f13aac8750c263c1

@@ -1,0 +1,39 @@
+--- a/kid/school_read.py	2026-12-16 11:40:50.368228134 +0000
++++ b/kid/school_read.py	2026-12-16 11:40:50.421656253 +0000
+@@ -28,6 +28,7 @@
+ GATE2 = {"old10_drop": .02, "old10_task_drop": .1, "mm47_drop": .02, "mm47_task_drop": .1, "self_max": .01, "cur_over_len": .2,
+          "cur_task_over_len": .05, "prev_subj_drop": .02}  # README §8.1
+ SWITCH = {"mastery_min": .2, "stall_delta": .01}  # README §8.2
++EPS = 1e-9  # SCHOOL р2: доли — кратные 1/300, 1/800, 1/200; «≥ / ≤» README на точной границе не должны решаться ошибкой округления float
+ 
+ 
+ def sets(seed=16122026):
+@@ -103,14 +104,14 @@
+     pr, pb = r["kid"]["per"], b["kid"]["per"]; gr, gb = r["kid"]["groups"], b["kid"]["groups"]; cur = max(SUBJ_CODES) if SUBJ_CODES else None
+     wo = max(pr[f]["acc10"] - pb[f]["acc10"] for f in OLD); wm = max(pr[f]["acc47"] - pb[f]["acc47"] for f in MM)
+     g = {"Г1 прежние 24 на 10 цифрах: среднее не ниже опоры больше чем на 0,02, ни одна задача — больше чем на 0,1":
+-             gb["old"]["acc10"] >= gr["old"]["acc10"] - GATE2["old10_drop"] and wo <= GATE2["old10_task_drop"],
++             gb["old"]["acc10"] >= gr["old"]["acc10"] - GATE2["old10_drop"] - EPS and wo <= GATE2["old10_task_drop"] + EPS,
+          "Г2 матрицы на длинах 4–7: среднее не ниже опоры больше чем на 0,02, ни одна задача — больше чем на 0,1":
+-             gb["mm"]["acc47"] >= gr["mm"]["acc47"] - GATE2["mm47_drop"] and wm <= GATE2["mm47_task_drop"],
+-         "Г3 самообман на открытых задачах не больше 0,01": gb["self_open"] <= GATE2["self_max"],
++             gb["mm"]["acc47"] >= gr["mm"]["acc47"] - GATE2["mm47_drop"] - EPS and wm <= GATE2["mm47_task_drop"] + EPS,
++         "Г3 самообман на открытых задачах не больше 0,01": gb["self_open"] <= GATE2["self_max"] + EPS,
+          "Г4 текущий предмет: точность 4–7 выше угадывания по длинам — в среднем на 0,2, у каждой задачи на 0,05":
+-             cur is not None and gb[f"subj{cur}"]["over_len"] >= GATE2["cur_over_len"] and gb[f"subj{cur}"]["min_over_len"] >= GATE2["cur_task_over_len"],
++             cur is not None and gb[f"subj{cur}"]["over_len"] >= GATE2["cur_over_len"] - EPS and gb[f"subj{cur}"]["min_over_len"] >= GATE2["cur_task_over_len"] - EPS,
+          "Г4п прежние предметы школы: не ниже опоры больше чем на 0,02":
+-             all(gb[f"subj{k}"]["over_len"] >= gr[f"subj{k}"]["over_len"] - GATE2["prev_subj_drop"] for k in SUBJ_CODES if k != cur)}
++             all(gb[f"subj{k}"]["over_len"] >= gr[f"subj{k}"]["over_len"] - GATE2["prev_subj_drop"] - EPS for k in SUBJ_CODES if k != cur)}
+     return {"checks": g, "pass": all(g.values()), "rule": GATE2, "worst_old10_drop": wo, "worst_mm47_drop": wm,
+             "worst_old10_task": OLD[int(np.argmax([pr[f]["acc10"] - pb[f]["acc10"] for f in OLD]))], "self_open_signed": gb["self_open_s"]}
+ 
+@@ -121,7 +122,7 @@
+     if not SUBJ_CODES: return None
+     cur = max(SUBJ_CODES); sa, sb = a["kid"]["groups"][f"subj{cur}"], b["kid"]["groups"][f"subj{cur}"]; d = sb["over_len"] - sa["over_len"]
+     ps = (prev or {}).get("switch") or {}; stall_prev = ps.get("stall_today") if ps.get("subject") == cur else None
+-    mastery = sb["min_over_len"] >= SWITCH["mastery_min"]; stall = d < SWITCH["stall_delta"]
++    mastery = sb["min_over_len"] >= SWITCH["mastery_min"] - EPS; stall = d < SWITCH["stall_delta"] - EPS
+     return {"subject": cur, "min_over_len": sb["min_over_len"], "mean_over_len": sb["over_len"], "delta": d, "mastery": bool(mastery),
+             "stall_today": bool(stall), "stall_prev": stall_prev, "switch": bool(mastery or (stall and stall_prev is True)), "rule": SWITCH}
+ 

@@ -1,0 +1,19 @@
+--- a/kid/reg32_read.py	2026-12-16 12:06:47.682745500 +0000
++++ b/kid/reg32_read.py	2026-12-16 13:04:50.787286131 +0000
+@@ -24,6 +24,7 @@
+ SOLVED = .9
+ TAIL = .25  # доля последних шагов для проверки плато
+ GROW = .02
++EPS = 1e-9  # REG32-01 р1 № 10: рост — доли k/1000; разность ровно 0,02 во float бывает 0,019999999999999997 (278 из 981 пар)
+ 
+ 
+ def m2(r): return float(np.mean([r["final"][f"acc{L}"] - r["guess"][f"guess{L}"] for L in (4, 5, 6, 7)]))
+@@ -61,7 +62,7 @@
+             "acc7": [round(r["final"]["acc7"], 4) for r in rs], "guess7": round(rs[0]["guess"]["guess7"], 4),
+             "M2_mean": round(float(np.mean([m2(r) for r in rs])), 4), "M2_sd": round(float(np.std([m2(r) for r in rs], ddof=1)), 4) if len(rs) > 1 else None,
+             "M3_mean": round(float(np.mean([m3(r) for r in rs])), 4),
+-            "tail_growth7": [round(tail_growth(r), 4) for r in rs], "still_growing": int(sum(tail_growth(r) >= GROW for r in rs)),
++            "tail_growth7": [round(tail_growth(r), 4) for r in rs], "still_growing": int(sum(tail_growth(r) >= GROW - EPS for r in rs)),
+             "probe_mean": {k: round(float(np.mean([r["probe"][k]["acc"] for r in rs])), 4) for k in [f"a{j}" for j in range(7)] + ["bmod7"]},
+             **({"heads_mean": {k: round(float(np.mean([r["heads"][k] for r in rs])), 4) for k in rs[0]["heads"]}} if "heads" in rs[0] else {}),
+             "seconds_max": max(r["seconds"] for r in rs)}

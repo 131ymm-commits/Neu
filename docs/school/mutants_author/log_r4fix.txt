@@ -1,0 +1,14 @@
+K01 убит kid/test_school_r4fix.py (0 с) — порог — по --days, без него 0,01 (как до правки)
+K02 убит kid/test_school_r4fix.py (0 с) — журнал с днями мер не сверяется
+K03 убит kid/test_school_r4fix.py (0 с) — сверка журнала — только по числу строк
+K04 убит kid/test_school_r4fix.py (0 с) — сверка журнала — по множеству дней
+K05 убит kid/test_school_r4fix.py (0 с) — дней на один больше
+K06 убит kid/test_school_r4fix.py (1 с) — застой вчера — всегда поле вчерашней сводки
+K07 убит kid/test_school_r4fix.py (1 с) — вчерашний порог — 0,01 при любой длине дня
+K08 убит kid/test_school_r4fix.py (1 с) — застой вчера — и при другом предмете
+K09 убит kid/test_school_r4fix.py (1 с) — пересчёт пишется, а берётся поле
+K10 убит kid/test_school_r4fix.py (1 с) — основание вчерашнего застоя не пишется
+K11 убит kid/test_school_r4fix.py (1 с) — вчера дней на один меньше
+K12 убит kid/test_school_r4fix.py (1 с) — поле вчерашней сводки не пишется
+K13 убит kid/test_school_r4fix.py (1 с) — самопроверки р4 не в задании
+K14 убит kid/test_school_r4fix.py (1 с) — патч проверяющего р4 не в задании

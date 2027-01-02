@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ной-малыш</title>
+<meta name="claude:search" content="Научная установка Ной-малыш на телефоне: нейросеть, выращенная на сервере, живёт в браузере и продолжает учиться на задачах с правдой от кода. Сигналы обучения — дофамин как ошибка ожидания, боль как уверенная ошибка, любопытство, сон с повтором. Таблица незнания, самообмана и обобщения по типам задач, журнал по дням.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5a6070,#9aa0b0);--red:#c1121f;--blue:light-dark(#0b4f8a,#5aa0e0);--line:light-dark(#dde0e6,#262b35);--card:light-dark(#f4f5f8,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:12px 14px 24px}
+h1{font-size:28px;line-height:1.05;margin:4px 0}h2{font-size:18px;margin:18px 0 6px}
+.mut{color:var(--mut);font-size:14px}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.k div{background:var(--card);border-radius:10px;padding:8px}.k b{display:block;font-size:22px}
+.k span{font-size:13px;color:var(--mut)}
+button,select,input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.p{background:var(--red);color:#fff;border-color:var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:start}td+td,th+th{text-align:end}
+canvas{width:100%;height:160px;display:block;background:var(--card);border-radius:12px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red);width:0}
+input{width:6em}
+</style></head><body><main>
+<h1>Ной-малыш</h1>
+<div class="mut" id="who"></div>
+<div class="k"><div><b id="kI">—</b><span>незнание</span></div><div><b id="kS">—</b><span>самообман</span></div><div><b id="kO">—</b><span>вне диапазона</span></div><div><b id="kD">—</b><span>дофамин / боль</span></div></div>
+<div class="row"><button class="p" id="go">Прожить день</button><button id="auto">Жить без остановки</button></div>
+<div class="bar"><i id="pg"></i></div><div class="mut" id="st"></div>
+<h2>Знания по типам задач</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Задача</th><th>незнание</th><th>самообман</th><th>вне диапазона</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>Журнал на телефоне</h2><canvas id="cv"></canvas>
+<div class="mut">Красная — незнание по открытым задачам, синяя — самообман.</div>
+<h2>Спросить</h2>
+<div class="row"><select id="qf"></select><input id="qa" type="number" value="37" aria-label="a"><input id="qb" type="number" value="12" aria-label="b"><button id="ask">Ответ</button></div>
+<p id="ans"></p>
+<p class="mut">Мозг выращен на сервере (GitHub Actions, kid/kid.py) и перенесён сюда. Здесь он учится дальше: днём — 2000 задач с правдой от кода, боль (уверенная ошибка) усиливает урок, любопытство выбирает задачи, где он больше не знает; ночью снятся в основном удачи (дофамин), ошибки — реже. Состояние хранится только в браузере этого телефона. Это разработка, не опыт с вердиктом.</p>
+</main>
+<script>{
+const BRAIN=/*BRAIN*/null;
+const BITS=12,TRAIN=512,OOD=4096,H=256,C=10,DAY=2000,B=32,KEY='noy-kid-phone-v1';
+const isPr=a=>{if(a<2)return 0;for(let d=2;d*d<=a;d++)if(a%d==0)return 0;return 1},pc=a=>{let c=0;while(a){c+=a&1;a>>=1}return c};
+const FAM=[['чётность a',(a,b)=>a%2],['a > b',(a,b)=>+(a>b)],['a mod 3',(a,b)=>a%3],['(a+b) mod 10',(a,b)=>(a+b)%10],['число единиц в a, до 9',(a,b)=>Math.min(9,pc(a))],['a простое',(a,b)=>isPr(a)],['(a·b) mod 10',(a,b)=>(a*b)%10],['чётность единиц a xor b',(a,b)=>pc(a^b)%2]];
+const F=FAM.length,IN=2*BITS+F,$=id=>document.getElementById(id);
+const mul=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(r,lo,hi)=>lo+Math.floor(r()*(hi-lo));
+function enc(a,b,f){const x=new Float32Array(IN);for(let i=0;i<BITS;i++){x[i]=(a>>i)&1;x[BITS+i]=(b>>i)&1}x[2*BITS+f]=1;return x}
+function ex(r,f,lo=0,hi=TRAIN){let a=ri(r,lo,hi),b=ri(r,lo,hi);if(f==5&&r()<.5)while(!isPr(a))a=ri(r,lo,hi);return{x:enc(a,b,f),y:FAM[f][1](a,b)}}
+const dec=o=>{const s=atob(o.d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)};
+const enc64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const SH={W1:[IN,H],b1:[H],W2:[H,H],b2:[H],W3:[H,C],b3:[C]};
+let S;
+function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(saved&&(!BRAIN||saved.brainDay>=BRAIN.day)){S=saved;for(const k in SH)S.p[k]=dec({d:S.p[k]})}
+ else{S={brainDay:BRAIN?BRAIN.day:0,stage:BRAIN?BRAIN.stage:0,day:0,log:[],best:Array(F).fill(0),mood:0,p:{}};const r=mul(1);
+  for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?dec(BRAIN.w[k]):Float32Array.from({length:n},()=>k[0]=='W'?(r()*2-1)*Math.sqrt(3*2/SH[k][0]):0)}}
+ S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
+function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({sd:S.sd,brainDay:S.brainDay,stage:S.stage,day:S.day,log:S.log,best:S.best,mood:S.mood,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
+function fwd(x){const{W1,b1,W2,b2,W3,b3}=S.p,h1=new Float32Array(H),h2=new Float32Array(H),z=new Float32Array(C);
+ for(let j=0;j<H;j++){let s=b1[j];for(let i=0;i<IN;i++)if(x[i])s+=x[i]*W1[i*H+j];h1[j]=s>0?s:0}
+ for(let j=0;j<H;j++){let s=b2[j];for(let i=0;i<H;i++)if(h1[i])s+=h1[i]*W2[i*H+j];h2[j]=s>0?s:0}
+ let mx=-1e9;for(let c=0;c<C;c++){let s=b3[c];for(let i=0;i<H;i++)if(h2[i])s+=h2[i]*W3[i*C+c];z[c]=s;if(s>mx)mx=s}
+ let t=0;for(let c=0;c<C;c++){z[c]=Math.exp(z[c]-mx);t+=z[c]}for(let c=0;c<C;c++)z[c]/=t;return{h1,h2,P:z}}
+function step(batch,lr){const g={};for(const k in SH)g[k]=new Float32Array(S.p[k].length);const{W2,W3}=S.p,n=batch.length;
+ for(const{x,y,w}of batch){const{h1,h2,P}=fwd(x),d=P.map((p,c)=>(p-(c==y))*w/n);
+  const d2=new Float32Array(H);for(let i=0;i<H;i++){if(!h2[i])continue;let s=0;for(let c=0;c<C;c++){g.W3[i*C+c]+=h2[i]*d[c];s+=d[c]*W3[i*C+c]}d2[i]=s}for(let c=0;c<C;c++)g.b3[c]+=d[c];
+  const d1=new Float32Array(H);for(let i=0;i<H;i++){if(!h1[i])continue;let s=0;for(let j=0;j<H;j++){if(!d2[j])continue;g.W2[i*H+j]+=h1[i]*d2[j];s+=d2[j]*W2[i*H+j]}d1[i]=s}for(let j=0;j<H;j++)g.b2[j]+=d2[j];
+  for(let i=0;i<IN;i++)if(x[i])for(let j=0;j<H;j++)g.W1[i*H+j]+=x[i]*d1[j];for(let j=0;j<H;j++)g.b1[j]+=d1[j]}
+ S.t++;const c1=1-.9**S.t,c2=1-.999**S.t;for(const k in SH){const p=S.p[k],m=S.m[k],v=S.v[k],gk=g[k];for(let i=0;i<p.length;i++){m[i]=.9*m[i]+.1*gk[i];v[i]=.999*v[i]+.001*gk[i]*gk[i];p[i]-=lr*(m[i]/c1)/(Math.sqrt(v[i]/c2)+1e-8)}}}
+let TESTS;function mkTests(){const r=mul(12345);TESTS=FAM.map((_,f)=>({in:Array.from({length:150},()=>ex(r,f)),out:Array.from({length:150},()=>ex(r,f,TRAIN,OOD))}))}
+function evalAll(){return TESTS.map(T=>{let ok=0,c=0,o=0;for(const e of T.in){const{P}=fwd(e.x);let a=0;for(let k=1;k<C;k++)if(P[k]>P[a])a=k;ok+=a==e.y;c+=P[a]}
+ for(const e of T.out){const{P}=fwd(e.x);let a=0;for(let k=1;k<C;k++)if(P[k]>P[a])a=k;o+=a==e.y}const acc=ok/T.in.length;return{acc,self:Math.max(0,c/T.in.length-acc),ood:o/T.out.length}})}
+const tick=()=>new Promise(r=>setTimeout(r,0));let busy=false,auto=false,dop=0,pain=0;
+async function live(){if(busy)return;busy=true;const r=mul(Date.now()),st=S.stage;let ev=evalAll();
+ const err=ev.slice(0,st+1).map(e=>1-e.acc+e.self+.02),tot=err.reduce((a,b)=>a+b,0);
+ const pick=()=>{if(r()<.6)return st;let u=r()*tot;for(let f=0;f<=st;f++){u-=err[f];if(u<=0)return f}return st};
+ for(let i=0;i<DAY;i+=B){const batch=[];for(let j=0;j<B;j++){const e=ex(r,pick()),{P}=fwd(e.x);let a=0;for(let k=1;k<C;k++)if(P[k]>P[a])a=k;
+   const ok=+(a==e.y),cf=P[a],rpe=ok-cf,pn=(1-ok)*cf;dop=.98*dop+.02*rpe;pain=.98*pain+.02*pn;S.mood=.999*S.mood+.001*rpe;
+   e.w=1+2*pn;batch.push(e);S.mem.push({x:e.x,y:e.y,w:1,pr:.05+2*Math.max(0,rpe)+.5*pn})}
+  step(batch,2e-4*(1-.5*i/DAY)*(S.mood>0?1.2:1));if(i%(B*8)==0){$('pg').style.width=(50*i/DAY)+'%';$('st').textContent='День: решает задачи…';await tick()}}
+ if(S.mem.length>6000)S.mem=S.mem.sort((a,b)=>b.pr*Math.random()-a.pr*Math.random()).slice(0,6000);
+ const tp=S.mem.reduce((s,m)=>s+m.pr,0);
+ for(let i=0;i<DAY;i+=B){const batch=[];for(let j=0;j<B;j++){let u=r()*tp,m;for(m of S.mem){u-=m.pr;if(u<=0)break}batch.push(m);m.pr*=.9}
+  step(batch,1e-4);if(i%(B*8)==0){$('pg').style.width=(50+50*i/DAY)+'%';$('st').textContent='Ночь: снятся удачи…';await tick()}}
+ ev=evalAll();S.day++;for(let f=0;f<=st;f++)S.best[f]=Math.max(S.best[f],ev[f].acc);
+ const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
+ S.log.push({per:seen.map(e=>+(1-e.acc).toFixed(3)),d:S.day,ig:1-m('acc'),sd:m('self'),ood:m('ood'),fg:seen.reduce((s,e,f)=>s+S.best[f]-e.acc,0)/seen.length,dop,pain});
+ S.sd=(S.sd||0)+1;if(st<F-1&&(ev[st].acc>=.9||S.sd>=15)){S.stage++;S.sd=0}$('pg').style.width='0';busy=false;save();draw(ev);if(auto)setTimeout(live,50)}
+const f3=v=>v.toFixed(3);
+function draw(ev=evalAll()){const st=S.stage,L=S.log[S.log.length-1];
+ $('who').textContent=`Мозг с сервера: день ${S.brainDay}. На телефоне: день ${S.day}. Урок: «${FAM[st][0]}».`;
+ const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
+ $('kI').textContent=f3(1-m('acc'));$('kS').textContent=f3(m('self'));$('kO').textContent=f3(m('ood'));$('kD').textContent=L?`${L.dop.toFixed(2)} / ${L.pain.toFixed(2)}`:'—';
+ $('tb').innerHTML=ev.map((e,f)=>f>st?`<tr><td>${FAM[f][0]}</td><td colspan="3" class="mut">ещё не открыта</td></tr>`:`<tr><td>${FAM[f][0]}</td><td>${f3(1-e.acc)}</td><td>${f3(e.self)}</td><td>${f3(e.ood)}</td></tr>`).join('');
+ $('st').textContent=busy?$('st').textContent:'Готов.';chart()}
+function chart(){const cv=$('cv'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g.scale(d,d);
+ const L=S.log,n=Math.max(5,L.length),X=i=>34+(w-44)*i/(n-1),mx=Math.max(.1,...L.map(p=>Math.max(p.ig,p.sd))),Y=v=>10+(h-30)*(1-v/mx);
+ g.font='12px serif';g.fillStyle=getComputedStyle(document.body).color;g.fillText(mx.toFixed(2),0,14);g.fillText('0',0,h-20);g.fillText(L.length?'дни на телефоне':'Ещё ни одного дня на телефоне.',40,h-5);
+ for(const[k,c]of[['ig','#c1121f'],['sd','#3b82c4']]){g.strokeStyle=c;g.lineWidth=2;g.beginPath();L.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(i),Y(p[k])));g.stroke()}}
+new ResizeObserver(chart).observe($('cv'));
+$('qf').innerHTML=FAM.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
+$('ask').onclick=()=>{const f=+$('qf').value,a=Math.max(0,Math.min(4095,+$('qa').value|0)),b=Math.max(0,Math.min(4095,+$('qb').value|0)),{P}=fwd(enc(a,b,f));let k=0;for(let c=1;c<C;c++)if(P[c]>P[k])k=c;const y=FAM[f][1](a,b);
+ $('ans').textContent=`Малыш: ${k} (уверен на ${Math.round(P[k]*100)}%). Правда от кода: ${y}. ${k==y?'Верно.':'Ошибся.'}${a>=TRAIN||b>=TRAIN?' Числа вне обучающего диапазона.':''}`};
+$('go').onclick=live;$('auto').onclick=e=>{auto=!auto;e.target.textContent=auto?'Остановить':'Жить без остановки';if(auto)live()};
+init();mkTests();draw()}</script></body></html>

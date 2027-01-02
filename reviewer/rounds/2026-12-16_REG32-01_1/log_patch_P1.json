@@ -1,0 +1,194 @@
+{
+ "kind": "patch",
+ "orig": {
+  "mine_reg32": [
+   true,
+   [],
+   7.7
+  ],
+  "mine_read": [
+   true,
+   [],
+   0.4
+  ],
+  "mine_pilot": [
+   true,
+   [],
+   6.2
+  ]
+ },
+ "mutants": {
+  "P01": {
+   "note": "без сида 99",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 1 генератор: 20 заданий reg32_p90…p99, reg32_q90…q99 и сводка; все исполняемые",
+      "✗ 13 сводка: код 0, все 20 папок runs заданий A и B",
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99) — стоп до сводки"
+     ],
+     6.7
+    ]
+   }
+  },
+  "P02": {
+   "note": "A без regb",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H",
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99) — стоп до сводки"
+     ],
+     6.0
+    ]
+   }
+  },
+  "P03": {
+   "note": "B с base вместо base2",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 8 задание B сида 95: base2, think, thinkpre",
+      "✗ 13 сводка: код 0, все 20 папок runs заданий A и B"
+     ],
+     6.2
+    ]
+   }
+  },
+  "P04": {
+   "note": "замок без kid2.py",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 7 файлов кода README §5",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     6.9
+    ]
+   }
+  },
+  "P05": {
+   "note": "без -e",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 3 у всех заданий set -euo pipefail"
+     ],
+     6.4
+    ]
+   }
+  },
+  "P06": {
+   "note": "замок не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     10.0
+    ]
+   }
+  },
+  "P07": {
+   "note": "нет коммита — не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {
+    "mine_pilot": [
+     true,
+     [],
+     5.8
+    ]
+   }
+  },
+  "P08": {
+   "note": "самопроверка не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 9 провал самопроверки останавливает задание до жизней"
+     ],
+     6.7
+    ]
+   }
+  },
+  "P09": {
+   "note": "сиды 90…s в каждом задании",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H",
+      "✗ 8 задание B сида 95: base2, think, thinkpre"
+     ],
+     6.6
+    ]
+   }
+  },
+  "P10": {
+   "note": "100 000 шагов в заданиях",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H"
+     ],
+     6.6
+    ]
+   }
+  },
+  "P11": {
+   "note": "упавшая жизнь не видна",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 10 падение одной жизни — код задания не 0"
+     ],
+     6.7
+    ]
+   }
+  },
+  "P12": {
+   "note": "упавшая жизнь не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 10 падение одной жизни — код задания не 0"
+     ],
+     6.4
+    ]
+   }
+  }
+ }
+}

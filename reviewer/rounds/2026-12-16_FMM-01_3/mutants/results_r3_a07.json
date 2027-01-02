@@ -1,0 +1,29 @@
+{
+ "n": 2,
+ "sec": 4.9,
+ "results": {
+  "A07": {
+   "line": 89,
+   "what": "П1: правда без кода выхода",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W4_p1/passed",
+    "/W4_p1/truth"
+   ],
+   "changes_behavior": true
+  },
+  "D05": {
+   "line": 139,
+   "what": "без проверки числа прогонов",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  }
+ }
+}

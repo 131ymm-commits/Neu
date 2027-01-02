@@ -1,0 +1,114 @@
+{
+ "ORIG": {
+  "id": "ORIG",
+  "author": null,
+  "mine": null,
+  "info_mine": "",
+  "info_author": ""
+ },
+ "F02": {
+  "id": "F02",
+  "author": "test_escape.py",
+  "mine": "test_escape_r4.py",
+  "info_mine": "ValueError: бит вне формата",
+  "info_author": "ValueError: бит вне формата"
+ },
+ "F03": {
+  "id": "F03",
+  "author": "test_escape.py",
+  "mine": null,
+  "info_mine": "",
+  "info_author": "ОТКАЗ 5а школьная 4×4×4: 288 пар (16 групп по 4 на позицию) | ОТКАЗ 5в случайные слагаемые: счёт пар двумя способами"
+ },
+ "F04": {
+  "id": "F04",
+  "author": "test_escape.py",
+  "mine": "test_escape_r4.py",
+  "info_mine": "ОТКАЗ 4г D: следующая фаза — от текущей схемы прошлой фазы (8 → 7 внутри, затем 7 + 4) — [8, 7, 10]",
+  "info_author": "ОТКАЗ 3а лестница 4×4×4 (7 фаз) | ОТКАЗ 3б лестница 4×4×5 (8 фаз) | ОТКАЗ 3в лестница 5×5×5 — 10 фаз, как в Arai §6.3"
+ },
+ "F07": {
+  "id": "F07",
+  "author": "test_escape.py",
+  "mine": "test_escape_r4.py",
+  "info_mine": "RuntimeError: итераций 778 при steps 777",
+  "info_author": "RuntimeError: итераций 21001 при steps 21000"
+ },
+ "F08": {
+  "id": "F08",
+  "author": "test_escape.py",
+  "mine": null,
+  "info_mine": "",
+  "info_author": "ОТКАЗ 9 C: flip.c, сид 9703·10⁴ + k, правда цела, итераций 21 000, лучший ранг 64 | ОТКАЗ 9 D: flip.c, сид 9704·10⁴ + k, правда цела, итераций 21 000, лучший ранг 51"
+ },
+ "F09": {
+  "id": "F09",
+  "author": null,
+  "mine": "test_escape_r4.py",
+  "info_mine": "ОТКАЗ 3а первое ≤ 48 — первая строка трассы первого вызова, не перезаписано — {'call': 0, 'iters_before': 0, 'sec_in_call': 5}",
+  "info_author": ""
+ },
+ "F10": {
+  "id": "F10",
+  "author": "test_escape.py",
+  "mine": null,
+  "info_mine": "",
+  "info_author": "ОТКАЗ 6д вложение фазы (2,2,2): полная схема и ранг 56 + 8"
+ },
+ "F12": {
+  "id": "F12",
+  "author": null,
+  "mine": null,
+  "info_mine": "",
+  "info_author": ""
+ },
+ "F15": {
+  "id": "F15",
+  "author": "test_escape.py",
+  "mine": null,
+  "info_mine": "",
+  "info_author": "ОТКАЗ 7в C: сиды вызовов разные, s·10⁴ + k"
+ },
+ "F16": {
+  "id": "F16",
+  "author": null,
+  "mine": null,
+  "info_mine": "",
+  "info_author": ""
+ },
+ "F17": {
+  "id": "F17",
+  "author": "test_escape.py",
+  "mine": "test_escape_r4.py",
+  "info_mine": "ОТКАЗ 4в D: сиды фаз s·10⁴ + k, k по всем вызовам",
+  "info_author": "ОТКАЗ 8а D: две лестницы по 7 фаз в порядке Alg. 4 | ОТКАЗ 8в D: итерации фаз — границы по логарифму, всего 700"
+ },
+ "F19": {
+  "id": "F19",
+  "author": null,
+  "mine": "test_escape_r4.py",
+  "info_mine": "KeyError: 'call'",
+  "info_author": ""
+ },
+ "F20": {
+  "id": "F20",
+  "author": null,
+  "mine": "test_escape_r4.py",
+  "info_mine": "ОТКАЗ 5б медиана чётного числа — среднее двух средних (48,5)",
+  "info_author": ""
+ },
+ "F21": {
+  "id": "F21",
+  "author": null,
+  "mine": "test_escape_r4.py",
+  "info_mine": "KeyError: 'best'",
+  "info_author": ""
+ },
+ "F22": {
+  "id": "F22",
+  "author": null,
+  "mine": "test_escape_r4.py",
+  "info_mine": "ОТКАЗ 7б настоящий: сиды 5001–5010, бюджет 10⁹",
+  "info_author": ""
+ }
+}

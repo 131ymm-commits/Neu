@@ -1,0 +1,136 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+f30e38034faa5d5adb134a28f13aac8750c263c1
+OK  step_back: градиенты как у Kid.backward
+OK  многоклеточность (свои веса): градиент против конечных разностей, отн. 6.0e-07
+OK  многоклеточность (общий геном): градиент против конечных разностей, отн. 3.4e-07
+OK  сигнал: на шаге t слышен сигнал партнёра шага t − 1, на шаге 0 — нули
+OK  без сигнала состояние A не зависит от b (утечки мимо канала нет)
+OK  рой: биты левого и правого соседа шага t − 1 (на шаге 0 — «тишина»); чётные видят a, нечётные — b
+OK  голосование большинством
+OK  погибшая клетка: живая слышит нули, ответ организма — по живой клетке
+OK  погибший муравей: соседи слышат от него «тишину», остальные связи целы
+OK  evaluate cells: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate cellscut: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm10: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate talk: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate cut: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate solo: меры последней точки — нет; обычная мера от них не меняется
+OK  cellscut: заглушённый канал на проверке ничего не меняет (сигнал и так нуль)
+OK  общий ответ пары: argmax суммы log P двух малышей
+OK  H — наименьший при бюджете (cellsh — H как у cellsd); параметры по формуле = число весов: S: solo 44, talk 27, cut 27, clone 42, cells 43, cellsd 27, cellscut 27, cellsh 27, swarm 11, swarm10 8; M: solo 100, talk 64, cut 64, clone 97, cells 98, cellsd 65, cellscut 65, cellsh 65, swarm 29, swarm10 23; L: solo 213, talk 144, cut 144, clone 210, cells 211, cellsd 144, cellscut 144, cellsh 144, swarm 67, swarm10 60
+OK  cellscut: веса GRU при рождении — как у cellsd того же сида; после 30 шагов выход сигнала — нули, остальное учится
+OK  swarm10: символы соседей из 10 с задержкой на шаг, на шаге 0 и без связи — «тишина» (10); выборка — в 0..9
+talk10 3 20 in 0.160 ood 0.156 cut 0.132 shuf 0.166 mi 0.38
+talk10 3 40 in 0.289 ood 0.251 cut 0.290 shuf 0.291 mi 0.36
+talk M 3 20 in 0.160 ood 0.156 joint 0.214
+talk M 3 40 in 0.289 ood 0.251 joint 0.309 loss 0.290
+solo 3 20 in 0.305 ood 0.268
+solo 3 40 in 0.329 ood 0.270
+solo M 3 20 in 0.305 ood 0.268
+solo M 3 40 in 0.329 ood 0.270
+cut10 3 20 in 0.222 ood 0.195
+cut10 3 40 in 0.298 ood 0.264
+cut M 3 20 in 0.222 ood 0.195 joint 0.208
+cut M 3 40 in 0.298 ood 0.264 joint 0.323 loss 0.298
+OK  talk при бюджете M = talk10 первой волны (40 шагов, бит в бит)
+OK  solo при бюджете M = solo первой волны (40 шагов, бит в бит)
+OK  cut при бюджете M = cut10 первой волны (40 шагов, бит в бит)
+OK  потеря члена у talk при M = in_cut и ood_cut talk10 первой волны (бит в бит)
+ИТОГ: все проверки прошли
+levels_read: самопроверка на заглушке прошла (L1–L16, парный t, None при неполных сидах, повтор бит в бит, обратные знаки L4 и L15)
+clone L 6 10000 in 0.481 ood 0.395 joint 0.498
+clone L 8 10000 in 0.496 ood 0.404 joint 0.517
+clone L 7 10000 in 0.482 ood 0.395 joint 0.489
+clone L 6 20000 in 0.622 ood 0.530 joint 0.672
+clone L 8 20000 in 0.527 ood 0.441 joint 0.546
+clone L 7 20000 in 0.575 ood 0.493 joint 0.622
+clone L 6 30000 in 0.668 ood 0.576 joint 0.738
+clone L 8 30000 in 0.594 ood 0.497 joint 0.633
+clone L 7 30000 in 0.659 ood 0.553 joint 0.737
+clone L 6 40000 in 0.679 ood 0.600 joint 0.752
+clone L 8 40000 in 0.646 ood 0.550 joint 0.726
+clone L 6 50000 in 0.705 ood 0.638 joint 0.785
+clone L 7 40000 in 0.671 ood 0.585 joint 0.743
+clone L 8 50000 in 0.679 ood 0.594 joint 0.767
+clone L 6 60000 in 0.717 ood 0.624 joint 0.792
+clone L 7 50000 in 0.667 ood 0.592 joint 0.745
+clone L 8 60000 in 0.694 ood 0.612 joint 0.779
+clone L 6 70000 in 0.713 ood 0.626 joint 0.786
+clone L 7 60000 in 0.675 ood 0.601 joint 0.754
+clone L 8 70000 in 0.694 ood 0.620 joint 0.787
+clone L 7 70000 in 0.678 ood 0.589 joint 0.761
+clone L 6 80000 in 0.720 ood 0.640 joint 0.795
+clone L 8 80000 in 0.694 ood 0.614 joint 0.781
+clone L 7 80000 in 0.683 ood 0.601 joint 0.768
+clone L 6 90000 in 0.723 ood 0.632 joint 0.803
+clone L 8 90000 in 0.699 ood 0.614 joint 0.788
+clone L 7 90000 in 0.671 ood 0.605 joint 0.750
+clone L 6 100000 in 0.719 ood 0.646 joint 0.800
+clone L 8 100000 in 0.701 ood 0.617 joint 0.780
+clone L 6 110000 in 0.728 ood 0.638 joint 0.801
+clone L 7 100000 in 0.671 ood 0.608 joint 0.760
+clone L 6 120000 in 0.730 ood 0.647 joint 0.802
+clone L 8 110000 in 0.696 ood 0.626 joint 0.782
+clone L 6 130000 in 0.723 ood 0.631 joint 0.803
+clone L 7 110000 in 0.685 ood 0.610 joint 0.769
+clone L 6 140000 in 0.720 ood 0.639 joint 0.791
+clone L 8 120000 in 0.703 ood 0.620 joint 0.782
+clone L 7 120000 in 0.692 ood 0.610 joint 0.771
+clone L 6 150000 in 0.727 ood 0.628 joint 0.799
+clone L 8 130000 in 0.701 ood 0.623 joint 0.783
+clone L 7 130000 in 0.695 ood 0.605 joint 0.778
+clone L 8 140000 in 0.712 ood 0.636 joint 0.795
+clone L 6 160000 in 0.728 ood 0.657 joint 0.808
+clone L 7 140000 in 0.692 ood 0.618 joint 0.779
+clone L 8 150000 in 0.709 ood 0.624 joint 0.789
+clone L 6 170000 in 0.723 ood 0.635 joint 0.796
+clone L 7 150000 in 0.702 ood 0.623 joint 0.781
+clone L 8 160000 in 0.710 ood 0.623 joint 0.790
+clone L 6 180000 in 0.726 ood 0.634 joint 0.802
+clone L 8 170000 in 0.716 ood 0.634 joint 0.789
+clone L 7 160000 in 0.700 ood 0.610 joint 0.785
+clone L 6 190000 in 0.724 ood 0.645 joint 0.801
+clone L 7 170000 in 0.699 ood 0.630 joint 0.777
+clone L 8 180000 in 0.716 ood 0.640 joint 0.795
+clone L 7 180000 in 0.708 ood 0.617 joint 0.791
+clone L 6 200000 in 0.724 ood 0.652 joint 0.797
+clone L 8 190000 in 0.722 ood 0.642 joint 0.796
+clone L 7 190000 in 0.690 ood 0.629 joint 0.769
+clone L 8 200000 in 0.718 ood 0.638 joint 0.792
+clone L 6 210000 in 0.720 ood 0.651 joint 0.800
+clone L 8 210000 in 0.710 ood 0.639 joint 0.787
+clone L 7 200000 in 0.702 ood 0.627 joint 0.779
+clone L 6 220000 in 0.721 ood 0.647 joint 0.798
+clone L 7 210000 in 0.707 ood 0.615 joint 0.797
+clone L 8 220000 in 0.722 ood 0.645 joint 0.795
+clone L 6 230000 in 0.729 ood 0.641 joint 0.806
+clone L 7 220000 in 0.701 ood 0.626 joint 0.786
+clone L 6 240000 in 0.721 ood 0.644 joint 0.807
+clone L 8 230000 in 0.715 ood 0.644 joint 0.793
+clone L 7 230000 in 0.700 ood 0.627 joint 0.788
+clone L 6 250000 in 0.723 ood 0.641 joint 0.791
+clone L 8 240000 in 0.718 ood 0.643 joint 0.800
+clone L 7 240000 in 0.706 ood 0.624 joint 0.794
+clone L 6 260000 in 0.723 ood 0.641 joint 0.807
+clone L 7 250000 in 0.703 ood 0.623 joint 0.781
+clone L 8 250000 in 0.725 ood 0.639 joint 0.804
+clone L 6 270000 in 0.725 ood 0.653 joint 0.809
+clone L 7 260000 in 0.689 ood 0.625 joint 0.771
+clone L 8 260000 in 0.727 ood 0.639 joint 0.797
+clone L 7 270000 in 0.702 ood 0.623 joint 0.779
+clone L 6 280000 in 0.721 ood 0.643 joint 0.800
+clone L 8 270000 in 0.726 ood 0.636 joint 0.802
+clone L 6 290000 in 0.721 ood 0.656 joint 0.798
+clone L 8 280000 in 0.719 ood 0.643 joint 0.801
+clone L 7 280000 in 0.700 ood 0.637 joint 0.792
+clone L 6 300000 in 0.719 ood 0.646 joint 0.797 loss 0.384
+clone L 7 290000 in 0.708 ood 0.632 joint 0.787
+clone L 8 290000 in 0.713 ood 0.648 joint 0.791
+clone L 7 300000 in 0.702 ood 0.642 joint 0.779 loss 0.376
+clone L 8 300000 in 0.721 ood 0.638 joint 0.799 loss 0.384

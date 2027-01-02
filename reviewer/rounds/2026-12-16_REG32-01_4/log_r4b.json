@@ -1,0 +1,457 @@
+{
+ "extra": [
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_4/patch/test_reg32_read_r3.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_4/patch/test_make_pilot_r3.py"
+ ],
+ "orig": {
+  "r3_pilot": [
+   true,
+   [],
+   1.0
+  ],
+  "r1_pilot": [
+   true,
+   [],
+   11.8
+  ],
+  "r2_pilot": [
+   true,
+   [],
+   9.7
+  ],
+  "mine:test_make_pilot_r3.py": [
+   true,
+   [],
+   0.9
+  ],
+  "author_read": [
+   true,
+   [],
+   0.8
+  ],
+  "r3_read": [
+   true,
+   [],
+   3.0
+  ],
+  "r2_read": [
+   true,
+   [],
+   0.3
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.3
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.5
+  ],
+  "mine:test_reg32_read_r3.py": [
+   true,
+   [],
+   3.3
+  ]
+ },
+ "mutants": {
+  "V01": {
+   "note": "faster: любое различие как «раньше»",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ «ускоряет»: на 2 точки кривой (100 000 шагов) у 4 сидов — да; у 3 — нет; на 1 точку — нет; опора не дошла — не в счёт"
+     ],
+     1.0
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.9
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.9
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 8 (р4, U36) «ускоряет»: раньше у 3 сидов и позже у 1 — нет (раньше < 4), при строке 1 заданий нет; раньше у 4 и позже у 1 — да, задание A"
+     ],
+     4.1
+    ]
+   }
+  },
+  "V02": {
+   "note": "faster: «позже на ≥ 4 точки» тоже в счёт раньше",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.7
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 8 (р4, U36) «ускоряет»: раньше у 3 сидов и позже у 1 — нет (раньше < 4), при строке 1 заданий нет; раньше у 4 и позже у 1 — да, задание A"
+     ],
+     4.8
+    ]
+   }
+  },
+  "V03": {
+   "note": "кандидат: ещё «только X ≥ 6» (6:4)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.5
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.2
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 9 (р4, U21) «кандидат»: 5:3, 6:4, 5:4 — нет; 6:3, 7:3, 5:2 — да; reg − base 5:3 — строки голов нет (10п), 6:3 — 2н при λ 0,3"
+     ],
+     4.8
+    ]
+   }
+  },
+  "V04": {
+   "note": "кандидат: ещё «перевес при ≥ 8 несовпавших» (5:3)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.7
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.9
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 9 (р4, U21) «кандидат»: 5:3, 6:4, 5:4 — нет; 6:3, 7:3, 5:2 — да; reg − base 5:3 — строки голов нет (10п), 6:3 — 2н при λ 0,3"
+     ],
+     4.7
+    ]
+   }
+  },
+  "V05": {
+   "note": "λ голов a ∪ λ головы b после выбора",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     false,
+     [
+      "✗ р3 № 6 б: строка 4 при λ 0,3, головы a — при λ 1: строки обеих λ, λ голов a [1], λ головы b [0,3], задания A и C",
+      "✗ уровни расходятся (мои мутанты р3: T29, T31, T33, T35): кандидат — строки [(4, 0,3), (2, 1)], λ голов a [1], λ головы b [0,3], задания A и C; сильный — строк и λ нет; печать несёт оба уровня и обе λ"
+     ],
+     1.2
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.0
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 10 (р4, U47) головы a только при λ 0,3, строка 4 только при λ 1 (reg1 − base3 2:0 — не кандидат): λ голов a [0,3], λ головы b [1], задания A и C",
+      "✗ 12 (р4, V10) только строка 4 при λ 0,3, голов a нет ни при одной λ: λ голов a [], λ головы b [0,3], задания [A]"
+     ],
+     5.7
+    ]
+   }
+  },
+  "V06": {
+   "note": "печать: «да», если решён хоть один сид опор",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.1
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.2
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 11 (р4, U96) печать строки 1: 15 из 30 — «да»; 14 из 30 и 0 из 30 — «нет»"
+     ],
+     5.5
+    ]
+   }
+  },
+  "V08": {
+   "note": "machines: tee в /dev/null (не в лог)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.1
+    ],
+    "r1_pilot": [
+     true,
+     [],
+     15.2
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     11.1
+    ],
+    "mine:test_make_pilot_r3.py": [
+     false,
+     [
+      "✗ 2б (р4 проверяющего, мой K10) строки machines.txt — и в выводе задания сводки (лог раннера), а не только в файле"
+     ],
+     0.9
+    ]
+   }
+  },
+  "V10": {
+   "note": "λ голов a = λ строки 4, когда голов a нет нигде",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.8
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 12 (р4, V10) только строка 4 при λ 0,3, голов a нет ни при одной λ: λ голов a [], λ головы b [0,3], задания [A]"
+     ],
+     5.9
+    ]
+   }
+  },
+  "V13": {
+   "note": "задания «ускоряющих» — только первой",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.7
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 13 (р4, V13) строка 1, «ускоряют» think и reg1 (разные задания) — в тест оба задания, B и C"
+     ],
+     4.6
+    ]
+   }
+  },
+  "V15": {
+   "note": "строка 11: точка М2 ниже 0 вместо верхней границы (вне правок ea093902)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.9
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 14 (р4, V15) строка 11 (README: «интервал М2 не задевает 0»): base2 − base [−0,01; −0,05; 0,03] — нет (точка ниже 0, интервал задевает 0); [−0,05; −0,09; −0,01] — да"
+     ],
+     4.1
+    ]
+   }
+  }
+ },
+ "wall_s": 40.2
+}

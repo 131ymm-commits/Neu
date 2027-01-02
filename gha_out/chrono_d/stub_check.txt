@@ -1,0 +1,3 @@
+база против кода пилота 834cf39e: журнал бит в бит — True ; поля итога пилота совпали — True ; несовпавшие: [] ; лишние поля у нынешнего кода: ['mm_struct']
+ветви: chrono 10 None | chronoc 10 1 | база None
+CFG_REG сводки = {**FULL, **CFG['g7_msb_df']} kid/lab.py — True ; chrono и chronoc в lab.py — CFG_REG и свои ключи — True ; cfg заглушек: база = CFG_REG — True , расхождений у трёх ветвей — [[], [], []]

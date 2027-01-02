@@ -1,0 +1,22 @@
+{
+ "a_cut": {
+  "status": "alive",
+  "first_fail": null,
+  "sec": 54.7
+ },
+ "r1_cut": {
+  "status": "alive",
+  "first_fail": null,
+  "sec": 54.3
+ },
+ "mine": {
+  "status": "alive",
+  "first_fail": null,
+  "sec": 34.6
+ },
+ "boundary": {
+  "status": "alive",
+  "first_fail": null,
+  "sec": 0.1
+ }
+}

@@ -1,0 +1,41 @@
+# SCHOOL, раунд 3, этап «замысел» (повторный). Предмет — коммит 34196400b6a8492eec24614ae4abcb5555803ad6 (ветка claude/practical-pasteur-86vf4h).
+# Формат строки: <blob> <путь> = git rev-parse 34196400b6a8492eec24614ae4abcb5555803ad6:<путь>; рабочая копия совпадает с коммитом по всем файлам ниже, кроме docs/school/journal.md и tools/self_calibration.py (их изменил 1ec91e8c во время раунда; здесь — ревизия предмета).
+# Шесть файлов ворот Г6 (docs/school/jobs/noah_phone.sh) — в ревизии предмета (= ревизия кода дня 4, 1ec91e8c: код не менялся):
+876299eeeafd5168675a5771865ca317db832267 kid/noah.py
+1df2e053767390c33ad27ba439c1a45889941c1e kid/kid2.py
+f89a073070ff15cc6207f5bc103328df7c991eb7 kid/gru.py
+3416f563e3e782ff79eb1043785320898bf91fd2 kid/dup.py
+b711db0aa34e5e7d8a93aa33be8992bf802c9949 kid/subjects.py
+7d0fc22e840fef11631bb1d1d422608fe6a311c0 kid/school_read.py
+# Проверено в раунде (самопроверки задания дня, страница и сверка JS, шаблоны, генератор, задания, план, журнал, инструменты):
+4b8c7df80c83d358565c4c8fb706d0d0148e0283 kid/test_noah.py
+2bff278cc3123c09ef167c123c612384d1a15f70 kid/test_noah_r1.py
+1b3a04f2c7530713961ebcca4f87d91b059a8c1c kid/test_noah_r2.py
+a4c7a8990de6c0fdc147580bbc9db37bbaa1bffd kid/test_school_boundary_r2.py
+4fa2449794500a17a0da7f05c7357afd5048bf36 kid/test_school_r2fix.py
+462d4c981c0cd5fbe7b5135d5bf1464246bcfa8a kid/test_phone_js.py
+e590e10d7eacaf3ab82dea2248f91fd92bfaa795 kid/phone_harness.js
+ee11788667d390463c7d1627977a2fb904b386b9 kid/export_phone2.py
+c24ba4b3244f1fe598bd9671c9d7f7e3d88a1bf6 apps/phone/index.html
+f8f5f94615d7dea33e368c67ca6f58b54cc1b500 docs/school/jobs/school_day.sh
+d2841d35a6c8c2b6a047ec89b32b9d1ae61851bc docs/school/jobs/noah_phone.sh
+e90b3ea1178a2511e1317cd61871d069716249f7 docs/school/jobs/make_day.py
+42efa5ef5718d57b83907a6a11109eeacb1f83ba docs/school/jobs/test_make_day.py
+f0583c2a7ec248d3b8b698cdaa2dbe9eb92af7f3 docs/school/phone_brain.txt
+98e2f0ffa925b5ecc608e8b51be368426ee681b1 docs/school/README.md
+7c9958e68718146ea3c7c673b2c6fd92dabebeb9 docs/school/journal.md
+41589527265d9d41eadbb3d772d20eaf98bc4ff8 gha_par/school_d03.sh
+0bf6050d30ae5e0a9871d1885f523415603bbd2e .github/workflows/neu-par.yml
+f4198b44dd0018b8da565440bf7d9c340fb5e007 tools/reviewer_track.py
+5809538000f95f189bbc53f0d8406577468579a5 tools/self_calibration.py
+# Состояния и итоги дней 1–2, на которых стоят мои проверки (gha_out/school_d03 и дальше не открывал):
+ab1d2b5de45d8f350c3934d19f590a03baecab18 gha_out/kid6_grow/state/state.npz
+93f0473cf992c2b4f97d2d66567e755c4d8b82d3 gha_out/kid6_grow/state/meta.json
+14e1f6af39ee260192b56ecf5be2e90bec16f9ca gha_out/school_d01/state/state.npz
+156933c538bca50e8ee8e05de39f05ccbda0713c gha_out/school_d01/state/meta.json
+420c73aaa8fd6417e6d906c04a7092b08706ff7e gha_out/school_d01/summary.json
+31bf795c1d519942f82bbb674bc8e55f69e3567b gha_out/school_d01_v2/summary.json
+da5e101d7a4e97b7204ad268731a95ebe1100504 gha_out/school_d02/state/state.npz
+d481b5189f4393abefa698d71c1114bac5a3468f gha_out/school_d02/state/meta.json
+c7b9161c6a09968c5a394508bf52baedae222017 gha_out/school_d02/summary.json
+638f68dbf8e6957e18e128977449ee94a942a367 gha_out/school_d02/log.jsonl.gz

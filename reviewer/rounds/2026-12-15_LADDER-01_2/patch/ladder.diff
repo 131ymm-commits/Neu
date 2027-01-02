@@ -1,0 +1,13 @@
+--- a/kid/ladder.py
++++ b/kid/ladder.py
+@@ -393,7 +393,9 @@
+     """Период уроков; кривая — точность по задачам new в сутки 0 и каждые every суток."""
+     curve = [curve_point(net, new)] if new else []
+     for d in range(ndays):
+-        live_day(net, st, seed, aid, arm, d, new, old, s, brakes, slow)
++        # замедленная ссылка (R90slow2/4) учится целыми сутками — каждые slow-е сутки (день, ночь, консолидация): тогда она —
++        # тот же процесс R90 во времени t/slow (по распределению), и ожидаемый FT из префикса R90 известен (проверяющий, р2)
++        if d % slow == 0: live_day(net, st, seed, aid, arm, d, new, old, s, brakes)
+         if new and (d + 1) % every == 0: curve.append(curve_point(net, new))
+     return curve
+ 

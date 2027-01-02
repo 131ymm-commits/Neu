@@ -1,0 +1,8 @@
+kid/ladder_read.py — как в cd353daf1f8b3ab337731f408f847eeb2113bbb0
+kid/tstat.py — как в cd353daf1f8b3ab337731f408f847eeb2113bbb0
+kid/test_ladder_read.py — как в cd353daf1f8b3ab337731f408f847eeb2113bbb0
+tools/raw_status.py — как в cd353daf1f8b3ab337731f408f847eeb2113bbb0
+tools/test_raw_status.py — как в cd353daf1f8b3ab337731f408f847eeb2113bbb0
+experiments/2026-12-15_LADDER-01/exclusions_pilot.json — как в cd353daf1f8b3ab337731f408f847eeb2113bbb0
+experiments/2026-12-15_LADDER-01/pilot_job_times.json — как в cd353daf1f8b3ab337731f408f847eeb2113bbb0
+файлов: life 20, cause 10

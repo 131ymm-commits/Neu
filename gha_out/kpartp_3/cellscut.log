@@ -1,0 +1,40 @@
+cellscut 12 детство 10000 old 0.829
+cellscut 12 детство 20000 old 0.999
+cellscut 12 детство 30000 old 1.000
+cellscut 12 детство 40000 old 1.000
+cellscut 12 детство 50000 old 1.000
+cellscut 12 детство 60000 old 0.999
+cellscut 12 детство 70000 old 0.999
+cellscut 12 детство 80000 old 1.000
+cellscut 12 детство 90000 old 1.000
+cellscut 12 детство 100000 old 1.000
+cellscut 12 10000 new 0.466 ood 0.396 old 0.547 mute 0.466 A 0.254 B 0.380
+cellscut 12 20000 new 0.469 ood 0.378 old 0.465 mute 0.469 A 0.247 B 0.383
+cellscut 12 30000 new 0.479 ood 0.393 old 0.456 mute 0.479 A 0.244 B 0.384
+cellscut 12 40000 new 0.481 ood 0.386 old 0.425 mute 0.481 A 0.250 B 0.389
+cellscut 12 50000 new 0.467 ood 0.399 old 0.399 mute 0.467 A 0.257 B 0.392
+cellscut 12 60000 new 0.471 ood 0.416 old 0.393 mute 0.471 A 0.258 B 0.380
+cellscut 12 70000 new 0.486 ood 0.403 old 0.387 mute 0.486 A 0.259 B 0.384
+cellscut 12 80000 new 0.487 ood 0.397 old 0.379 mute 0.487 A 0.260 B 0.384
+cellscut 12 90000 new 0.483 ood 0.391 old 0.359 mute 0.483 A 0.258 B 0.385
+cellscut 12 100000 new 0.486 ood 0.401 old 0.361 mute 0.486 A 0.260 B 0.385
+cellscut 12 110000 new 0.481 ood 0.398 old 0.351 mute 0.481 A 0.255 B 0.383
+cellscut 12 120000 new 0.484 ood 0.388 old 0.350 mute 0.484 A 0.257 B 0.384
+cellscut 12 130000 new 0.480 ood 0.401 old 0.353 mute 0.480 A 0.268 B 0.387
+cellscut 12 140000 new 0.475 ood 0.391 old 0.352 mute 0.475 A 0.260 B 0.389
+cellscut 12 150000 new 0.471 ood 0.384 old 0.340 mute 0.471 A 0.263 B 0.384
+cellscut 12 160000 new 0.476 ood 0.396 old 0.345 mute 0.476 A 0.261 B 0.388
+cellscut 12 170000 new 0.490 ood 0.412 old 0.345 mute 0.490 A 0.263 B 0.383
+cellscut 12 180000 new 0.492 ood 0.403 old 0.330 mute 0.492 A 0.267 B 0.386
+cellscut 12 190000 new 0.484 ood 0.391 old 0.329 mute 0.484 A 0.264 B 0.384
+cellscut 12 200000 new 0.482 ood 0.397 old 0.335 mute 0.482 A 0.264 B 0.384
+cellscut 12 210000 new 0.492 ood 0.393 old 0.338 mute 0.492 A 0.267 B 0.383
+cellscut 12 220000 new 0.496 ood 0.392 old 0.330 mute 0.496 A 0.267 B 0.387
+cellscut 12 230000 new 0.483 ood 0.395 old 0.328 mute 0.483 A 0.265 B 0.384
+cellscut 12 240000 new 0.484 ood 0.391 old 0.323 mute 0.484 A 0.267 B 0.383
+cellscut 12 250000 new 0.483 ood 0.394 old 0.329 mute 0.483 A 0.269 B 0.388
+cellscut 12 260000 new 0.485 ood 0.392 old 0.319 mute 0.485 A 0.266 B 0.384
+cellscut 12 270000 new 0.490 ood 0.384 old 0.326 mute 0.490 A 0.268 B 0.387
+cellscut 12 280000 new 0.490 ood 0.406 old 0.321 mute 0.490 A 0.271 B 0.389
+cellscut 12 290000 new 0.483 ood 0.393 old 0.311 mute 0.483 A 0.267 B 0.384
+cellscut 12 300000 new 0.484 ood 0.400 old 0.314 mute 0.484 A 0.270 B 0.387

@@ -1,0 +1,28 @@
+{
+ "start": "2026-12-14 08:14:09",
+ "args": [
+  "--steps",
+  "100000",
+  "--seeds",
+  "0-9",
+  "--mods",
+  "3,7,9,11,13,37,41,101",
+  "--par",
+  "4"
+ ],
+ "sha256": {
+  "kid2.py": "f96e11eb1df01541d85e9d91e504bbe56e2b13d129e66a11d2156e92ef1c481c",
+  "gru.py": "86b44e58188f1f8415f98372611a22fed53e876a71313c07ebad94167b14e2b2",
+  "modlab.py": "78cc322ae772a0cccf1734be9ed805cda9a7332cb3d52517aa41710560cf7c68"
+ },
+ "hash_mismatch": [],
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.1.3"
+ },
+ "cpu": 4,
+ "returncode": 0,
+ "seconds": 15392.8,
+ "summary_returncode": 0,
+ "end": "2026-12-14 12:30:43"
+}

@@ -1,0 +1,671 @@
+{
+ "0.0": {
+  "n": 10,
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "n_no_cand": 0,
+  "n_cand_median": 99.0,
+  "tie_n_by_seed": [
+   99,
+   49,
+   99,
+   99,
+   52,
+   98,
+   99,
+   99,
+   99,
+   99
+  ],
+  "n_cand_by_seed": [
+   99,
+   100,
+   99,
+   99,
+   100,
+   98,
+   99,
+   99,
+   99,
+   99
+  ],
+  "final": {
+   "solved": 0.9,
+   "mean": 0.9371666666666666,
+   "by_seed_solved": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gap": 0.0295,
+   "n_is_final": 10,
+   "by_seed_step": [
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000
+   ],
+   "median_step": 100000.0,
+   "curse": 0.0
+  },
+  "probe_tie": {
+   "solved": 0.9920928278071134,
+   "mean": 0.9978013430022358,
+   "by_seed_solved": [
+    1.0,
+    0.9795918367346939,
+    1.0,
+    1.0,
+    0.9615384615384616,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9797979797979798
+   ],
+   "gap": 0.0021986569977641415,
+   "n_is_final": 0,
+   "by_seed_step": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "curse": 0.0
+  },
+  "probe_nll": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gap": 0.0,
+   "n_is_final": 1,
+   "by_seed_step": [
+    58000,
+    29000,
+    68000,
+    75000,
+    99000,
+    100000,
+    98000,
+    99000,
+    96000,
+    40000
+   ],
+   "median_step": 85500.0,
+   "curse": 0.0
+  },
+  "probe_acc": {
+   "solved": 0.9,
+   "mean": 0.95,
+   "by_seed_solved": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gap": 0.05,
+   "n_is_final": 9,
+   "by_seed_step": [
+    100000,
+    98000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000
+   ],
+   "median_step": 100000.0,
+   "curse": 0.0
+  },
+  "probe_first": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gap": 0.0,
+   "n_is_final": 0,
+   "by_seed_step": [
+    2000,
+    1000,
+    2000,
+    2000,
+    1000,
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "median_step": 2000.0,
+   "curse": 0.0
+  },
+  "first_cand": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gap": 0.0,
+   "n_is_final": 0,
+   "by_seed_step": [
+    2000,
+    1000,
+    2000,
+    2000,
+    1000,
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "median_step": 2000.0,
+   "curse": 0.0
+  },
+  "last_cand": {
+   "solved": 0.9,
+   "mean": 0.9371666666666666,
+   "by_seed_solved": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gap": 0.0295,
+   "n_is_final": 10,
+   "by_seed_step": [
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000
+   ],
+   "median_step": 100000.0,
+   "curse": 0.0
+  },
+  "rand": {
+   "solved": 0.896979797979798,
+   "mean": 0.9371353409090908,
+   "by_seed_solved": [
+    1.0,
+    0.49,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9797979797979798
+   ],
+   "gap": 0.003994659090909092,
+   "n_is_final": 0,
+   "by_seed_step": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "curse": 0.00031666666666666616
+  },
+  "oracle": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "probe_tie_minus_rand_solved": [
+   0.0951,
+   -0.0239,
+   0.2142
+  ],
+  "probe_tie_minus_rand_solved_pt": [
+   0.0951,
+   -0.0484,
+   0.2386
+  ],
+  "probe_tie_minus_rand_mean": [
+   0.0607,
+   -0.0172,
+   0.1386
+  ],
+  "probe_tie_minus_rand_mean_pt": [
+   0.0607,
+   -0.0358,
+   0.1571
+  ],
+  "probe_tie_minus_final_solved": [
+   0.0921,
+   -0.0913,
+   0.2755
+  ],
+  "probe_tie_minus_final_solved_pt": [
+   0.0921,
+   -0.1312,
+   0.3154
+  ],
+  "probe_tie_minus_final_mean": [
+   0.0606,
+   -0.0561,
+   0.1774
+  ],
+  "probe_tie_minus_final_mean_pt": [
+   0.0606,
+   -0.0795,
+   0.2008
+  ],
+  "probe_nll_minus_rand_solved": [
+   0.103,
+   -0.0223,
+   0.2284
+  ],
+  "probe_nll_minus_rand_solved_pt": [
+   0.103,
+   -0.0486,
+   0.2547
+  ],
+  "probe_nll_minus_rand_mean": [
+   0.0629,
+   -0.0196,
+   0.1453
+  ],
+  "probe_nll_minus_rand_mean_pt": [
+   0.0629,
+   -0.0364,
+   0.1622
+  ],
+  "probe_nll_minus_final_solved": [
+   0.1,
+   -0.0859,
+   0.2859
+  ],
+  "probe_nll_minus_final_solved_pt": [
+   0.1,
+   -0.1262,
+   0.3262
+  ],
+  "probe_nll_minus_final_mean": [
+   0.0628,
+   -0.0531,
+   0.1788
+  ],
+  "probe_nll_minus_final_mean_pt": [
+   0.0628,
+   -0.0793,
+   0.205
+  ],
+  "probe_acc_minus_rand_solved": [
+   0.003,
+   -0.1366,
+   0.1426
+  ],
+  "probe_acc_minus_rand_solved_pt": [
+   0.003,
+   -0.164,
+   0.17
+  ],
+  "probe_acc_minus_rand_mean": [
+   0.0129,
+   -0.0845,
+   0.1102
+  ],
+  "probe_acc_minus_rand_mean_pt": [
+   0.0129,
+   -0.1036,
+   0.1293
+  ],
+  "probe_acc_minus_final_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_acc_minus_final_solved_pt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_acc_minus_final_mean": [
+   0.0128,
+   -0.0102,
+   0.0359
+  ],
+  "probe_acc_minus_final_mean_pt": [
+   0.0128,
+   -0.0162,
+   0.0419
+  ],
+  "probe_first_minus_rand_solved": [
+   0.103,
+   -0.0237,
+   0.2297
+  ],
+  "probe_first_minus_rand_solved_pt": [
+   0.103,
+   -0.0486,
+   0.2547
+  ],
+  "probe_first_minus_rand_mean": [
+   0.0629,
+   -0.0191,
+   0.1448
+  ],
+  "probe_first_minus_rand_mean_pt": [
+   0.0629,
+   -0.0364,
+   0.1622
+  ],
+  "probe_first_minus_final_solved": [
+   0.1,
+   -0.0845,
+   0.2845
+  ],
+  "probe_first_minus_final_solved_pt": [
+   0.1,
+   -0.1262,
+   0.3262
+  ],
+  "probe_first_minus_final_mean": [
+   0.0628,
+   -0.0517,
+   0.1774
+  ],
+  "probe_first_minus_final_mean_pt": [
+   0.0628,
+   -0.0793,
+   0.205
+  ],
+  "first_cand_minus_rand_solved": [
+   0.103,
+   -0.0218,
+   0.2279
+  ],
+  "first_cand_minus_rand_solved_pt": [
+   0.103,
+   -0.0486,
+   0.2547
+  ],
+  "first_cand_minus_rand_mean": [
+   0.0629,
+   -0.0184,
+   0.1441
+  ],
+  "first_cand_minus_rand_mean_pt": [
+   0.0629,
+   -0.0364,
+   0.1622
+  ],
+  "first_cand_minus_final_solved": [
+   0.1,
+   -0.0882,
+   0.2882
+  ],
+  "first_cand_minus_final_solved_pt": [
+   0.1,
+   -0.1262,
+   0.3262
+  ],
+  "first_cand_minus_final_mean": [
+   0.0628,
+   -0.0522,
+   0.1779
+  ],
+  "first_cand_minus_final_mean_pt": [
+   0.0628,
+   -0.0793,
+   0.205
+  ],
+  "last_cand_minus_rand_solved": [
+   0.003,
+   -0.1339,
+   0.1399
+  ],
+  "last_cand_minus_rand_solved_pt": [
+   0.003,
+   -0.164,
+   0.17
+  ],
+  "last_cand_minus_rand_mean": [
+   0.0,
+   -0.1146,
+   0.1147
+  ],
+  "last_cand_minus_rand_mean_pt": [
+   0.0,
+   -0.1365,
+   0.1365
+  ],
+  "last_cand_minus_final_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "last_cand_minus_final_solved_pt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "last_cand_minus_final_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "last_cand_minus_final_mean_pt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "oracle_minus_rand_solved": [
+   0.103,
+   -0.0216,
+   0.2276
+  ],
+  "oracle_minus_rand_solved_pt": [
+   0.103,
+   -0.0486,
+   0.2547
+  ],
+  "oracle_minus_rand_mean": [
+   0.0629,
+   -0.0187,
+   0.1444
+  ],
+  "oracle_minus_rand_mean_pt": [
+   0.0629,
+   -0.0364,
+   0.1622
+  ],
+  "oracle_minus_final_solved": [
+   0.1,
+   -0.0868,
+   0.2868
+  ],
+  "oracle_minus_final_solved_pt": [
+   0.1,
+   -0.1262,
+   0.3262
+  ],
+  "oracle_minus_final_mean": [
+   0.0628,
+   -0.0561,
+   0.1818
+  ],
+  "oracle_minus_final_mean_pt": [
+   0.0628,
+   -0.0793,
+   0.205
+  ],
+  "test_probe_tie_vs_rand": {
+   "stat": 0.0951,
+   "p_upper_mc": 0.0,
+   "p_lower_mc": 1.0,
+   "p_two_sided_doubled": 0.0,
+   "p_two_sided_mc": 0.0,
+   "draws": 100000
+  },
+  "test_probe_nll_vs_rand": {
+   "stat": 0.103,
+   "p_upper_mc": 0.24024,
+   "p_lower_mc": 1.0,
+   "p_two_sided_doubled": 0.48048,
+   "p_two_sided_mc": 0.24533,
+   "draws": 100000
+  },
+  "test_probe_acc_vs_rand": {
+   "stat": 0.003,
+   "p_upper_mc": 0.73378,
+   "p_lower_mc": 0.75976,
+   "p_two_sided_doubled": 1.0,
+   "p_two_sided_mc": 1.0,
+   "draws": 100000
+  },
+  "test_probe_first_vs_rand": {
+   "stat": 0.103,
+   "p_upper_mc": 0.24024,
+   "p_lower_mc": 1.0,
+   "p_two_sided_doubled": 0.48048,
+   "p_two_sided_mc": 0.24533,
+   "draws": 100000
+  },
+  "test_first_cand_vs_rand": {
+   "stat": 0.103,
+   "p_upper_mc": 0.24024,
+   "p_lower_mc": 1.0,
+   "p_two_sided_doubled": 0.48048,
+   "p_two_sided_mc": 0.24533,
+   "draws": 100000
+  },
+  "test_last_cand_vs_rand": {
+   "stat": 0.003,
+   "p_upper_mc": 0.73378,
+   "p_lower_mc": 0.75976,
+   "p_two_sided_doubled": 1.0,
+   "p_two_sided_mc": 1.0,
+   "draws": 100000
+  },
+  "test_probe_nll_minus_final_sign": {
+   "n_discordant": 1,
+   "plus": 1,
+   "p_two_sided_exact": 1.0
+  },
+  "test_first_cand_minus_final_sign": {
+   "n_discordant": 1,
+   "plus": 1,
+   "p_two_sided_exact": 1.0
+  },
+  "test_probe_nll_minus_first_cand_sign": {
+   "n_discordant": 0,
+   "plus": 0,
+   "p_two_sided_exact": 1.0
+  },
+  "probe_nll_minus_first_cand_solved_pt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "test_probe_nll_minus_last_cand_sign": {
+   "n_discordant": 1,
+   "plus": 1,
+   "p_two_sided_exact": 1.0
+  },
+  "probe_nll_minus_last_cand_solved_pt": [
+   0.1,
+   -0.1262,
+   0.3262
+  ]
+ }
+}

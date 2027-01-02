@@ -1,0 +1,63 @@
+{
+ "days": [
+  6290,
+  6782,
+  493
+ ],
+ "12": {
+  "acc17_mean": 0.9814,
+  "acc17_sd": 0.0111,
+  "acc17_min": 0.9029,
+  "acc17_max": 0.9986,
+  "ood10_sd": 0.0406,
+  "acc17_sd_of_daily_diff/√2": 0.0086
+ },
+ "29": {
+  "acc17_mean": 0.9944,
+  "acc17_sd": 0.0033,
+  "acc17_min": 0.9771,
+  "acc17_max": 1.0,
+  "ood10_sd": 0.0124,
+  "acc17_sd_of_daily_diff/√2": 0.0022
+ },
+ "30": {
+  "acc17_mean": 0.9954,
+  "acc17_sd": 0.0031,
+  "acc17_min": 0.9829,
+  "acc17_max": 1.0,
+  "ood10_sd": 0.0238,
+  "acc17_sd_of_daily_diff/√2": 0.0021
+ },
+ "31": {
+  "acc17_mean": 0.979,
+  "acc17_sd": 0.0113,
+  "acc17_min": 0.9343,
+  "acc17_max": 0.9957,
+  "ood10_sd": 0.0412,
+  "acc17_sd_of_daily_diff/√2": 0.0042
+ },
+ "32": {
+  "acc17_mean": 0.5579,
+  "acc17_sd": 0.0094,
+  "acc17_min": 0.5243,
+  "acc17_max": 0.59,
+  "ood10_sd": 0.0224,
+  "acc17_sd_of_daily_diff/√2": 0.0086
+ },
+ "33": {
+  "acc17_mean": 0.9825,
+  "acc17_sd": 0.0059,
+  "acc17_min": 0.9557,
+  "acc17_max": 0.9957,
+  "ood10_sd": 0.0281,
+  "acc17_sd_of_daily_diff/√2": 0.0041
+ },
+ "34": {
+  "acc17_mean": 0.9975,
+  "acc17_sd": 0.0021,
+  "acc17_min": 0.9886,
+  "acc17_max": 1.0,
+  "ood10_sd": 0.0133,
+  "acc17_sd_of_daily_diff/√2": 0.0017
+ }
+}

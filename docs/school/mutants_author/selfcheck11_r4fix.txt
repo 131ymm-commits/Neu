@@ -1,0 +1,13 @@
+с 17:16:52
+kid/test_noah.py: ИТОГ: всё прошло
+kid/test_noah_r1.py --all: ИТОГ: всё прошло
+kid/test_noah_r2.py --all: ИТОГ: всё прошло
+kid/test_school_boundary_r2.py: ИТОГ: всё прошло
+docs/school/jobs/test_make_day.py --all: ИТОГ: всё прошло
+kid/test_school_r2fix.py --all: ИТОГ: всё прошло
+kid/test_school_r3.py --all: ИТОГ: всё прошло
+kid/test_school_retry_r3.py: ИТОГ: всё прошло
+kid/test_school_r3fix.py --all: ИТОГ: всё прошло
+kid/test_school_r4.py --all: ИТОГ: всё прошло
+kid/test_school_r4fix.py --all: ИТОГ: всё прошло
+до 17:24:15

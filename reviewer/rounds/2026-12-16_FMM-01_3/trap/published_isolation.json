@@ -1,0 +1,128 @@
+[
+ {
+  "file": "444-47-mod2.exp",
+  "rows": 47,
+  "rank_mod2": 47,
+  "truth_mod2": true,
+  "pairs_common_factor": 0,
+  "pairs_two_common": 0,
+  "isolated": true
+ },
+ {
+  "file": "444-49-mod0.exp",
+  "rows": 49,
+  "rank_mod2": 49,
+  "truth_mod2": true,
+  "pairs_common_factor": 0,
+  "pairs_two_common": 0,
+  "isolated": true
+ },
+ {
+  "file": "445-60-mod2.exp",
+  "rows": 60,
+  "rank_mod2": 60,
+  "truth_mod2": true,
+  "pairs_common_factor": 10,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "445-62-mod0.exp",
+  "rows": 62,
+  "rank_mod2": 62,
+  "truth_mod2": true,
+  "pairs_common_factor": 5,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "455-76-mod0.exp",
+  "rows": 76,
+  "rank_mod2": 76,
+  "truth_mod2": true,
+  "pairs_common_factor": 3,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "555-95-mod2.exp",
+  "rows": 95,
+  "rank_mod2": 95,
+  "truth_mod2": true,
+  "pairs_common_factor": 29,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "555-97-mod0.exp",
+  "rows": 97,
+  "rank_mod2": 97,
+  "truth_mod2": true,
+  "pairs_common_factor": 15,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "555-97-mod0a.exp",
+  "rows": 97,
+  "rank_mod2": 97,
+  "truth_mod2": true,
+  "pairs_common_factor": 16,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "345-47-mod0.exp",
+  "rows": 47,
+  "rank_mod2": 47,
+  "truth_mod2": true,
+  "pairs_common_factor": 4,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "355-58-mod0.exp",
+  "rows": 58,
+  "rank_mod2": 58,
+  "truth_mod2": true,
+  "pairs_common_factor": 8,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "255-40-mod0.exp",
+  "rows": 40,
+  "rank_mod2": 40,
+  "truth_mod2": true,
+  "pairs_common_factor": 2,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "245-33-mod0.exp",
+  "rows": 33,
+  "rank_mod2": 33,
+  "truth_mod2": true,
+  "pairs_common_factor": 7,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "344-38-mod0.exp",
+  "rows": 38,
+  "rank_mod2": 38,
+  "truth_mod2": true,
+  "pairs_common_factor": 5,
+  "pairs_two_common": 0,
+  "isolated": false
+ },
+ {
+  "file": "335-36-mod0.exp",
+  "rows": 36,
+  "rank_mod2": 36,
+  "truth_mod2": true,
+  "pairs_common_factor": 3,
+  "pairs_two_common": 0,
+  "isolated": false
+ }
+]

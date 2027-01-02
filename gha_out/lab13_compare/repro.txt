@@ -1,0 +1,1 @@
+raw против lab11_g7_msb: сидов 10; наибольшее расхождение по сиду: ign 0, self 0, self_T 0, ood10 0, forget 0, open 0, ood13 0

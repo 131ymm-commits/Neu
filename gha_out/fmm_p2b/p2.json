@@ -1,0 +1,378 @@
+{
+ "runs": [
+  {
+   "key": "f235_s2008",
+   "format": "235",
+   "seed": 2008,
+   "target": 0,
+   "km_from_standard": 25,
+   "rc": 0,
+   "wall": 3600.002,
+   "stderr": "",
+   "ok": true,
+   "best": 25,
+   "best_irreducible": true,
+   "current": 25,
+   "summary": {
+    "best": 25,
+    "flips": 1334557492,
+    "sec": 3600.0,
+    "tries": 2104,
+    "plus": 0,
+    "reverts": 0,
+    "reductions": 850,
+    "stuck": 0
+   },
+   "traj": [
+    [
+     30,
+     0
+    ],
+    [
+     29,
+     28692788
+    ],
+    [
+     28,
+     33291541
+    ],
+    [
+     27,
+     39467721
+    ],
+    [
+     26,
+     64773461
+    ],
+    [
+     25,
+     1334557492
+    ]
+   ],
+   "flips_per_s": 370710.4
+  },
+  {
+   "key": "f244_s2009",
+   "format": "244",
+   "seed": 2009,
+   "target": 0,
+   "km_from_standard": 26,
+   "rc": 0,
+   "wall": 3600.003,
+   "stderr": "",
+   "ok": true,
+   "best": 26,
+   "best_irreducible": true,
+   "current": 26,
+   "summary": {
+    "best": 26,
+    "flips": 1945952560,
+    "sec": 3600.001,
+    "tries": 2966,
+    "plus": 0,
+    "reverts": 0,
+    "reductions": 1166,
+    "stuck": 0
+   },
+   "traj": [
+    [
+     32,
+     0
+    ],
+    [
+     31,
+     88434856
+    ],
+    [
+     30,
+     96185430
+    ],
+    [
+     29,
+     102006855
+    ],
+    [
+     28,
+     108929990
+    ],
+    [
+     27,
+     356597052
+    ],
+    [
+     26,
+     1945952560
+    ]
+   ],
+   "flips_per_s": 540542.2
+  },
+  {
+   "key": "f245_s2011",
+   "format": "245",
+   "seed": 2011,
+   "target": 0,
+   "km_from_standard": 33,
+   "rc": 0,
+   "wall": 3600.005,
+   "stderr": "",
+   "ok": true,
+   "best": 39,
+   "best_irreducible": true,
+   "current": 39,
+   "summary": {
+    "best": 39,
+    "flips": 393933208,
+    "sec": 3600.003,
+    "tries": 407,
+    "plus": 0,
+    "reverts": 0,
+    "reductions": 21,
+    "stuck": 0
+   },
+   "traj": [
+    [
+     40,
+     0
+    ],
+    [
+     39,
+     393933208
+    ]
+   ],
+   "flips_per_s": 109425.8
+  },
+  {
+   "key": "f255_s2013",
+   "format": "255",
+   "seed": 2013,
+   "target": 0,
+   "km_from_standard": 40,
+   "rc": 0,
+   "wall": 3600.004,
+   "stderr": "",
+   "ok": true,
+   "best": 49,
+   "best_irreducible": true,
+   "current": 49,
+   "summary": {
+    "best": 49,
+    "flips": 382135590,
+    "sec": 3600.003,
+    "tries": 384,
+    "plus": 0,
+    "reverts": 0,
+    "reductions": 1,
+    "stuck": 0
+   },
+   "traj": [
+    [
+     50,
+     0
+    ],
+    [
+     49,
+     382135590
+    ]
+   ],
+   "flips_per_s": 106148.7
+  },
+  {
+   "key": "f334_s2010",
+   "format": "334",
+   "seed": 2010,
+   "target": 0,
+   "km_from_standard": 29,
+   "rc": 0,
+   "wall": 3600.002,
+   "stderr": "",
+   "ok": true,
+   "best": 29,
+   "best_irreducible": true,
+   "current": 29,
+   "summary": {
+    "best": 29,
+    "flips": 2062318947,
+    "sec": 3600.001,
+    "tries": 3233,
+    "plus": 0,
+    "reverts": 0,
+    "reductions": 1221,
+    "stuck": 0
+   },
+   "traj": [
+    [
+     36,
+     0
+    ],
+    [
+     35,
+     1222949
+    ],
+    [
+     34,
+     2394401
+    ],
+    [
+     33,
+     4197564
+    ],
+    [
+     32,
+     8332417
+    ],
+    [
+     31,
+     34369037
+    ],
+    [
+     30,
+     370683337
+    ],
+    [
+     29,
+     2062318947
+    ]
+   ],
+   "flips_per_s": 572866.2
+  },
+  {
+   "key": "f335_s2012",
+   "format": "335",
+   "seed": 2012,
+   "target": 0,
+   "km_from_standard": 36,
+   "rc": 0,
+   "wall": 3600.005,
+   "stderr": "",
+   "ok": true,
+   "best": 37,
+   "best_irreducible": true,
+   "current": 37,
+   "summary": {
+    "best": 37,
+    "flips": 1331949181,
+    "sec": 3600.002,
+    "tries": 2683,
+    "plus": 0,
+    "reverts": 0,
+    "reductions": 1511,
+    "stuck": 0
+   },
+   "traj": [
+    [
+     45,
+     0
+    ],
+    [
+     44,
+     10021929
+    ],
+    [
+     43,
+     15002695
+    ],
+    [
+     42,
+     21802842
+    ],
+    [
+     41,
+     34349785
+    ],
+    [
+     40,
+     60914591
+    ],
+    [
+     39,
+     114590975
+    ],
+    [
+     38,
+     285922905
+    ],
+    [
+     37,
+     1331949181
+    ]
+   ],
+   "flips_per_s": 369985.7
+  },
+  {
+   "key": "f344_s2014",
+   "format": "344",
+   "seed": 2014,
+   "target": 0,
+   "km_from_standard": 38,
+   "rc": 0,
+   "wall": 3600.003,
+   "stderr": "",
+   "ok": true,
+   "best": 39,
+   "best_irreducible": true,
+   "current": 39,
+   "summary": {
+    "best": 39,
+    "flips": 1194064121,
+    "sec": 3600.001,
+    "tries": 2768,
+    "plus": 0,
+    "reverts": 0,
+    "reductions": 1736,
+    "stuck": 0
+   },
+   "traj": [
+    [
+     48,
+     0
+    ],
+    [
+     47,
+     20384295
+    ],
+    [
+     46,
+     27939181
+    ],
+    [
+     45,
+     33665841
+    ],
+    [
+     44,
+     41063357
+    ],
+    [
+     43,
+     60448620
+    ],
+    [
+     42,
+     104200374
+    ],
+    [
+     41,
+     202860232
+    ],
+    [
+     40,
+     570974053
+    ],
+    [
+     39,
+     1194064121
+    ]
+   ],
+   "flips_per_s": 331684.4
+  }
+ ],
+ "criterion": {
+  "rule": "форматы с n·m·p ≤ 27: достигнут известный ранг (MUST) в пределах времени; все схемы прошли правду",
+  "must": {},
+  "truth": true,
+  "passed": null
+ },
+ "part": "p2",
+ "wall_total": 7200.3,
+ "dry": false
+}

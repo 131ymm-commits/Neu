@@ -1,0 +1,8 @@
+kid/social.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38
+kid/kid2.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38
+kid/gru.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38
+kid/tstat.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38
+kid/social_read.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38
+kid/social01_test.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38
+kid/social01_mutants.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38
+kid/test_social.py — как в регистрации 530e038ca6aefb09239243b83f945589626b6c38

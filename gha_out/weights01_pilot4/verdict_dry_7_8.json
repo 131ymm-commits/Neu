@@ -1,0 +1,257 @@
+{
+ "file": "gha_out/weights01_pilot4/wdiary_b.json",
+ "pairs": [
+  {
+   "k": 7,
+   "day_a": 8601,
+   "day_b": 8964,
+   "path_b": "gha_out/school_d07/state",
+   "grows_in_pair": false,
+   "items": {
+    "З1": {
+     "values": {
+      "kid": 46.76097481811949,
+      "twin": 32.40992281953716
+     },
+     "pass": true,
+     "alpha": 9.659341372218401e-05,
+     "law": true
+    },
+    "З2": {
+     "values": {
+      "kid": 0,
+      "twin": 0,
+      "kid_B": 199,
+      "twin_B": 199
+     },
+     "pass": true,
+     "alpha": 0.005,
+     "law": true
+    },
+    "З3": {
+     "values": {
+      "kid": 0.567337552934748,
+      "twin": 0.5465188429601241,
+      "kid_n": 219610,
+      "twin_n": 219180
+     },
+     "pass": true,
+     "alpha": 0.0001,
+     "law": true
+    },
+    "З4": {
+     "values": {
+      "kid": -31.53832217058752
+     },
+     "pass": true,
+     "alpha": 0.0001,
+     "law": true
+    },
+    "З5": {
+     "values": {
+      "point": 0.024362211756371988,
+      "sd": 0.000836885575890765
+     },
+     "pass": true,
+     "alpha": 0.0001,
+     "law": true
+    },
+    "З6": {
+     "values": {
+      "kid": 70.11275940707998,
+      "twin": 49.17178477235987,
+      "kid_gauss": 119.21757204359207,
+      "twin_gauss": 120.07569606944466
+     },
+     "pass": true,
+     "alpha": null,
+     "law": true
+    },
+    "П1": {
+     "values": {
+      "kid": 0.8176941272177558,
+      "twin": 0.6578997479432261
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    },
+    "П2": {
+     "values": {
+      "kid": 192
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    },
+    "П3": {
+     "values": {
+      "a": 1.4250375277200815,
+      "b": 1.4290565406240388
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    },
+    "П4": {
+     "values": {
+      "kid": 0.005014925121057612
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    },
+    "П5": {
+     "values": {
+      "kid": 0.4943158296977996
+     },
+     "pass": false,
+     "alpha": null,
+     "law": false
+    },
+    "П6": {
+     "values": {
+      "kid": -0.06726301620069812,
+      "twin": 0.083914862606553
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    }
+   }
+  },
+  {
+   "k": 8,
+   "day_a": 8964,
+   "day_b": 9414,
+   "path_b": "gha_out/school_d08/state",
+   "grows_in_pair": true,
+   "items": {
+    "З1": {
+     "values": {
+      "kid": 34.38606450502627,
+      "twin": 31.95022687346808
+     },
+     "pass": true,
+     "alpha": 9.659341372218401e-05,
+     "law": true
+    },
+    "З2": {
+     "values": {
+      "kid": 0,
+      "twin": 0,
+      "kid_B": 199,
+      "twin_B": 199
+     },
+     "pass": true,
+     "alpha": 0.005,
+     "law": true
+    },
+    "З3": {
+     "values": {
+      "kid": 0.5490121961216515,
+      "twin": 0.5393579886381784,
+      "kid_n": 219578,
+      "twin_n": 219155
+     },
+     "pass": true,
+     "alpha": 0.0001,
+     "law": true
+    },
+    "З4": {
+     "values": {
+      "kid": 13.277424195004125
+     },
+     "pass": false,
+     "alpha": 0.0001,
+     "law": true
+    },
+    "З5": {
+     "values": {
+      "point": 0.03399061665198433,
+      "sd": 0.0011064497829909288
+     },
+     "pass": true,
+     "alpha": 0.0001,
+     "law": true
+    },
+    "З6": {
+     "values": {
+      "kid": 55.393474909106764,
+      "twin": 59.48034817136655,
+      "kid_gauss": 119.51797704913369,
+      "twin_gauss": 119.86698088616465
+     },
+     "pass": true,
+     "alpha": null,
+     "law": true
+    },
+    "П1": {
+     "values": {
+      "kid": 0.7426560559912517,
+      "twin": 0.6859365033111532
+     },
+     "pass": false,
+     "alpha": null,
+     "law": false
+    },
+    "П2": {
+     "values": {
+      "kid": 160
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    },
+    "П3": {
+     "values": {
+      "a": 1.4290565406240388,
+      "b": 1.4387165530888435
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    },
+    "П4": {
+     "values": {
+      "kid": 0.010943720978394023
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    },
+    "П5": {
+     "values": {
+      "kid": 0.4933537134590714
+     },
+     "pass": false,
+     "alpha": null,
+     "law": false
+    },
+    "П6": {
+     "values": {
+      "kid": 0.028317283142125588,
+      "twin": 0.127750060342304
+     },
+     "pass": true,
+     "alpha": null,
+     "law": false
+    }
+   }
+  }
+ ],
+ "both": {
+  "З1": true,
+  "З2": true,
+  "З3": true,
+  "З4": false,
+  "З5": true,
+  "З6": true,
+  "П1": false,
+  "П2": true,
+  "П3": true,
+  "П4": true,
+  "П5": false,
+  "П6": true
+ }
+}

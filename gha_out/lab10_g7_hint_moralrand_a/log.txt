@@ -1,0 +1,8 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+g7_hint_moralrand сид 100: незн 0.090 самообм 0.013 5-значные 0.847  (1077 с)
+g7_hint_moralrand сид 101: незн 0.094 самообм 0.014 5-значные 0.844  (2152 с)
+g7_hint_moralrand сид 102: незн 0.085 самообм 0.011 5-значные 0.849  (3226 с)
+g7_hint_moralrand сид 103: незн 0.093 самообм 0.013 5-значные 0.846  (4302 с)
+g7_hint_moralrand сид 104: незн 0.084 самообм 0.007 5-значные 0.848  (5380 с)

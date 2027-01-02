@@ -1,0 +1,8 @@
+# Мозг на телефоне — опора ворот школы (README §8.1) и параметр REF учебного дня (make_day.py --chain, SCHOOL р2 № 6).
+# Строка 1 — состояние мозга; строка 2 — его выгрузка, которую читает страница (apps/phone/index.html, SRC).
+# Меняется тем же коммитом, что SRC страницы, после выгрузки мозга школы (docs/school/jobs/noah_phone.sh).
+# Строка 3 — адрес репозитория и ветки, откуда страница читает выгрузку: SRC = строка 3 + строка 2. Без неё тот же путь
+# в чужой ветке или форке проходил сверку цепочки (арбитр 5, находка B, случай S4; docs/2026-12-16_arbiter_5.md).
+gha_out/school_d04/state
+gha_out/noah_phone/brain.json
+https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/

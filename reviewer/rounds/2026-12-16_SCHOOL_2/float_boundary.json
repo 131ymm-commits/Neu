@@ -1,0 +1,52 @@
+{
+ "g4_task32_exact_0.05": {
+  "guess47_len": 0.3125,
+  "acc47": 0.3625,
+  "over_len": 0.04999999999999999,
+  "count_diff": 40,
+  "README_pass": true,
+  "code_pass": false
+ },
+ "g4_exact_0.05_all_k": {
+  "pairs": 761,
+  "code_says_fail": 391,
+  "examples": [
+   41,
+   42,
+   47,
+   48,
+   57
+  ]
+ },
+ "g1_task_exact_0.1_all_k": {
+  "pairs": 271,
+  "code_says_fail": 60,
+  "examples": [
+   64,
+   76,
+   84,
+   89,
+   102
+  ]
+ },
+ "g2_task_exact_0.1_all_k": {
+  "pairs": 721,
+  "code_says_fail": 163,
+  "examples": [
+   137,
+   162,
+   218,
+   220,
+   222
+  ]
+ },
+ "g1_mean_exact_0.02_random": {
+  "cases": 2000,
+  "code_says_fail": 389
+ },
+ "switch_exact_0.01_random": {
+  "cases": 2000,
+  "code_says_stall": 575
+ },
+ "print_of_min": "0.0500"
+}

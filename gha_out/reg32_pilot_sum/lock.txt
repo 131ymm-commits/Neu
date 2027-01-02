@@ -1,0 +1,17 @@
+замок: попытка 2026-12-17T02:47:12Z
+kid/reg32.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/reg32_read.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/gru.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/kid2.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/subjects.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/probe32.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/tstat.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/construct_gru.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/test_reg32_r1.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/test_reg32_read_r1.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/test_reg32_boundary_r1.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/test_reg32_r2.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/test_reg32_read_r2.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/test_reg32_r3.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+kid/test_reg32_read_r3.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0
+experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r3.py — как в c5ec8e3667058c7119b14fe2890c12ab094cfbe0

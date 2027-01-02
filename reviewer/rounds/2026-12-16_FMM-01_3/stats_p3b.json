@@ -1,0 +1,59 @@
+{
+ "444": {
+  "ours": [
+   49,
+   49,
+   49,
+   52
+  ],
+  "KM": [
+   49,
+   50,
+   50,
+   52
+  ],
+  "mean_diff_ours_minus_KM": -0.5,
+  "p_two_sided_exact": 0.6571,
+  "p_one_sided_KM_better_exact": 0.7857
+ },
+ "445": {
+  "ours": [
+   65,
+   65,
+   66,
+   66
+  ],
+  "KM": [
+   64,
+   65,
+   65,
+   66
+  ],
+  "mean_diff_ours_minus_KM": 0.5,
+  "p_two_sided_exact": 0.6571,
+  "p_one_sided_KM_better_exact": 0.3286
+ },
+ "555": {
+  "ours": [
+   103,
+   106,
+   111,
+   115
+  ],
+  "KM": [
+   102,
+   103,
+   103,
+   109
+  ],
+  "mean_diff_ours_minus_KM": 4.5,
+  "p_two_sided_exact": 0.2286,
+  "p_one_sided_KM_better_exact": 0.1143
+ },
+ "stratified": {
+  "stat_sum_mean_diff": 4.5,
+  "p_one_sided_exact": 0.1188,
+  "p_two_sided_exact": 0.2375,
+  "n": 343000
+ }
+}

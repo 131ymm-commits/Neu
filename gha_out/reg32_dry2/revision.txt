@@ -1,0 +1,4 @@
+numpy 2.5.5 python 3.13.18
+ядер 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+f353f1274211617a84f19a86c57e6250a30e1087

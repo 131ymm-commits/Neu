@@ -1,0 +1,6 @@
+kid/ladder_read.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/tstat.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/test_ladder_read.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+tools/raw_status.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+tools/test_raw_status.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+файлов: life 20, cause 10

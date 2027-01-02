@@ -1,0 +1,4 @@
+ревизия 8890918d6b2ca6f09c5aa46a9002765b4e4ecc1f
+Model name:                              AMD EPYC 9V45 96-Core Processor
+4
+numpy 2.5.5 scipy 1.18.1

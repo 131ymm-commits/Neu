@@ -1,0 +1,4 @@
+numpy 2.5.5 python 3.13.18
+ядер 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+8a455d448bc4852285c8df8c3e72a7c45a3d645c

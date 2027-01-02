@@ -1,0 +1,5 @@
+OK  буфер dup−pilot: -0.0196 (ждём -0.02)
+OK  буфер dup−grow: -0.0199 (ждём -0.02)
+OK  буфер grow−pilot: +0.0003 (ждём +0.00)
+OK  события потерь из журналов: {1: {'seeds': 2, 'maxdP_med': 0.2, 'maxdP_max': 0.3, 'div_cut_med': 0.30000000000000004, 'left_med': 76.0}, 2: {'seeds': 2, 'maxdP_med': 0.7, 'maxdP_max': 0.9, 'div_cut_med': 0.4, 'left_med': 65.0}}
+ИТОГ: все проверки прошли

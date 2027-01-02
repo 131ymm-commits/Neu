@@ -1,0 +1,689 @@
+[
+ {
+  "id": "T01",
+  "note": "пустая строка в списке роняет чтение",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL И1 пустая строка в списке не роняет чтение [исключение JSONDecodeError: Expecting value: line 2 column 1 (char 1)]"
+  ]
+ },
+ {
+  "id": "T02",
+  "note": "ключ без str: id 1 и \"1\" — разные находки",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL В4 id и раунд разных типов (1 и \"1\") — одна находка, закрыт"
+  ]
+ },
+ {
+  "id": "T03",
+  "note": "история выпадает",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL К раундов = 18",
+   "FAIL К мутантов = 659",
+   "FAIL К живых мутантов на самопроверке автора = 318",
+   "FAIL К находок = 229"
+  ]
+ },
+ {
+  "id": "T04",
+  "note": "опечатка вердикта закрывает этап",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL В1 вердикт вне списка («верн») — ошибка, а не «закрыт»"
+  ]
+ },
+ {
+  "id": "T05",
+  "note": "первый вердикт вместо последнего",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL В3 последний вердикт побеждает («не проверено» → «верно») — закрыт без флага",
+   "FAIL К доля верных среди проверенных = 0.9589",
+   "FAIL К Брайер уверенности = 0.0603",
+   "FAIL К средний исход = 0.9794"
+  ]
+ },
+ {
+  "id": "T06",
+  "note": "вердикт из строки раунда самого проверяющего засчитан",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL В2 вердикт в строке раунда проверяющего не закрывает этап"
+  ]
+ },
+ {
+  "id": "T07",
+  "note": "история без вердиктов",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL В2 вердикт в строке раунда проверяющего не закрывает этап",
+   "FAIL К без вердикта = 9",
+   "FAIL К доля верных среди проверенных = 0.9589",
+   "FAIL К вердикт верно = 210"
+  ]
+ },
+ {
+  "id": "T08",
+  "note": "не-json роняет сводку",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Д1 второй раунд регистрации с плохим файлом — не закрыт [исключение JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)]",
+   "FAIL Д6 отчёт: файл предсказаний не json — не закрыт [исключение JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)]",
+   "FAIL Е7 не json — ошибка, а не падение [исключение JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)]"
+  ]
+ },
+ {
+  "id": "T09",
+  "note": "пустой список проходит",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL формат «пусто» — замок не закрыт"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T10",
+  "note": "нет текста предсказания — проходит",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Е1 нет текста предсказания — ошибка"
+  ]
+ },
+ {
+  "id": "T11",
+  "note": "нет id — проходит",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Е2 нет id — ошибка [исключение KeyError: 'id']"
+  ]
+ },
+ {
+  "id": "T12",
+  "note": "p = 0 отвергнут",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Е3 p = 0 допустим"
+  ]
+ },
+ {
+  "id": "T13",
+  "note": "p = 1 отвергнут",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Е4 p = 1 допустим"
+  ]
+ },
+ {
+  "id": "T14",
+  "note": "p < 0 принят",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Е5 p = −0,1 — ошибка"
+  ]
+ },
+ {
+  "id": "T15",
+  "note": "p = True принят",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL формат «p — bool» — замок не закрыт",
+   "FAIL формат «p — bool» — сводка не падает и называет ошибку"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T16",
+  "note": "повтор id проходит",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL формат «повтор id» — замок не закрыт"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Е6 id 1 и \"1\" — повтор"
+  ]
+ },
+ {
+  "id": "T17",
+  "note": "повтор id 1 и \"1\" не виден",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Е6 id 1 и \"1\" — повтор"
+  ]
+ },
+ {
+  "id": "T18",
+  "note": "файл не в git проходит",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 36 файл не в git — ошибка",
+   "FAIL 40 настоящий git: файла нет — ошибка",
+   "FAIL 41 отчёт: предсказания не в git — не закрыт"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T19",
+  "note": "правка после регистрации проходит",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 35 два коммита (правка после регистрации) — ошибка",
+   "FAIL 39 настоящий git: reviewer/track.jsonl (много коммитов) — ошибка"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Б2 итог: файл во втором коммите — не закрыт",
+   "FAIL Б3 отчёт: файл во втором коммите — не закрыт"
+  ]
+ },
+ {
+  "id": "T20",
+  "note": "правка в рабочей копии проходит",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 37 изменён в рабочей копии — ошибка"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Б1 итог: файл изменён в рабочей копии — не закрыт"
+  ]
+ },
+ {
+  "id": "T21",
+  "note": "сбой git log не виден",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Ж1 git log с кодом 128 — ошибка"
+  ]
+ },
+ {
+  "id": "T22",
+  "note": "код возврата git потерян",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Ж3 настоящий git, испорченный индекс — ошибка"
+  ]
+ },
+ {
+  "id": "T23",
+  "note": "исход True принят",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL исход True — ошибка"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T24",
+  "note": "первый исход вместо последнего",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 10 последний исход побеждает"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T25",
+  "note": "читает файл у раундов без предсказаний",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 6 отчёт со всеми исходами и чистым файлом предсказаний — закрыт"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL А1 отчёт: исходы раунда 3 найдены — закрыт",
+   "FAIL Б4 после правки чужого файла E-7 по-прежнему закрыт",
+   "FAIL Г3 отчёт E-7 закрыт, хотя у E-8 нет исходов",
+   "FAIL Г6 отчёт E-7 не видит ошибок файла E-70"
+  ]
+ },
+ {
+  "id": "T26",
+  "note": "сводка не видит расхождения числа",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Д4 сводка называет расхождение 5 и 3",
+   "FAIL Д5 отчёт: в строке 5, в файле 3 — не закрыт"
+  ]
+ },
+ {
+  "id": "T27",
+  "note": "исход ищется в раунде 1",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL А1 отчёт: исходы раунда 3 найдены — закрыт",
+   "FAIL А2 Брайер предсказаний раунда 3",
+   "FAIL Б4 после правки чужого файла E-7 по-прежнему закрыт",
+   "FAIL Г3 отчёт E-7 закрыт, хотя у E-8 нет исходов"
+  ]
+ },
+ {
+  "id": "T28",
+  "note": "id с пробелом",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T29",
+  "note": "частично = верно",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL К доля верных среди проверенных = 0.9589"
+  ]
+ },
+ {
+  "id": "T30",
+  "note": "средний исход = средняя p",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL К средний исход = 0.9794"
+  ]
+ },
+ {
+  "id": "T31",
+  "note": "живые = все",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL К живых мутантов на самопроверке автора = 318"
+  ]
+ },
+ {
+  "id": "T32",
+  "note": "то же, другой вид (эквивалент?)",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T33",
+  "note": "эквивалент при двух op",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T34",
+  "note": "двойной ключ не виден",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 30 сводка называет повтор ключа"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T35",
+  "note": "Брайер = средний модуль",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 7 Брайер предсказаний 0.26"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL А2 Брайер предсказаний раунда 3"
+  ]
+ },
+ {
+  "id": "T36",
+  "note": "исход 0 выпадает",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 7 Брайер предсказаний 0.26",
+   "FAIL 9 --brief называет предсказания"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL А2 Брайер предсказаний раунда 3"
+  ]
+ },
+ {
+  "id": "T37",
+  "note": "средняя по всем, а не по исходам",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL З1 средняя уверенность по одному исходу = 0,8"
+  ]
+ },
+ {
+  "id": "T38",
+  "note": "обход закрывает любой этап",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Г4б раунд «обход» не закрывает пилот"
+  ]
+ },
+ {
+  "id": "T39",
+  "note": "чужой опыт с тем же началом имени",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Г1 замок SOCIAL не видит раунд SOCIAL-3"
+  ]
+ },
+ {
+  "id": "T40",
+  "note": "одна пара повторов не видна",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 29 повтор номера раунда — не закрыт, назван"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T41",
+  "note": "находки всех раундов опыта",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Г2 пилот закрыт, хотя у замысла есть находка без вердикта"
+  ]
+ },
+ {
+  "id": "T42",
+  "note": "только первая находка",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 2 находка без вердикта — код 1 и её номер"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T43",
+  "note": "одна находка без вердикта проходит",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 2 находка без вердикта — код 1 и её номер"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL В2 вердикт в строке раунда проверяющего не закрывает этап"
+  ]
+ },
+ {
+  "id": "T44",
+  "note": "не проверено не ловится (латинская o)",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 27 «не проверено» без флага — не закрыт",
+   "FAIL 28 «не проверено» с --accept-unchecked — закрыт, список напечатан",
+   "FAIL 28а флаг доходит из командной строки"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T45",
+  "note": "не проверено закрывает",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 27 «не проверено» без флага — не закрыт"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T46",
+  "note": "плохой файл при втором раунде регистрации",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Д1 второй раунд регистрации с плохим файлом — не закрыт"
+  ]
+ },
+ {
+  "id": "T47",
+  "note": "в файле меньше, чем в строке",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Д3 в строке 5, в файле 3 — не закрыт"
+  ]
+ },
+ {
+  "id": "T48",
+  "note": "в файле больше, чем в строке",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 21 расхождение числа предсказаний — код 1"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T49",
+  "note": "регистрация без предсказаний",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 4 регистрация без предсказаний — код 1"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T50",
+  "note": "predictions 0 читает файл",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Д2 раунд регистрации с predictions 0 рядом с полным — закрыт"
+  ]
+ },
+ {
+  "id": "T51",
+  "note": "исходы всех опытов",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Г3 отчёт E-7 закрыт, хотя у E-8 нет исходов"
+  ]
+ },
+ {
+  "id": "T52",
+  "note": "исход 0 = нет исхода",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 6 отчёт со всеми исходами и чистым файлом предсказаний — закрыт"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL А1 отчёт: исходы раунда 3 найдены — закрыт",
+   "FAIL Б4 после правки чужого файла E-7 по-прежнему закрыт",
+   "FAIL Г3 отчёт E-7 закрыт, хотя у E-8 нет исходов",
+   "FAIL Г6 отчёт E-7 не видит ошибок файла E-70"
+  ]
+ },
+ {
+  "id": "T53",
+  "note": "ошибки файла на отчёте не видны",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Д5 отчёт: в строке 5, в файле 3 — не закрыт",
+   "FAIL Д6 отчёт: файл предсказаний не json — не закрыт"
+  ]
+ },
+ {
+  "id": "T54",
+  "note": "ошибки опыта T-10 у опыта T-1",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Г6 отчёт E-7 не видит ошибок файла E-70"
+  ]
+ },
+ {
+  "id": "T55",
+  "note": "на итоге правка предсказаний не видна",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Б1 итог: файл изменён в рабочей копии — не закрыт",
+   "FAIL Б2 итог: файл во втором коммите — не закрыт"
+  ]
+ },
+ {
+  "id": "T56",
+  "note": "на отчёте правка предсказаний не видна",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 41 отчёт: предсказания не в git — не закрыт"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Б3 отчёт: файл во втором коммите — не закрыт"
+  ]
+ },
+ {
+  "id": "T57",
+  "note": "committed_once только у раундов этого этапа",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 41 отчёт: предсказания не в git — не закрыт"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Б1 итог: файл изменён в рабочей копии — не закрыт",
+   "FAIL Б2 итог: файл во втором коммите — не закрыт",
+   "FAIL Б3 отчёт: файл во втором коммите — не закрыт"
+  ]
+ },
+ {
+  "id": "T58",
+  "note": "не тот файл",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL А1 отчёт: исходы раунда 3 найдены — закрыт",
+   "FAIL А3 итог: файл в одном коммите (настоящий git) — закрыт",
+   "FAIL А4 этап итог настоящей формы — закрыт",
+   "FAIL Б0 итог: чистый файл в одном коммите — закрыт"
+  ]
+ },
+ {
+  "id": "T59",
+  "note": "флаг не доходит",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 28а флаг доходит из командной строки"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T60",
+  "note": "код возврата всегда 0",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 1 нет раунда этапа — код 1",
+   "FAIL 2 находка без вердикта — код 1 и её номер",
+   "FAIL 4 регистрация без предсказаний — код 1"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ },
+ {
+  "id": "T61",
+  "note": "нет этапа обход",
+  "author_killed": false,
+  "author_fail": [],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Г5 этап «обход» допустим [исключение AssertionError: этап 'обход' не из ('замысел', 'пилот', 'регистрация', 'итог', 'отчёт', 'разбор')]"
+  ]
+ },
+ {
+  "id": "T62",
+  "note": "регистрация без проверки предсказаний",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 3 регистрация закрыта — код 0, предсказаний 3",
+   "FAIL 4 регистрация без предсказаний — код 1",
+   "FAIL формат «p > 1» — замок не закрыт"
+  ],
+  "mine_killed": true,
+  "mine_fail": [
+   "FAIL Д1 второй раунд регистрации с плохим файлом — не закрыт",
+   "FAIL Д3 в строке 5, в файле 3 — не закрыт"
+  ]
+ },
+ {
+  "id": "T63",
+  "note": "неверно = без вердикта",
+  "author_killed": true,
+  "author_fail": [
+   "FAIL 3 регистрация закрыта — код 0, предсказаний 3"
+  ],
+  "mine_killed": false,
+  "mine_fail": []
+ }
+]

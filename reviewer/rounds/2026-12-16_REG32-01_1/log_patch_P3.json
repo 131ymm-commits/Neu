@@ -1,0 +1,48 @@
+{
+ "kind": "patch",
+ "orig": {
+  "mine_reg32": [
+   true,
+   [],
+   7.5
+  ],
+  "mine_read": [
+   true,
+   [],
+   0.5
+  ],
+  "mine_pilot": [
+   true,
+   [],
+   6.7
+  ]
+ },
+ "mutants": {
+  "P07": {
+   "note": "нет коммита — не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {
+    "mine_pilot": [
+     true,
+     [],
+     6.7
+    ]
+   }
+  },
+  "P22": {
+   "note": "замок против HEAD",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 11б закоммиченная правка файла замка после коммита кода (HEAD ≠ CODE) останавливает задание"
+     ],
+     7.3
+    ]
+   }
+  }
+ }
+}

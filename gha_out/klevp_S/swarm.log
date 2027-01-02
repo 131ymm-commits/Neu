@@ -1,0 +1,12 @@
+swarm S 12 2500 in 0.383 ood 0.290 ant 0.367
+swarm S 12 5000 in 0.391 ood 0.329 ant 0.385
+swarm S 12 7500 in 0.403 ood 0.329 ant 0.388
+swarm S 12 10000 in 0.416 ood 0.334 ant 0.391
+swarm S 12 12500 in 0.436 ood 0.352 ant 0.397
+swarm S 12 15000 in 0.418 ood 0.348 ant 0.399
+swarm S 12 17500 in 0.430 ood 0.349 ant 0.402
+swarm S 12 20000 in 0.446 ood 0.356 ant 0.413
+swarm S 12 22500 in 0.446 ood 0.369 ant 0.416
+swarm S 12 25000 in 0.469 ood 0.379 ant 0.428
+swarm S 12 27500 in 0.457 ood 0.393 ant 0.428
+swarm S 12 30000 in 0.464 ood 0.406 ant 0.435 loss 0.449 mute 0.326 ant_mute 0.342

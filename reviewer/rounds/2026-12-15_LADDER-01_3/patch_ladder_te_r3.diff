@@ -1,0 +1,41 @@
+--- a/kid/ladder.py
++++ b/kid/ladder.py
+@@ -108,15 +108,17 @@
+         return g, P
+     def step(s, X, Y, w, lr, ewc=0.):
+         g, P = s.grads(X, Y, w); s.t += 1
++        if s.te is not None:  # у записей ровно два значения te: t и t − te0 (reinit_units) — поправка двумя скалярами (р3: шаг L_int4 был в 2–6 раз дольше)
++            a1, a2 = np.float32(1 - .9 ** s.t), np.float32(1 - .999 ** s.t)
++            b1, b2 = np.float32(1 - .9 ** (s.t - s.te0)), np.float32(1 - .999 ** (s.t - s.te0))
+         for k in s.p:
+             if ewc and s.fisher is not None: g[k] = g[k] + ewc * s.fisher[k] * (s.p[k] - s.anchor[k])
+             if s.mask is not None: g[k] = g[k] * s.mask[k]
+             s.m[k] = .9 * s.m[k] + .1 * g[k]; s.v[k] = .999 * s.v[k] + .001 * g[k] ** 2
+             if s.te is None: s.p[k] -= lr * (s.m[k] / (1 - .9 ** s.t)) / (np.sqrt(s.v[k] / (1 - .999 ** s.t)) + 1e-8)
+             else:
+-                s.te[k] += 1  # float32, как у скаляра общего счётчика: у записей с te = t шаг бит в бит тот же
+-                c1 = np.where(s.te[k] == s.t, 1 - .9 ** s.t, 1 - .9 ** s.te[k]).astype(np.float32)
+-                c2 = np.where(s.te[k] == s.t, 1 - .999 ** s.t, 1 - .999 ** s.te[k]).astype(np.float32)
++                s.te[k] += 1; same = s.te[k] == s.t  # float32, как у скаляра общего счётчика: у записей с te = t шаг бит в бит тот же
++                c1 = np.where(same, a1, b1); c2 = np.where(same, a2, b2)
+                 s.p[k] -= lr * (s.m[k] / c1) / (np.sqrt(s.v[k] / c2) + 1e-8)
+             if s.mask is not None: s.p[k] = np.where(s.mask[k] > 0, s.p[k], s.frozen[k])  # страховка: замороженные возвращаются
+         return P
+@@ -134,7 +136,7 @@
+ 
+ def copy_net(n):
+     q = Net(p={k: v.copy() for k, v in n.p.items()}); q.m = {k: v.copy() for k, v in n.m.items()}; q.v = {k: v.copy() for k, v in n.v.items()}; q.t = n.t
+-    if n.te is not None: q.te = {k: v.copy() for k, v in n.te.items()}
++    if n.te is not None: q.te = {k: v.copy() for k, v in n.te.items()}; q.te0 = n.te0
+     if n.fisher is not None: q.fisher = {k: v.copy() for k, v in n.fisher.items()}; q.anchor = {k: v.copy() for k, v in n.anchor.items()}
+     if n.mask is not None: q.mask = {k: v.copy() for k, v in n.mask.items()}; q.frozen = {k: v.copy() for k, v in n.frozen.items()}
+     return q
+@@ -293,7 +295,7 @@
+     for kk in U_K: touched[kk][idx, :] = True
+     for kk in B_K: touched[kk][idx] = True
+     touched["Wo"][idx, :] = True
+-    net.te = {kk: np.full(net.p[kk].shape, net.t, np.int64) for kk in Net.K}
++    net.te = {kk: np.full(net.p[kk].shape, net.t, np.int64) for kk in Net.K}; net.te0 = net.t  # момент сброса (р3)
+     for kk in Net.K:
+         net.m[kk][touched[kk]] = 0; net.v[kk][touched[kk]] = 0; net.te[kk][touched[kk]] = 0
+         if net.fisher is not None: net.fisher[kk][touched[kk]] = 0

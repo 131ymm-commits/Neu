@@ -1,0 +1,47 @@
+# SCHOOL, раунд 2, этап «замысел» (повторный). Предмет — коммит 274798af6fc633d6062bd5f2ea9f070c34535fa0 (ветка claude/practical-pasteur-86vf4h).
+# Формат строки: <blob> <путь> = git rev-parse 274798af6fc633d6062bd5f2ea9f070c34535fa0:<путь>; рабочая копия совпадает с коммитом (git hash-object, сверено 16.12.2026).
+# Шесть файлов ворот Г6 (docs/school/jobs/noah_phone.sh) — в ревизии предмета:
+7c91ed9ec42c11e9c62d202023ab832216c08de9 kid/noah.py
+1df2e053767390c33ad27ba439c1a45889941c1e kid/kid2.py
+f89a073070ff15cc6207f5bc103328df7c991eb7 kid/gru.py
+3416f563e3e782ff79eb1043785320898bf91fd2 kid/dup.py
+f14f41f974e1134cddcaa28f8562186c5d54c402 kid/subjects.py
+8c1c86d28551412896d7ddae23d34abc9b98ca3a kid/school_read.py
+# Проверено в раунде (самопроверки, страница, выгрузка, шаблоны, генератор, задания, план и журнал):
+3fe9747f4980c4693504fe632ddca4feb1469a43 kid/test_noah.py
+2bff278cc3123c09ef167c123c612384d1a15f70 kid/test_noah_r1.py
+462d4c981c0cd5fbe7b5135d5bf1464246bcfa8a kid/test_phone_js.py
+e590e10d7eacaf3ab82dea2248f91fd92bfaa795 kid/phone_harness.js
+ee11788667d390463c7d1627977a2fb904b386b9 kid/export_phone2.py
+c24ba4b3244f1fe598bd9671c9d7f7e3d88a1bf6 apps/phone/index.html
+1c043555880e5904a3481ee6b15563e51512b368 docs/school/jobs/school_day.sh
+acb60c3e218cfee54801fd5c20b418105a5ba312 docs/school/jobs/noah_phone.sh
+32160766ebf9a2293479db7c13a3f3c8ed5ec348 docs/school/jobs/make_day.py
+9e13512c7f99a60bfd4f7c945a34b693897a3a0c gha_par/school_d01_v2.sh
+8f9a7463a67edd90caceba2caf333a3dc38fdd2a gha_par/school_d02.sh
+41589527265d9d41eadbb3d772d20eaf98bc4ff8 gha_par/school_d03.sh
+d869c1171b41213db45264257afa7afe9601dc96 docs/school/README.md
+68c1d3971127319d35d6a199de9a4c19912fcee6 docs/school/journal.md
+5a18f53fc01060c9361eb445c1c34bf7ef11b016 tools/self_calibration.py
+f4198b44dd0018b8da565440bf7d9c340fb5e007 tools/reviewer_track.py
+# Итоги дней 1 и 2 (числа журнала сверены по ним):
+420c73aaa8fd6417e6d906c04a7092b08706ff7e gha_out/school_d01/summary.json
+1fbc77e1b57d2f53aa2db64f03327a2aabff8582 gha_out/school_d01/log.jsonl.gz
+42642c470f3634e3ebd869316163c9cb51ba6e4b gha_out/school_d01/revision.txt
+31bf795c1d519942f82bbb674bc8e55f69e3567b gha_out/school_d01_v2/summary.json
+c00f4778163ea5079fdbd075d3e38e8f062daf24 gha_out/school_d01_v2/same_as_day1.txt
+1a1454e2fbc0844efd2a6e4b913933ad6112ff92 gha_out/school_d01_v2/revision.txt
+c7b9161c6a09968c5a394508bf52baedae222017 gha_out/school_d02/summary.json
+638f68dbf8e6957e18e128977449ee94a942a367 gha_out/school_d02/log.jsonl.gz
+e17a20e394659e5f5b1cb587a9c1928556492ce8 gha_out/school_d02/revision.txt
+d43a09f12c2830cb9a7c5c46726730012f1ee3bb gha_out/kid6_grow/log.jsonl
+93f0473cf992c2b4f97d2d66567e755c4d8b82d3 gha_out/kid6_grow/state/meta.json
+# Состояния и файлы, на которых стоят мои проверки (патч test_noah_r2.py, проба, сухой прогон Г6):
+ab1d2b5de45d8f350c3934d19f590a03baecab18 gha_out/kid6_grow/state/state.npz
+14e1f6af39ee260192b56ecf5be2e90bec16f9ca gha_out/school_d01/state/state.npz
+156933c538bca50e8ee8e05de39f05ccbda0713c gha_out/school_d01/state/meta.json
+da5e101d7a4e97b7204ad268731a95ebe1100504 gha_out/school_d02/state/state.npz
+d481b5189f4393abefa698d71c1114bac5a3468f gha_out/school_d02/state/meta.json
+e3697d4cf3c2cac44a23c945b2013bc31e61136a reviewer/rounds/2026-12-16_SCHOOL_1/hashes.txt
+2bff278cc3123c09ef167c123c612384d1a15f70 reviewer/rounds/2026-12-16_SCHOOL_1/test_noah_r1.py
+38d3caed40a1ab5952f235582be626a943a0d4c4 kid/ladder.py

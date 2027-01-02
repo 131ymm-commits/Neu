@@ -1,0 +1,24 @@
+# Хеши проверяемых файлов (git hash-object), голова 347979a7, рабочая копия = HEAD
+ce3e0b1c52b06e94d68f56db88f8e72cba423501  experiments/2026-12-15_LADDER-01/DRAFT-PREREG-LADDER-01.md
+13f8118bccf7e2fcf2c2638cd68b6b3dcea19ffa  kid/ladder_read.py
+7b2ce82ab4ecdd4b96d7e09d188b668e0eee97ae  kid/test_ladder_read.py
+52aa802150f6fe57f545fa3b61d3657874b9cc1c  kid/ladder_hidden_check.py
+38d3caed40a1ab5952f235582be626a943a0d4c4  kid/ladder.py
+c7a72d38cd6e5bdf97c0936a9bd0972f8e01b65d  kid/tstat.py
+9fd524dfa5822b1df97388d1a794335f75909442  kid/test_ladder.py
+cededdb1f76b97ec5f06e078c4ebb8b941862f2c  kid/test_ladder_wiring.py
+ca0f8841a4cb8ce64b5c261982d0e8a3978a4529  experiments/2026-12-15_LADDER-01/jobs_test/gen_test_jobs.py
+3e7ef3f8b3739d591950af7382dfa90d6323542e  experiments/2026-12-15_LADDER-01/jobs_test/README.md
+353034d97919128df39a6bb8b4bcb01e1a184f12  experiments/2026-12-15_LADDER-01/exclusions_pilot.json
+8872de43ca808e3e286d3060ab5391136825dd89  gha_par/ladder_pilot_sum4.sh
+6d79fcca8d9017a88e5a993ed213ed49fdba898c  gha_out/ladder_pilot_sum4/pilot_sum4.json
+6d79fcca8d9017a88e5a993ed213ed49fdba898c  gha_out/ladder_pilot_sum4/pilot_sum4_fx.json
+86c7f78ba77c421980e3d41d3e8680cbe8bc89c9  gha_out/ladder_pilot_sum4/lock.txt
+11eb4edbcdbff9a55a6784178dc201fef5fe69a6  gha_out/ladder_pilot_sum4/log.txt
+12e75b927a9c425198c1085c8e7c64a4b01b5670  gha_out/ladder_pilot_sum4/sum3_check.txt
+ae08cd1f24c32c26de60c91d8f9ff46eb4d60411  gha_out/ladder_pilot_sum4/fx_check.txt
+fc2eb2c62b37c4ead3881374e96a0dd07701e6d2  gha_out/ladder_pilot_sum4/revision.txt
+907ee9beb5773d6b1d1135d1ff2cd115b619af9c  gha_out/ladder_pilot_sum4/ladder_read_selftest.txt
+bf83e560383700bb9fd99fdaddc7212c2efdc91f  gha_out/ladder_pilot_sum4/test_ladder_read.txt
+9d194ef2e080e6c8a5756f9373abb2fc43c90074  experiments/2026-12-15_LADDER-01/README.md
+7d963611d8668437237a6d4e4ccd5f5146561899  experiments/2026-12-15_LADDER-01/PILOT_PLAN.md

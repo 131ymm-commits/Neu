@@ -1,0 +1,5 @@
+numpy 2.5.5
+ядер 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+LAB_DAY 10000
+936fe468990be608d9ff2baf7f8764f0a69ffb8f

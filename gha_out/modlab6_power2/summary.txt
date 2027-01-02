@@ -1,0 +1,37 @@
+wd 0.0, сидов 10 (без кандидатов 0): правило — доля решённых 17–28 / среднее 17–28 / медиана шага / обещание зонда − мера / совпал с итогом у сидов
+   final       0.800 / 0.902 / 100000 / +0.098 / 10
+   probe_tie   0.951 / 0.969 / nan / +0.031 / 0
+   probe_nll   1.000 / 1.000 / 77500 / +0.000 / 2
+   probe_acc   0.800 / 0.902 / 100000 / +0.098 / 10
+   probe_first 1.000 / 1.000 / 1000 / +0.000 / 0
+   first_cand  1.000 / 1.000 / 1000 / +0.000 / 0
+   last_cand   0.800 / 0.902 / 100000 / +0.098 / 10
+   rand        0.951 / 0.969 / nan / +0.031 / 0
+   oracle      1.000 / 1.000
+   P1 probe_nll − rand: решено [0.049, -0.0121, 0.1101], тест {'stat': 0.049, 'p_upper_mc': 0.56447, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   P2 probe_nll − final: решено [0.2, -0.0505, 0.4505], точный тест знаков {'n_discordant': 2, 'plus': 2, 'p_two_sided_exact': 0.5}
+   описательно: first_cand − final {'n_discordant': 2, 'plus': 2, 'p_two_sided_exact': 0.5}; probe_nll − first_cand {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}; probe_nll − last_cand {'n_discordant': 2, 'plus': 2, 'p_two_sided_exact': 0.5}
+   probe_tie − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   probe_acc − rand (описательно): решено [-0.151, -0.3664, 0.0644], тест {'stat': -0.151, 'p_upper_mc': 0.9977, 'p_lower_mc': 0.05265, 'p_two_sided_doubled': 0.1053, 'p_two_sided_mc': 0.05265, 'draws': 100000}
+   probe_first − rand (описательно): решено [0.049, -0.0134, 0.1114], тест {'stat': 0.049, 'p_upper_mc': 0.56447, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   first_cand − rand (описательно): решено [0.049, -0.0136, 0.1116], тест {'stat': 0.049, 'p_upper_mc': 0.56447, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   last_cand − rand (описательно): решено [-0.151, -0.3678, 0.0658], тест {'stat': -0.151, 'p_upper_mc': 0.9977, 'p_lower_mc': 0.05265, 'p_two_sided_doubled': 0.1053, 'p_two_sided_mc': 0.05265, 'draws': 100000}
+wd 0.05, сидов 10 (без кандидатов 0): правило — доля решённых 17–28 / среднее 17–28 / медиана шага / обещание зонда − мера / совпал с итогом у сидов
+   final       1.000 / 1.000 / 100000 / +0.000 / 10
+   probe_tie   1.000 / 1.000 / nan / +0.000 / 0
+   probe_nll   1.000 / 1.000 / 99500 / +0.000 / 5
+   probe_acc   1.000 / 1.000 / 100000 / +0.000 / 10
+   probe_first 1.000 / 1.000 / 1000 / +0.000 / 0
+   first_cand  1.000 / 1.000 / 1000 / +0.000 / 0
+   last_cand   1.000 / 1.000 / 100000 / +0.000 / 10
+   rand        1.000 / 1.000 / nan / +0.000 / 0
+   oracle      1.000 / 1.000
+   P1 probe_nll − rand: решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   P2 probe_nll − final: решено [0.0, 0.0, 0.0], точный тест знаков {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}
+   описательно: first_cand − final {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}; probe_nll − first_cand {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}; probe_nll − last_cand {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}
+   probe_tie − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   probe_acc − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   probe_first − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   first_cand − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   last_cand − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   P3 wd 0.05 − wd 0 (final, пары по сиду, n = 10): решено [0.2, -0.0453, 0.4453], точный тест знаков {'n_discordant': 2, 'plus': 2, 'p_two_sided_exact': 0.5}; среднее [0.0978, -0.0689, 0.2645]

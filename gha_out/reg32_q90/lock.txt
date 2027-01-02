@@ -1,0 +1,17 @@
+замок: попытка 2026-12-16T18:17:56Z
+kid/reg32.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/reg32_read.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/gru.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/kid2.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/subjects.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/probe32.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/tstat.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/construct_gru.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_r1.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_read_r1.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_boundary_r1.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_r2.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_read_r2.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_r3.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_read_r3.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r3.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b

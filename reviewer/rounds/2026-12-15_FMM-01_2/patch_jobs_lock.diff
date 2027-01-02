@@ -1,0 +1,189 @@
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p1.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p1.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p1.sh	2026-12-15 23:20:49.672678239 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p1.sh	2026-12-15 23:20:49.687513397 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p2a.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p2a.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p2a.sh	2026-12-15 23:20:49.672771180 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p2a.sh	2026-12-15 23:20:49.700732090 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p2b.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p2b.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p2b.sh	2026-12-15 23:20:49.672840760 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p2b.sh	2026-12-15 23:20:49.713705905 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p2c.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p2c.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p2c.sh	2026-12-15 23:20:49.672930743 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p2c.sh	2026-12-15 23:20:49.727839184 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3a.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3a.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3a.sh	2026-12-15 23:20:49.672986208 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3a.sh	2026-12-15 23:20:49.741075797 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_444.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_444.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_444.sh	2026-12-15 23:20:49.673048222 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_444.sh	2026-12-15 23:20:49.753345568 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_445.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_445.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_445.sh	2026-12-15 23:20:49.673101103 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_445.sh	2026-12-15 23:20:49.765655370 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_555.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_555.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_555.sh	2026-12-15 23:20:49.673116583 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p3b_555.sh	2026-12-15 23:20:49.780425998 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
+diff -ru ja/experiments/2026-12-15_FMM-01/jobs/fmm_p4.sh jb/experiments/2026-12-15_FMM-01/jobs/fmm_p4.sh
+--- ja/experiments/2026-12-15_FMM-01/jobs/fmm_p4.sh	2026-12-15 23:20:49.673170049 +0000
++++ jb/experiments/2026-12-15_FMM-01/jobs/fmm_p4.sh	2026-12-15 23:20:49.798505151 +0000
+@@ -8,12 +8,16 @@
+ unset ANTHROPIC_API_KEY
+ OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+ pip install -q numpy==2.5.3
+-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
++{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+ for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
+   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done
+ if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
++# правка р2 проверяющего (находка 5): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
++J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
++cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
++echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
+ KM="$(mktemp -d)/flips"
+ git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
+ git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"

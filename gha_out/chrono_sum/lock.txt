@@ -1,0 +1,2 @@
+kid/chrono_read.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/tstat.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048

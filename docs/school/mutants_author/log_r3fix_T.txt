@@ -1,0 +1,4 @@
+T02 убит kid/test_school_r3fix.py (37 с) — старый журнал в $ST остаётся
+T03 убит kid/test_school_r3fix.py (35 с) — сводка без дней
+T04 убит kid/test_school_r3fix.py (36 с) — дни — постоянная 450
+T05 убит kid/test_school_r3fix.py (37 с) — новые самопроверки не в задании

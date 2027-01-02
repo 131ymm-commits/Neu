@@ -1,0 +1,7 @@
+a {"status": "alive", "first_fail": null, "sec": 79.8, "rc": 0}
+r1 {"status": "alive", "first_fail": null, "sec": 117.9, "rc": 0}
+r2 {"status": "alive", "first_fail": null, "sec": 36.9, "rc": 0}
+b2 {"status": "alive", "first_fail": null, "sec": 0.1, "rc": 0}
+md {"status": "alive", "first_fail": null, "sec": 0.5, "rc": 0}
+fx {"status": "alive", "first_fail": null, "sec": 58.9, "rc": 0}
+{"a": {"status": "alive", "first_fail": null, "sec": 79.8, "rc": 0}, "r1": {"status": "alive", "first_fail": null, "sec": 117.9, "rc": 0}, "r2": {"status": "alive", "first_fail": null, "sec": 36.9, "rc": 0}, "b2": {"status": "alive", "first_fail": null, "sec": 0.1, "rc": 0}, "md": {"status": "alive", "first_fail": null, "sec": 0.5, "rc": 0}, "fx": {"status": "alive", "first_fail": null, "sec": 58.9, "rc": 0}}

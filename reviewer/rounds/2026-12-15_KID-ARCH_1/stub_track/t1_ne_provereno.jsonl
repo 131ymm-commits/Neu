@@ -1,0 +1,2 @@
+{"op": "round", "date": "2026-12-15", "experiment": "X", "round": 1, "stage": "регистрация", "mutants": 0, "alive_on_author": 0, "predictions": 1, "findings": [{"id": "1", "p": 0.9, "short": "неудобная находка"}], "dir": "reviewer/rounds/2026-12-15_KID-ARCH_1/stub_track/regA"}
+{"op": "verdict", "date": "2026-12-15", "experiment": "X", "round": 1, "id": "1", "verdict": "не проверено", "harm": "", "note": ""}

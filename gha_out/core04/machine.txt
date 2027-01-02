@@ -1,0 +1,3 @@
+ревизия 30c2ff94b1bdfcdcfd75dcb152061bbc95cc741b
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)

@@ -1,0 +1,1 @@
+{"0.5": {"mean_clipped": 0.00751, "sd_diff": 0.01888}, "0.6": {"mean_clipped": 0.00735, "sd_diff": 0.0185}, "0.75": {"mean_clipped": 0.00655, "sd_diff": 0.01631}, "0.9": {"mean_clipped": 0.00442, "sd_diff": 0.01115}, "0.99": {"mean_clipped": 0.00236, "sd_diff": 0.00593}}

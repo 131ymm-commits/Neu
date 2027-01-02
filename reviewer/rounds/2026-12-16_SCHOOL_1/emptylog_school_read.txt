@@ -1,0 +1,14 @@
+/tmp/claude-0/s/165575337334/scratchpad/mut/BASE_FIX/kid/gru.py:4: RuntimeWarning: overflow encountered in exp
+  sig = lambda x: 1 / (1 + np.exp(-x))
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/165575337334/scratchpad/mut/BASE_FIX/kid/school_read.py", line 121, in <module>
+    o = summary(sys.argv[1], sys.argv[2], sys.argv[3]); show(o)
+                                                        ~~~~^^^
+  File "/tmp/claude-0/s/165575337334/scratchpad/mut/BASE_FIX/kid/school_read.py", line 97, in show
+    print(f"Учебный день: дни жизни {o['days'][0]}–{o['days'][1]}; начало — день {a['day']}, H {a['H']}; конец — день {b['day']}, урок {b['stage']} «{N[b['stage']]}», H {b['H']}.")
+                                     ~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
+
+real	0m10.904s
+user	0m9.419s
+sys	0m1.377s

@@ -1,0 +1,110 @@
+{
+ "ORIG": {
+  "id": "ORIG",
+  "mine": false,
+  "author": null,
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V01": {
+  "id": "V01",
+  "mine": false,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V02": {
+  "id": "V02",
+  "mine": false,
+  "author": null,
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V03": {
+  "id": "V03",
+  "mine": true,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "СБОЙ 2б 9/400 у R 64 не держит, 8/400 (0,6 − 0,58) у R 128 держит: ранг 128 на выборе и проверке"
+ },
+ "V04": {
+  "id": "V04",
+  "mine": true,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "СБОЙ 2б 9/400 у R 64 не держит, 8/400 (0,6 − 0,58) у R 128 держит: ранг 128 на выборе и проверке"
+ },
+ "V05": {
+  "id": "V05",
+  "mine": true,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "СБОЙ 2в перемешанный контроль: ΔU переставлен (не равен ΔU, те же элементы)"
+ },
+ "V06": {
+  "id": "V06",
+  "mine": false,
+  "author": null,
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V07": {
+  "id": "V07",
+  "mine": false,
+  "author": null,
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V08": {
+  "id": "V08",
+  "mine": true,
+  "author": null,
+  "info_mine": "СБОЙ 7г CKA по σ — как у копии из того же потока (знаки, перестановка, шум σ·ст. откл.) — [0.0, 0.00028, 0.001341, 0.007468, 0.028035, 0.135726, 0.348096]"
+ },
+ "V09": {
+  "id": "V09",
+  "mine": false,
+  "author": null,
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V10": {
+  "id": "V10",
+  "mine": false,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V11": {
+  "id": "V11",
+  "mine": false,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V13": {
+  "id": "V13",
+  "mine": false,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V14": {
+  "id": "V14",
+  "mine": false,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V15": {
+  "id": "V15",
+  "mine": false,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V16": {
+  "id": "V16",
+  "mine": false,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "ИТОГ: всё прошло"
+ },
+ "V17": {
+  "id": "V17",
+  "mine": true,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "СБОЙ 7г CKA по σ — как у копии из того же потока (знаки, перестановка, шум σ·ст. откл.) — [0.0, 5.6e-05, -0.000409, 0.002329, 0.004576, -0.010805, -0.077926]"
+ },
+ "V18": {
+  "id": "V18",
+  "mine": true,
+  "author": "test_wdiary_r2.py",
+  "info_mine": "СБОЙ 3в знаки М2 — среднее 5 повторов своего потока rg(зерно, 2, пара, кто)"
+ }
+}

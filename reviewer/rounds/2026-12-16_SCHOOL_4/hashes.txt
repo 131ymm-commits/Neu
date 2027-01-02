@@ -1,0 +1,41 @@
+# SCHOOL, раунд 4, этап «замысел» (повторный). Предмет — коммит e95ce00a7b1b0862999d76e7faccbec9d8aa8ba4 (ветка claude/practical-pasteur-86vf4h); прошлый предмет (р3) — 34196400.
+# Формат строки: <blob> <путь> = git rev-parse e95ce00a7b1b0862999d76e7faccbec9d8aa8ba4:<путь>. Рабочая копия (голова 08cab16e) совпадает с коммитом по всем файлам ниже: 08cab16e добавил только gha_out/school_d04/ (не открывал).
+# Шесть файлов ворот Г6 (docs/school/jobs/noah_phone.sh) — в ревизии предмета (код дня 5 и дальше, пока эти файлы не меняются):
+4b8060b553b231a54971f57166ca549703aa91ee kid/noah.py
+1df2e053767390c33ad27ba439c1a45889941c1e kid/kid2.py
+f89a073070ff15cc6207f5bc103328df7c991eb7 kid/gru.py
+3416f563e3e782ff79eb1043785320898bf91fd2 kid/dup.py
+b711db0aa34e5e7d8a93aa33be8992bf802c9949 kid/subjects.py
+770ca70dd19e0e7376d5b061579d2b1ae309c6a1 kid/school_read.py
+# Проверено в раунде (девять самопроверок задания дня, шаблоны, генератор, страница, план, журнал, пересчёт дня 3):
+4b8c7df80c83d358565c4c8fb706d0d0148e0283 kid/test_noah.py
+2bff278cc3123c09ef167c123c612384d1a15f70 kid/test_noah_r1.py
+1b3a04f2c7530713961ebcca4f87d91b059a8c1c kid/test_noah_r2.py
+a4c7a8990de6c0fdc147580bbc9db37bbaa1bffd kid/test_school_boundary_r2.py
+233fdc62433891fb9f3eb86b410a2da779cb591b kid/test_school_r2fix.py
+87f73775ebf5f66afbb654a89d4737e039c76875 kid/test_school_r3.py
+5e03959b2be05e6a2a8ecad402f919a7f790b2e5 kid/test_school_retry_r3.py
+64f4b1ee7e66e4f6e95c8b14be25eb68f0e9a3c2 kid/test_school_r3fix.py
+30543a934c2b386c39cda259e6d80ef596c8f917 docs/school/jobs/school_day.sh
+f05823f12ffab0ca7c26c561242f9180634b55a0 docs/school/jobs/make_day.py
+42efa5ef5718d57b83907a6a11109eeacb1f83ba docs/school/jobs/test_make_day.py
+d2841d35a6c8c2b6a047ec89b32b9d1ae61851bc docs/school/jobs/noah_phone.sh
+f0583c2a7ec248d3b8b698cdaa2dbe9eb92af7f3 docs/school/phone_brain.txt
+c24ba4b3244f1fe598bd9671c9d7f7e3d88a1bf6 apps/phone/index.html
+aadef527ed447e94378f8a7291576a0a415d1a81 docs/school/README.md
+3ad9cc3dd88920aabddbd1928cee69a0097ce693 docs/school/journal.md
+44753849fb473332931e5aa54aefe751271e9541 gha_par/school_d03_v2.sh
+# Состояния и итоги дней 1–3, на которых стоят мои проверки (gha_out/school_d04 и дальше не открывал):
+ab1d2b5de45d8f350c3934d19f590a03baecab18 gha_out/kid6_grow/state/state.npz
+93f0473cf992c2b4f97d2d66567e755c4d8b82d3 gha_out/kid6_grow/state/meta.json
+156933c538bca50e8ee8e05de39f05ccbda0713c gha_out/school_d01/state/meta.json
+31bf795c1d519942f82bbb674bc8e55f69e3567b gha_out/school_d01_v2/summary.json
+d481b5189f4393abefa698d71c1114bac5a3468f gha_out/school_d02/state/meta.json
+c7b9161c6a09968c5a394508bf52baedae222017 gha_out/school_d02/summary.json
+638f68dbf8e6957e18e128977449ee94a942a367 gha_out/school_d02/log.jsonl.gz
+7a4f0745ddd8524d72eecfc91d25bac1b2ca41f0 gha_out/school_d03/state/state.npz
+92393c2959a6336104a7128dcec54ad53db7ed87 gha_out/school_d03/state/meta.json
+2239abbd5dfd9cd3e02b08f518c5522ad659d6ef gha_out/school_d03/summary.json
+cc38e6c0c7fc45d18aab1fc51289278171e7da3e gha_out/school_d03/log.jsonl.gz
+804ff93545c8b30782a703d86ef6fa0f7f8f6101 gha_out/school_d03/log.txt
+806eaea69242c70ce9c0e3585419cba2e0a32c67 gha_out/school_d03_v2/summary.json

@@ -1,0 +1,1 @@
+c: цепочка gha_out/kid5_msb_df_grow/state gha_out/kid6_grow/state gha_out/school_d01/state gha_out/school_d02/state gha_out/school_d03/state gha_out/school_d04/state gha_out/school_d05/state gha_out/school_d06/state gha_out/school_d07/state gha_out/school_d08/state gha_out/school_d09/state gha_out/school_d10/state; NOAH_SUBJ=3

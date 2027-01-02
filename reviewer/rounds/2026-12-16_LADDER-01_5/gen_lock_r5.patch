@@ -1,0 +1,12 @@
+--- a/experiments/2026-12-15_LADDER-01/jobs_test/gen_test_jobs.py	2026-12-16 08:28:28.302524863 +0000
++++ b/experiments/2026-12-15_LADDER-01/jobs_test/gen_test_jobs.py	2026-12-16 10:34:49.696902769 +0000
+@@ -14,7 +14,8 @@
+ OUT="$(realpath "$1")"; REG=__REG__
+ pip install -q numpy==2.5.5
+ { echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; echo "начало $(date -u +%FT%TZ)"; } | tee "$OUT/revision.txt"
+-git cat-file -e "$REG^{commit}" || { echo "нет коммита регистрации $REG — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
++echo "замок: попытка $(date -u +%FT%TZ)" | tee "$OUT/lock.txt"  # замок — только этой попытки; прежняя — в истории git (проверяющий, р5 № 4)
++git cat-file -e "$REG^{commit}" || { echo "нет коммита регистрации $REG — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
+ for f in __LOCK__; do
+   if git diff --quiet "$REG" -- "$f"; then echo "$f — как в $REG" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $REG — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+ done

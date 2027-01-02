@@ -1,0 +1,12 @@
+cells S 12 2500 in 0.404 ood 0.331
+cells S 12 5000 in 0.504 ood 0.398
+cells S 12 7500 in 0.510 ood 0.421
+cells S 12 10000 in 0.521 ood 0.418
+cells S 12 12500 in 0.542 ood 0.440
+cells S 12 15000 in 0.559 ood 0.456
+cells S 12 17500 in 0.588 ood 0.469
+cells S 12 20000 in 0.614 ood 0.497
+cells S 12 22500 in 0.642 ood 0.499
+cells S 12 25000 in 0.674 ood 0.556
+cells S 12 27500 in 0.716 ood 0.606
+cells S 12 30000 in 0.742 ood 0.603 loss 0.356 mute 0.417

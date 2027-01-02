@@ -1,0 +1,406 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+f30e38034faa5d5adb134a28f13aac8750c263c1
+OK  step_back: градиенты как у Kid.backward
+OK  многоклеточность (свои веса): градиент против конечных разностей, отн. 6.0e-07
+OK  многоклеточность (общий геном): градиент против конечных разностей, отн. 3.4e-07
+OK  сигнал: на шаге t слышен сигнал партнёра шага t − 1, на шаге 0 — нули
+OK  без сигнала состояние A не зависит от b (утечки мимо канала нет)
+OK  рой: биты левого и правого соседа шага t − 1 (на шаге 0 — «тишина»); чётные видят a, нечётные — b
+OK  голосование большинством
+OK  погибшая клетка: живая слышит нули, ответ организма — по живой клетке
+OK  погибший муравей: соседи слышат от него «тишину», остальные связи целы
+OK  evaluate cells: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate cellscut: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm10: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate talk: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate cut: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate solo: меры последней точки — нет; обычная мера от них не меняется
+OK  cellscut: заглушённый канал на проверке ничего не меняет (сигнал и так нуль)
+OK  общий ответ пары: argmax суммы log P двух малышей
+OK  H — наименьший при бюджете (cellsh — H как у cellsd); параметры по формуле = число весов: S: solo 44, talk 27, cut 27, clone 42, cells 43, cellsd 27, cellscut 27, cellsh 27, swarm 11, swarm10 8; M: solo 100, talk 64, cut 64, clone 97, cells 98, cellsd 65, cellscut 65, cellsh 65, swarm 29, swarm10 23; L: solo 213, talk 144, cut 144, clone 210, cells 211, cellsd 144, cellscut 144, cellsh 144, swarm 67, swarm10 60
+OK  cellscut: веса GRU при рождении — как у cellsd того же сида; после 30 шагов выход сигнала — нули, остальное учится
+OK  swarm10: символы соседей из 10 с задержкой на шаг, на шаге 0 и без связи — «тишина» (10); выборка — в 0..9
+talk10 3 20 in 0.160 ood 0.156 cut 0.132 shuf 0.166 mi 0.38
+talk10 3 40 in 0.289 ood 0.251 cut 0.290 shuf 0.291 mi 0.36
+talk M 3 20 in 0.160 ood 0.156 joint 0.214
+talk M 3 40 in 0.289 ood 0.251 joint 0.309 loss 0.290
+solo 3 20 in 0.305 ood 0.268
+solo 3 40 in 0.329 ood 0.270
+solo M 3 20 in 0.305 ood 0.268
+solo M 3 40 in 0.329 ood 0.270
+cut10 3 20 in 0.222 ood 0.195
+cut10 3 40 in 0.298 ood 0.264
+cut M 3 20 in 0.222 ood 0.195 joint 0.208
+cut M 3 40 in 0.298 ood 0.264 joint 0.323 loss 0.298
+OK  talk при бюджете M = talk10 первой волны (40 шагов, бит в бит)
+OK  solo при бюджете M = solo первой волны (40 шагов, бит в бит)
+OK  cut при бюджете M = cut10 первой волны (40 шагов, бит в бит)
+OK  потеря члена у talk при M = in_cut и ood_cut talk10 первой волны (бит в бит)
+ИТОГ: все проверки прошли
+levels_read: самопроверка на заглушке прошла (L1–L16, парный t, None при неполных сидах, повтор бит в бит, обратные знаки L4 и L15)
+cellsh M 2 10000 in 0.566 ood 0.469
+cellsh M 1 10000 in 0.584 ood 0.494
+cellsh M 0 10000 in 0.550 ood 0.457
+cellsh M 3 10000 in 0.549 ood 0.432
+cellsh M 2 20000 in 0.765 ood 0.633
+cellsh M 0 20000 in 0.614 ood 0.516
+cellsh M 1 20000 in 0.787 ood 0.662
+cellsh M 3 20000 in 0.685 ood 0.581
+cellsh M 2 30000 in 0.822 ood 0.703
+cellsh M 0 30000 in 0.771 ood 0.665
+cellsh M 1 30000 in 0.837 ood 0.718
+cellsh M 3 30000 in 0.796 ood 0.680
+cellsh M 2 40000 in 0.839 ood 0.733
+cellsh M 1 40000 in 0.843 ood 0.734
+cellsh M 0 40000 in 0.830 ood 0.743
+cellsh M 3 40000 in 0.832 ood 0.725
+cellsh M 2 50000 in 0.843 ood 0.734
+cellsh M 0 50000 in 0.838 ood 0.749
+cellsh M 1 50000 in 0.850 ood 0.746
+cellsh M 3 50000 in 0.837 ood 0.741
+cellsh M 2 60000 in 0.849 ood 0.747
+cellsh M 0 60000 in 0.846 ood 0.748
+cellsh M 1 60000 in 0.856 ood 0.756
+cellsh M 3 60000 in 0.843 ood 0.744
+cellsh M 2 70000 in 0.854 ood 0.756
+cellsh M 0 70000 in 0.838 ood 0.763
+cellsh M 1 70000 in 0.851 ood 0.752
+cellsh M 3 70000 in 0.848 ood 0.747
+cellsh M 2 80000 in 0.855 ood 0.742
+cellsh M 1 80000 in 0.856 ood 0.772
+cellsh M 0 80000 in 0.850 ood 0.751
+cellsh M 3 80000 in 0.849 ood 0.744
+cellsh M 2 90000 in 0.855 ood 0.765
+cellsh M 1 90000 in 0.858 ood 0.774
+cellsh M 0 90000 in 0.846 ood 0.754
+cellsh M 3 90000 in 0.855 ood 0.762
+cellsh M 2 100000 in 0.855 ood 0.771
+cellsh M 1 100000 in 0.856 ood 0.779
+cellsh M 0 100000 in 0.858 ood 0.765
+cellsh M 3 100000 in 0.857 ood 0.768
+cellsh M 1 110000 in 0.858 ood 0.769
+cellsh M 2 110000 in 0.858 ood 0.764
+cellsh M 0 110000 in 0.866 ood 0.759
+cellsh M 3 110000 in 0.859 ood 0.762
+cellsh M 0 120000 in 0.857 ood 0.756
+cellsh M 2 120000 in 0.860 ood 0.778
+cellsh M 1 120000 in 0.865 ood 0.779
+cellsh M 3 120000 in 0.858 ood 0.750
+cellsh M 0 130000 in 0.864 ood 0.756
+cellsh M 2 130000 in 0.857 ood 0.768
+cellsh M 1 130000 in 0.863 ood 0.784
+cellsh M 3 130000 in 0.866 ood 0.763
+cellsh M 0 140000 in 0.861 ood 0.765
+cellsh M 1 140000 in 0.863 ood 0.756
+cellsh M 2 140000 in 0.861 ood 0.773
+cellsh M 3 140000 in 0.867 ood 0.762
+cellsh M 0 150000 in 0.858 ood 0.768
+cellsh M 1 150000 in 0.857 ood 0.784
+cellsh M 2 150000 in 0.860 ood 0.780
+cellsh M 3 150000 in 0.860 ood 0.769
+cellsh M 0 160000 in 0.865 ood 0.769
+cellsh M 1 160000 in 0.862 ood 0.783
+cellsh M 2 160000 in 0.862 ood 0.767
+cellsh M 3 160000 in 0.864 ood 0.776
+cellsh M 0 170000 in 0.870 ood 0.760
+cellsh M 2 170000 in 0.861 ood 0.768
+cellsh M 1 170000 in 0.863 ood 0.789
+cellsh M 3 170000 in 0.858 ood 0.760
+cellsh M 2 180000 in 0.868 ood 0.777
+cellsh M 0 180000 in 0.871 ood 0.771
+cellsh M 1 180000 in 0.864 ood 0.768
+cellsh M 3 180000 in 0.863 ood 0.751
+cellsh M 2 190000 in 0.869 ood 0.774
+cellsh M 0 190000 in 0.871 ood 0.766
+cellsh M 1 190000 in 0.856 ood 0.790
+cellsh M 3 190000 in 0.863 ood 0.762
+cellsh M 2 200000 in 0.867 ood 0.774
+cellsh M 1 200000 in 0.858 ood 0.782
+cellsh M 0 200000 in 0.866 ood 0.767
+cellsh M 3 200000 in 0.873 ood 0.767
+cellsh M 2 210000 in 0.869 ood 0.777
+cellsh M 1 210000 in 0.862 ood 0.780
+cellsh M 0 210000 in 0.870 ood 0.770
+cellsh M 3 210000 in 0.870 ood 0.773
+cellsh M 2 220000 in 0.871 ood 0.786
+cellsh M 1 220000 in 0.867 ood 0.770
+cellsh M 0 220000 in 0.872 ood 0.779
+cellsh M 3 220000 in 0.866 ood 0.762
+cellsh M 2 230000 in 0.868 ood 0.759
+cellsh M 1 230000 in 0.863 ood 0.779
+cellsh M 0 230000 in 0.872 ood 0.776
+cellsh M 3 230000 in 0.870 ood 0.775
+cellsh M 2 240000 in 0.872 ood 0.779
+cellsh M 1 240000 in 0.863 ood 0.772
+cellsh M 0 240000 in 0.869 ood 0.774
+cellsh M 3 240000 in 0.875 ood 0.749
+cellsh M 1 250000 in 0.864 ood 0.782
+cellsh M 0 250000 in 0.870 ood 0.755
+cellsh M 2 250000 in 0.869 ood 0.778
+cellsh M 3 250000 in 0.869 ood 0.773
+cellsh M 1 260000 in 0.869 ood 0.784
+cellsh M 2 260000 in 0.874 ood 0.751
+cellsh M 0 260000 in 0.877 ood 0.773
+cellsh M 3 260000 in 0.875 ood 0.770
+cellsh M 1 270000 in 0.868 ood 0.784
+cellsh M 2 270000 in 0.876 ood 0.762
+cellsh M 0 270000 in 0.873 ood 0.779
+cellsh M 3 270000 in 0.874 ood 0.762
+cellsh M 1 280000 in 0.875 ood 0.787
+cellsh M 2 280000 in 0.877 ood 0.772
+cellsh M 3 280000 in 0.879 ood 0.779
+cellsh M 0 280000 in 0.882 ood 0.771
+cellsh M 1 290000 in 0.863 ood 0.792
+cellsh M 2 290000 in 0.875 ood 0.776
+cellsh M 3 290000 in 0.884 ood 0.774
+cellsh M 0 290000 in 0.873 ood 0.784
+cellsh M 2 300000 in 0.879 ood 0.769 loss 0.346 mute 0.409
+cellsh M 1 300000 in 0.875 ood 0.779 loss 0.352 mute 0.420
+cellsh M 3 300000 in 0.875 ood 0.782 loss 0.358 mute 0.395
+cellsh M 0 300000 in 0.879 ood 0.777 loss 0.316 mute 0.418
+cellsh M 5 10000 in 0.546 ood 0.445
+cellsh M 4 10000 in 0.571 ood 0.460
+cellsh M 6 10000 in 0.540 ood 0.448
+cellsh M 7 10000 in 0.548 ood 0.460
+cellsh M 5 20000 in 0.687 ood 0.580
+cellsh M 4 20000 in 0.760 ood 0.619
+cellsh M 6 20000 in 0.646 ood 0.544
+cellsh M 7 20000 in 0.723 ood 0.611
+cellsh M 5 30000 in 0.827 ood 0.715
+cellsh M 4 30000 in 0.822 ood 0.707
+cellsh M 6 30000 in 0.797 ood 0.682
+cellsh M 7 30000 in 0.825 ood 0.719
+cellsh M 5 40000 in 0.843 ood 0.741
+cellsh M 4 40000 in 0.833 ood 0.729
+cellsh M 6 40000 in 0.832 ood 0.738
+cellsh M 7 40000 in 0.835 ood 0.731
+cellsh M 5 50000 in 0.850 ood 0.743
+cellsh M 4 50000 in 0.841 ood 0.728
+cellsh M 6 50000 in 0.840 ood 0.731
+cellsh M 7 50000 in 0.840 ood 0.747
+cellsh M 5 60000 in 0.846 ood 0.750
+cellsh M 4 60000 in 0.843 ood 0.750
+cellsh M 6 60000 in 0.842 ood 0.746
+cellsh M 7 60000 in 0.843 ood 0.743
+cellsh M 5 70000 in 0.845 ood 0.764
+cellsh M 4 70000 in 0.845 ood 0.752
+cellsh M 6 70000 in 0.842 ood 0.751
+cellsh M 7 70000 in 0.850 ood 0.750
+cellsh M 5 80000 in 0.851 ood 0.759
+cellsh M 4 80000 in 0.847 ood 0.759
+cellsh M 6 80000 in 0.845 ood 0.753
+cellsh M 7 80000 in 0.856 ood 0.758
+cellsh M 5 90000 in 0.856 ood 0.768
+cellsh M 4 90000 in 0.843 ood 0.755
+cellsh M 6 90000 in 0.852 ood 0.754
+cellsh M 7 90000 in 0.859 ood 0.750
+cellsh M 5 100000 in 0.852 ood 0.773
+cellsh M 4 100000 in 0.855 ood 0.762
+cellsh M 6 100000 in 0.853 ood 0.751
+cellsh M 7 100000 in 0.858 ood 0.758
+cellsh M 5 110000 in 0.855 ood 0.756
+cellsh M 4 110000 in 0.851 ood 0.759
+cellsh M 6 110000 in 0.851 ood 0.752
+cellsh M 7 110000 in 0.856 ood 0.766
+cellsh M 5 120000 in 0.852 ood 0.766
+cellsh M 4 120000 in 0.854 ood 0.774
+cellsh M 6 120000 in 0.852 ood 0.760
+cellsh M 7 120000 in 0.857 ood 0.762
+cellsh M 5 130000 in 0.858 ood 0.762
+cellsh M 4 130000 in 0.856 ood 0.761
+cellsh M 6 130000 in 0.861 ood 0.774
+cellsh M 7 130000 in 0.867 ood 0.773
+cellsh M 5 140000 in 0.856 ood 0.755
+cellsh M 4 140000 in 0.858 ood 0.768
+cellsh M 6 140000 in 0.856 ood 0.762
+cellsh M 7 140000 in 0.865 ood 0.769
+cellsh M 5 150000 in 0.867 ood 0.769
+cellsh M 4 150000 in 0.854 ood 0.765
+cellsh M 6 150000 in 0.851 ood 0.766
+cellsh M 7 150000 in 0.870 ood 0.765
+cellsh M 5 160000 in 0.863 ood 0.762
+cellsh M 4 160000 in 0.854 ood 0.766
+cellsh M 6 160000 in 0.860 ood 0.778
+cellsh M 7 160000 in 0.874 ood 0.768
+cellsh M 5 170000 in 0.863 ood 0.767
+cellsh M 6 170000 in 0.857 ood 0.751
+cellsh M 4 170000 in 0.853 ood 0.772
+cellsh M 7 170000 in 0.867 ood 0.776
+cellsh M 5 180000 in 0.860 ood 0.760
+cellsh M 6 180000 in 0.864 ood 0.770
+cellsh M 4 180000 in 0.856 ood 0.772
+cellsh M 7 180000 in 0.866 ood 0.773
+cellsh M 5 190000 in 0.858 ood 0.773
+cellsh M 6 190000 in 0.858 ood 0.776
+cellsh M 4 190000 in 0.858 ood 0.767
+cellsh M 7 190000 in 0.872 ood 0.779
+cellsh M 5 200000 in 0.861 ood 0.770
+cellsh M 6 200000 in 0.861 ood 0.779
+cellsh M 4 200000 in 0.867 ood 0.767
+cellsh M 7 200000 in 0.874 ood 0.778
+cellsh M 5 210000 in 0.862 ood 0.772
+cellsh M 6 210000 in 0.863 ood 0.782
+cellsh M 7 210000 in 0.876 ood 0.769
+cellsh M 4 210000 in 0.858 ood 0.765
+cellsh M 5 220000 in 0.857 ood 0.762
+cellsh M 6 220000 in 0.867 ood 0.784
+cellsh M 7 220000 in 0.876 ood 0.776
+cellsh M 4 220000 in 0.858 ood 0.772
+cellsh M 5 230000 in 0.864 ood 0.767
+cellsh M 6 230000 in 0.865 ood 0.772
+cellsh M 7 230000 in 0.874 ood 0.776
+cellsh M 4 230000 in 0.862 ood 0.767
+cellsh M 5 240000 in 0.861 ood 0.766
+cellsh M 6 240000 in 0.862 ood 0.782
+cellsh M 7 240000 in 0.873 ood 0.772
+cellsh M 4 240000 in 0.864 ood 0.771
+cellsh M 5 250000 in 0.864 ood 0.753
+cellsh M 6 250000 in 0.867 ood 0.773
+cellsh M 7 250000 in 0.879 ood 0.778
+cellsh M 4 250000 in 0.863 ood 0.772
+cellsh M 5 260000 in 0.863 ood 0.768
+cellsh M 6 260000 in 0.870 ood 0.772
+cellsh M 4 260000 in 0.866 ood 0.779
+cellsh M 7 260000 in 0.883 ood 0.786
+cellsh M 5 270000 in 0.869 ood 0.766
+cellsh M 6 270000 in 0.872 ood 0.778
+cellsh M 7 270000 in 0.880 ood 0.773
+cellsh M 4 270000 in 0.867 ood 0.781
+cellsh M 5 280000 in 0.858 ood 0.771
+cellsh M 6 280000 in 0.874 ood 0.776
+cellsh M 7 280000 in 0.879 ood 0.781
+cellsh M 4 280000 in 0.870 ood 0.778
+cellsh M 5 290000 in 0.868 ood 0.771
+cellsh M 6 290000 in 0.877 ood 0.791
+cellsh M 7 290000 in 0.877 ood 0.780
+cellsh M 4 290000 in 0.863 ood 0.776
+cellsh M 5 300000 in 0.865 ood 0.769 loss 0.356 mute 0.412
+cellsh M 6 300000 in 0.885 ood 0.779 loss 0.360 mute 0.386
+cellsh M 7 300000 in 0.876 ood 0.773 loss 0.333 mute 0.376
+cellsh M 4 300000 in 0.871 ood 0.782 loss 0.349 mute 0.455
+cellsh M 8 10000 in 0.547 ood 0.444
+cellsh M 10 10000 in 0.542 ood 0.435
+cellsh M 9 10000 in 0.542 ood 0.449
+cellsh M 11 10000 in 0.536 ood 0.438
+cellsh M 8 20000 in 0.682 ood 0.558
+cellsh M 10 20000 in 0.622 ood 0.499
+cellsh M 9 20000 in 0.719 ood 0.587
+cellsh M 11 20000 in 0.692 ood 0.563
+cellsh M 8 30000 in 0.814 ood 0.689
+cellsh M 10 30000 in 0.800 ood 0.676
+cellsh M 9 30000 in 0.823 ood 0.713
+cellsh M 11 30000 in 0.806 ood 0.703
+cellsh M 8 40000 in 0.842 ood 0.727
+cellsh M 10 40000 in 0.829 ood 0.722
+cellsh M 9 40000 in 0.835 ood 0.718
+cellsh M 11 40000 in 0.829 ood 0.728
+cellsh M 8 50000 in 0.846 ood 0.735
+cellsh M 10 50000 in 0.834 ood 0.748
+cellsh M 9 50000 in 0.846 ood 0.728
+cellsh M 11 50000 in 0.837 ood 0.744
+cellsh M 8 60000 in 0.841 ood 0.754
+cellsh M 10 60000 in 0.833 ood 0.742
+cellsh M 9 60000 in 0.847 ood 0.741
+cellsh M 11 60000 in 0.848 ood 0.749
+cellsh M 8 70000 in 0.849 ood 0.756
+cellsh M 10 70000 in 0.844 ood 0.739
+cellsh M 11 70000 in 0.850 ood 0.756
+cellsh M 9 70000 in 0.852 ood 0.758
+cellsh M 8 80000 in 0.850 ood 0.756
+cellsh M 10 80000 in 0.844 ood 0.747
+cellsh M 11 80000 in 0.846 ood 0.757
+cellsh M 9 80000 in 0.859 ood 0.755
+cellsh M 8 90000 in 0.851 ood 0.761
+cellsh M 10 90000 in 0.849 ood 0.752
+cellsh M 11 90000 in 0.850 ood 0.763
+cellsh M 9 90000 in 0.866 ood 0.771
+cellsh M 8 100000 in 0.854 ood 0.759
+cellsh M 11 100000 in 0.851 ood 0.759
+cellsh M 10 100000 in 0.852 ood 0.758
+cellsh M 9 100000 in 0.871 ood 0.767
+cellsh M 8 110000 in 0.856 ood 0.767
+cellsh M 11 110000 in 0.855 ood 0.762
+cellsh M 9 110000 in 0.867 ood 0.766
+cellsh M 10 110000 in 0.855 ood 0.759
+cellsh M 8 120000 in 0.858 ood 0.760
+cellsh M 11 120000 in 0.867 ood 0.761
+cellsh M 9 120000 in 0.884 ood 0.771
+cellsh M 10 120000 in 0.850 ood 0.744
+cellsh M 8 130000 in 0.855 ood 0.772
+cellsh M 11 130000 in 0.859 ood 0.771
+cellsh M 9 130000 in 0.882 ood 0.773
+cellsh M 10 130000 in 0.859 ood 0.772
+cellsh M 8 140000 in 0.863 ood 0.765
+cellsh M 11 140000 in 0.861 ood 0.766
+cellsh M 9 140000 in 0.883 ood 0.770
+cellsh M 10 140000 in 0.854 ood 0.772
+cellsh M 8 150000 in 0.859 ood 0.763
+cellsh M 11 150000 in 0.865 ood 0.771
+cellsh M 9 150000 in 0.890 ood 0.776
+cellsh M 10 150000 in 0.859 ood 0.774
+cellsh M 8 160000 in 0.861 ood 0.774
+cellsh M 11 160000 in 0.863 ood 0.774
+cellsh M 9 160000 in 0.910 ood 0.796
+cellsh M 10 160000 in 0.855 ood 0.768
+cellsh M 8 170000 in 0.869 ood 0.776
+cellsh M 11 170000 in 0.858 ood 0.778
+cellsh M 9 170000 in 0.925 ood 0.821
+cellsh M 10 170000 in 0.856 ood 0.774
+cellsh M 8 180000 in 0.861 ood 0.768
+cellsh M 11 180000 in 0.860 ood 0.776
+cellsh M 9 180000 in 0.933 ood 0.844
+cellsh M 10 180000 in 0.858 ood 0.765
+cellsh M 8 190000 in 0.867 ood 0.774
+cellsh M 11 190000 in 0.865 ood 0.783
+cellsh M 9 190000 in 0.930 ood 0.856
+cellsh M 10 190000 in 0.864 ood 0.774
+cellsh M 8 200000 in 0.867 ood 0.777
+cellsh M 11 200000 in 0.864 ood 0.776
+cellsh M 9 200000 in 0.933 ood 0.868
+cellsh M 10 200000 in 0.860 ood 0.776
+cellsh M 8 210000 in 0.865 ood 0.778
+cellsh M 11 210000 in 0.866 ood 0.786
+cellsh M 9 210000 in 0.933 ood 0.873
+cellsh M 10 210000 in 0.857 ood 0.768
+cellsh M 8 220000 in 0.871 ood 0.779
+cellsh M 11 220000 in 0.867 ood 0.775
+cellsh M 9 220000 in 0.932 ood 0.869
+cellsh M 10 220000 in 0.866 ood 0.770
+cellsh M 8 230000 in 0.873 ood 0.771
+cellsh M 11 230000 in 0.868 ood 0.774
+cellsh M 9 230000 in 0.936 ood 0.876
+cellsh M 10 230000 in 0.861 ood 0.786
+cellsh M 8 240000 in 0.871 ood 0.778
+cellsh M 11 240000 in 0.869 ood 0.779
+cellsh M 9 240000 in 0.936 ood 0.878
+cellsh M 10 240000 in 0.869 ood 0.778
+cellsh M 8 250000 in 0.875 ood 0.775
+cellsh M 11 250000 in 0.868 ood 0.771
+cellsh M 9 250000 in 0.928 ood 0.869
+cellsh M 10 250000 in 0.864 ood 0.776
+cellsh M 8 260000 in 0.875 ood 0.782
+cellsh M 11 260000 in 0.873 ood 0.784
+cellsh M 9 260000 in 0.931 ood 0.881
+cellsh M 10 260000 in 0.866 ood 0.791
+cellsh M 8 270000 in 0.875 ood 0.773
+cellsh M 11 270000 in 0.879 ood 0.775
+cellsh M 9 270000 in 0.934 ood 0.882
+cellsh M 10 270000 in 0.866 ood 0.783
+cellsh M 8 280000 in 0.875 ood 0.774
+cellsh M 11 280000 in 0.880 ood 0.779
+cellsh M 9 280000 in 0.935 ood 0.882
+cellsh M 10 280000 in 0.865 ood 0.789
+cellsh M 8 290000 in 0.881 ood 0.777
+cellsh M 11 290000 in 0.877 ood 0.785
+cellsh M 9 290000 in 0.936 ood 0.879
+cellsh M 10 290000 in 0.867 ood 0.779
+cellsh M 8 300000 in 0.883 ood 0.776 loss 0.338 mute 0.385
+cellsh M 11 300000 in 0.878 ood 0.781 loss 0.360 mute 0.418
+cellsh M 9 300000 in 0.935 ood 0.877 loss 0.363 mute 0.402
+cellsh M 10 300000 in 0.871 ood 0.779 loss 0.355 mute 0.410

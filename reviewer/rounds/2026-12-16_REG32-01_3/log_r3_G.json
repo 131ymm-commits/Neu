@@ -1,0 +1,247 @@
+{
+ "extra": [],
+ "orig": {
+  "r1_pilot": [
+   true,
+   [],
+   10.4
+  ],
+  "r2_pilot": [
+   true,
+   [],
+   9.2
+  ]
+ },
+ "mutants": {
+  "G01": {
+   "note": "замок без test_reg32_r2",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 13 файлов кода и проверок README §5 (копия автора: было 11, р2 № 4)",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     17.8
+    ]
+   }
+  },
+  "G02": {
+   "note": "замок без test_reg32_read_r2",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 13 файлов кода и проверок README §5 (копия автора: было 11, р2 № 4)",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     17.4
+    ]
+   }
+  },
+  "G03": {
+   "note": "провал test_r2 не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9в провал проверки проверяющего р2 (test_reg32_r2) останавливает задание до жизней (копия автора)"
+     ],
+     17.8
+    ]
+   }
+  },
+  "G04": {
+   "note": "вместо test_r2 — повтор test_r1",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9в провал проверки проверяющего р2 (test_reg32_r2) останавливает задание до жизней (копия автора)"
+     ],
+     17.0
+    ]
+   }
+  },
+  "G05": {
+   "note": "test_r2 не вызывается",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9в провал проверки проверяющего р2 (test_reg32_r2) останавливает задание до жизней (копия автора)"
+     ],
+     17.2
+    ]
+   }
+  },
+  "G06": {
+   "note": "сводка без test_reg32_read_r2",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 15б провал проверок проверяющего у сводки (read_r1, boundary, read_r2) — стоп"
+     ],
+     16.6
+    ]
+   }
+  },
+  "G07": {
+   "note": "сводка без --mseed",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 13 сводка: код 0, все 30 папок runs заданий A, B и C; зерно плана — --mseed 3240 (копия автора, р2 № 9 д)"
+     ],
+     17.1
+    ]
+   }
+  },
+  "G08": {
+   "note": "сводка: --mseed литералом (эквивалент в плане?)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     16.7
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     16.4
+    ]
+   }
+  },
+  "G09": {
+   "note": "сводка: --mseed — номер сида (KeyError?)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 1 генератор: 30 заданий reg32_p90…p99, reg32_q90…q99, reg32_l90…l99 и папка hold со сводкой; все исполняемые",
+      "✗ 2б numpy закреплён: pip install -q numpy==2.5.5 в каждом задании, другой установки нет",
+      "✗ 3 у всех заданий set -euo pipefail",
+      "✗ 13 сводка: код 0, все 30 папок runs заданий A, B и C; зерно плана — --mseed 3240 (копия автора, р2 № 9 д)",
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99, endmark s92, regshuf1 s95) — стоп до сводки",
+      "✗ 15 провал самопроверки сводки — стоп"
+     ],
+     10.3
+    ]
+   }
+  },
+  "G10": {
+   "note": "зерно по умолчанию 3241",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H, зерно мерных наборов 3240",
+      "✗ 13 сводка: код 0, все 30 папок runs заданий A, B и C; зерно плана — --mseed 3240 (копия автора, р2 № 9 д)"
+     ],
+     15.1
+    ]
+   }
+  },
+  "G11": {
+   "note": "main: зерно по умолчанию 3250 (CLI всегда передаёт — эквивалент?)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     14.7
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     15.2
+    ]
+   }
+  },
+  "G12": {
+   "note": "осл.: провал test_r2 печатается, но без exit",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9в провал проверки проверяющего р2 (test_reg32_r2) останавливает задание до жизней (копия автора)"
+     ],
+     15.2
+    ]
+   }
+  },
+  "G13": {
+   "note": "сводка: падение не валит задание",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     14.0
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     10.4
+    ]
+   }
+  },
+  "G14": {
+   "note": "замок: файл дважды (эквивалент?)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     13.4
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     10.3
+    ]
+   }
+  }
+ }
+}

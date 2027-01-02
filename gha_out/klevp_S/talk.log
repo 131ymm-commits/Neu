@@ -1,0 +1,12 @@
+talk S 12 2500 in 0.374 ood 0.302 joint 0.383
+talk S 12 5000 in 0.394 ood 0.322 joint 0.415
+talk S 12 7500 in 0.384 ood 0.320 joint 0.410
+talk S 12 10000 in 0.396 ood 0.341 joint 0.436
+talk S 12 12500 in 0.403 ood 0.335 joint 0.435
+talk S 12 15000 in 0.411 ood 0.345 joint 0.448
+talk S 12 17500 in 0.424 ood 0.358 joint 0.435
+talk S 12 20000 in 0.442 ood 0.354 joint 0.461
+talk S 12 22500 in 0.441 ood 0.366 joint 0.461
+talk S 12 25000 in 0.443 ood 0.364 joint 0.463
+talk S 12 27500 in 0.444 ood 0.375 joint 0.447
+talk S 12 30000 in 0.455 ood 0.370 joint 0.459 loss 0.358

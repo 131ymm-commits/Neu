@@ -1,0 +1,4 @@
+{"op": "round", "date": "2026-12-15", "experiment": "Y", "round": 1, "stage": "замысел", "mutants": 0, "alive_on_author": 0, "predictions": 0, "findings": [{"id": "1", "p": 0.8, "short": "находка замысла"}, {"id": "2", "p": 0.7, "short": "ещё находка замысла"}], "dir": "reviewer/rounds/2026-12-15_KID-ARCH_1/stub_track/regB"}
+{"op": "verdict", "date": "2026-12-15", "experiment": "Y", "round": 1, "id": "1", "verdict": "верно", "harm": "", "note": "вердикт для замысла"}
+{"op": "verdict", "date": "2026-12-15", "experiment": "Y", "round": 1, "id": "2", "verdict": "верно", "harm": "", "note": "вердикт для замысла"}
+{"op": "round", "date": "2026-12-16", "experiment": "Y", "round": 1, "stage": "регистрация", "mutants": 5, "alive_on_author": 3, "predictions": 1, "findings": [{"id": "1", "p": 0.9, "short": "живой мутант меняет исход"}, {"id": "2", "p": 0.9, "short": "утечка в отбор"}], "dir": "reviewer/rounds/2026-12-15_KID-ARCH_1/stub_track/regB"}

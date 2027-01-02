@@ -1,0 +1,143 @@
+{
+ "g_pilot": 0.2306,
+ "g_sd": 0.1388,
+ "g_lo80": 0.1699,
+ "g_lo95": 0.1313,
+ "hyp": {
+  "L_int1": {
+   "пилот": {
+    "g": 0.2306,
+    "c_star": 0.69,
+    "power_at_cstar_pilot": 0.823
+   },
+   "¾ пилота": {
+    "g": 0.1729,
+    "c_star": 0.75,
+    "power_at_cstar_pilot": 0.537
+   },
+   "нижняя 80 %": {
+    "g": 0.1699,
+    "c_star": 0.76,
+    "power_at_cstar_pilot": 0.52
+   },
+   "½ пилота": {
+    "g": 0.1153,
+    "c_star": 0.87,
+    "power_at_cstar_pilot": 0.241
+   },
+   "нижняя 95 %": {
+    "g": 0.1313,
+    "c_star": 0.83,
+    "power_at_cstar_pilot": 0.317
+   }
+  },
+  "L_int2": {
+   "пилот": {
+    "g": 0.2306,
+    "c_star": 0.71,
+    "power_at_cstar_pilot": 0.83
+   },
+   "¾ пилота": {
+    "g": 0.1729,
+    "c_star": 0.78,
+    "power_at_cstar_pilot": 0.558
+   },
+   "нижняя 80 %": {
+    "g": 0.1699,
+    "c_star": 0.78,
+    "power_at_cstar_pilot": 0.541
+   },
+   "½ пилота": {
+    "g": 0.1153,
+    "c_star": 0.91,
+    "power_at_cstar_pilot": 0.25
+   },
+   "нижняя 95 %": {
+    "g": 0.1313,
+    "c_star": 0.86,
+    "power_at_cstar_pilot": 0.328
+   }
+  },
+  "L_int3": {
+   "пилот": {
+    "g": 0.2306,
+    "c_star": 0.63,
+    "power_at_cstar_pilot": 0.814
+   },
+   "¾ пилота": {
+    "g": 0.1729,
+    "c_star": 0.68,
+    "power_at_cstar_pilot": 0.537
+   },
+   "нижняя 80 %": {
+    "g": 0.1699,
+    "c_star": 0.68,
+    "power_at_cstar_pilot": 0.519
+   },
+   "½ пилота": {
+    "g": 0.1153,
+    "c_star": 0.76,
+    "power_at_cstar_pilot": 0.24
+   },
+   "нижняя 95 %": {
+    "g": 0.1313,
+    "c_star": 0.73,
+    "power_at_cstar_pilot": 0.315
+   }
+  },
+  "L_int4": {
+   "пилот": {
+    "g": 0.2306,
+    "c_star": 0.68,
+    "power_at_cstar_pilot": 0.81
+   },
+   "¾ пилота": {
+    "g": 0.1729,
+    "c_star": 0.74,
+    "power_at_cstar_pilot": 0.529
+   },
+   "нижняя 80 %": {
+    "g": 0.1699,
+    "c_star": 0.75,
+    "power_at_cstar_pilot": 0.509
+   },
+   "½ пилота": {
+    "g": 0.1153,
+    "c_star": 0.86,
+    "power_at_cstar_pilot": 0.227
+   },
+   "нижняя 95 %": {
+    "g": 0.1313,
+    "c_star": 0.82,
+    "power_at_cstar_pilot": 0.301
+   }
+  },
+  "L_int5": {
+   "пилот": {
+    "g": 0.2306,
+    "c_star": 0.61,
+    "power_at_cstar_pilot": 0.854
+   },
+   "¾ пилота": {
+    "g": 0.1729,
+    "c_star": 0.64,
+    "power_at_cstar_pilot": 0.584
+   },
+   "нижняя 80 %": {
+    "g": 0.1699,
+    "c_star": 0.65,
+    "power_at_cstar_pilot": 0.565
+   },
+   "½ пилота": {
+    "g": 0.1153,
+    "c_star": 0.71,
+    "power_at_cstar_pilot": 0.261
+   },
+   "нижняя 95 %": {
+    "g": 0.1313,
+    "c_star": 0.69,
+    "power_at_cstar_pilot": 0.348
+   }
+  }
+ }
+}

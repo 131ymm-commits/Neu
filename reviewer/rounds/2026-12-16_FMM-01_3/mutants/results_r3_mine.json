@@ -1,0 +1,481 @@
+{
+ "summary": {
+  "n": 40,
+  "alive_on_author": 31,
+  "alive_changing": 30,
+  "alive_changing_not_killed_by_mine": [
+   "B04"
+  ],
+  "killed_by_mine_total": 31,
+  "sec": 43.3
+ },
+ "results": {
+  "C01": {
+   "line": 56,
+   "what": "лучшая → текущая схема",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R10. check_out: ok; лучшая — ранг схемы после S (7), текущая — после C (8); трасса (ранг, flip); flip/с = flip / с"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "C02": {
+   "line": 57,
+   "what": "трасса (ранг, flip) переставлена",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R10. check_out: ok; лучшая — ранг схемы после S (7), текущая — после C (8); трасса (ранг, flip); flip/с = flip / с"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "C03": {
+   "line": 58,
+   "what": "скорость по итерациям, а не по flip",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R10. check_out: ok; лучшая — ранг схемы после S (7), текущая — после C (8); трасса (ранг, flip); flip/с = flip / с"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "C04": {
+   "line": 56,
+   "what": "ослабление ok",
+   "killed_author": true,
+   "changes_behavior": false,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "A01": {
+   "line": 79,
+   "what": "таймаут пути П1 10 с",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R9. таймауты: П1 1800 с, П2 предел + 600, П3а 3600 с, П4 и П3б (наш код) предел + 600"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "A02": {
+   "line": 83,
+   "what": "итерации до 23: ранг ≤ 23",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R3а. П1: время до 23 есть ровно у путей, засчитанных в «дошли до 23» (каскад 24 → 22 — без времени)"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "A03": {
+   "line": 86,
+   "what": "дошли до 23 без правды",
+   "killed_author": true,
+   "changes_behavior": false,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "A04": {
+   "line": 87,
+   "what": "≤ 24 → < 24",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R3б. П1: «≤ 24» — только пути с правдой и рангом ≤ 24 (24 с правдой — да, 24 без правды и 25 — нет)"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "A05": {
+   "line": 87,
+   "what": "≤ 24 без правды",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R3б. П1: «≤ 24» — только пути с правдой и рангом ≤ 24 (24 с правдой — да, 24 без правды и 25 — нет)"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "A06": {
+   "line": 88,
+   "what": "список не отсортирован",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R3в. П1: iters_to_23_sorted отсортирован и совпадает с временами путей"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "A07": {
+   "line": 89,
+   "what": "П1: правда без кода выхода",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R2а. П1: код выхода ≠ 0 при разборном выводе — правда провалена"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "A08": {
+   "line": 91,
+   "what": "≥ 90 → > 90",
+   "killed_author": true,
+   "changes_behavior": false,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "A09": {
+   "line": 91,
+   "what": "П1: критерий и в сухом прогоне",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R4. сухой прогон: у П1 и П3а passed = None"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "B01": {
+   "line": 101,
+   "what": "таймаут пула = предел",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R9. таймауты: П1 1800 с, П2 предел + 600, П3а 3600 с, П4 и П3б (наш код) предел + 600"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "B02": {
+   "line": 107,
+   "what": "П2: правда без кода выхода",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R2б. П2: то же"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "B03": {
+   "line": 110,
+   "what": "П2 без цели → passed True",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R5. П2 без форматов с целью (П2б, П2в): passed = None"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "B04": {
+   "line": 110,
+   "what": "== → <= (рекорд ниже известного)",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "B05": {
+   "line": 110,
+   "what": "all → any",
+   "killed_author": true,
+   "changes_behavior": true,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "D01": {
+   "line": 117,
+   "what": "граница T строго",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R6а. П3а: событие трассы ровно на T входит в «наименьший ранг при T»"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "D02": {
+   "line": 134,
+   "what": "медиана без сортировки",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R6б. П3а: медиана по сортированным рангам (порядок сидов 49×4, 56, 56, 49×4 → 49)"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "D03": {
+   "line": 134,
+   "what": "верхняя медиана",
+   "killed_author": true,
+   "changes_behavior": true,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "D04": {
+   "line": 135,
+   "what": "с плюсами — текущая, а не лучшая",
+   "killed_author": true,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R6в. П3а: медиана — по лучшей схеме прогона, а не по текущей (лучшая 49, текущая 60)"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "D05": {
+   "line": 139,
+   "what": "без проверки числа прогонов",
+   "killed_author": false,
+   "changes_behavior": false,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "D06": {
+   "line": 139,
+   "what": "< → <=",
+   "killed_author": true,
+   "changes_behavior": false,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "D07": {
+   "line": 127,
+   "what": "таймаут П3а 30 с",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R9. таймауты: П1 1800 с, П2 предел + 600, П3а 3600 с, П4 и П3б (наш код) предел + 600"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "D08": {
+   "line": 131,
+   "what": "без точки 10⁸",
+   "killed_author": true,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R6а. П3а: событие трассы ровно на T входит в «наименьший ранг при T»"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "D09": {
+   "line": 136,
+   "what": "П3а: правда без кода выхода",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R2в. П3а: то же"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "E01": {
+   "line": 200,
+   "what": "П3б: all → any",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R7а. П3б: один прогон KM без правды — правда части провалена"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "E02": {
+   "line": 202,
+   "what": "сводка П3б не отсортирована",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R7б. П3б: сводка — отсортированные ранги каждого кода; passed = truth у описательной части"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "E03": {
+   "line": 203,
+   "what": "П3б passed = None",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R7б. П3б: сводка — отсортированные ранги каждого кода; passed = truth у описательной части"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "E04": {
+   "line": 163,
+   "what": "KM: при равном ранге берётся новая схема",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R7в. km_loop: при равном ранге сохраняется первая достигнутая схема (вызов 0), а не последняя",
+    "R12а. km_loop: KM, который ничего не меняет, — старт в записи KM верен по нашей правде (ok), ранг 2·2·2 = 8, трасса пуста"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "E05": {
+   "line": 170,
+   "what": "KM: сверка ранга по ненулевым",
+   "killed_author": true,
+   "changes_behavior": false,
+   "killed_mine": false,
+   "mine_fails": [],
+   "rc": 0,
+   "stderr": ""
+  },
+  "F01": {
+   "line": 216,
+   "what": "П4: правда без кода выхода",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R2г. П4: то же"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "F02": {
+   "line": 212,
+   "what": "П4 без предела времени",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R8. П4: каждая команда несёт предел времени --seconds (60)",
+    "R11а. П4: 10 команд — 3×3×3, 4×4×4, 4×5×5, 5×5×5, 6×6×6 × walk 0 и 1, сид 4001, без предела шагов, L = 0",
+    "R11б. П4 (сухой прогон): 10 команд — 3×3×3, 4×4×4, 4×5×5, 5×5×5, 6×6×6 × walk 0 и 1, сид 94001, без предела шагов, L = 0"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "G01": {
+   "line": 237,
+   "what": "печать: метки переставлены",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R1а. печать: критерий выполнен — «прошёл», выход 0",
+    "R1б. печать: критерий не выполнен — «НЕ прошёл»; правда цела — выход 0"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "G02": {
+   "line": 237,
+   "what": "печать: truth вместо passed",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R1б. печать: критерий не выполнен — «НЕ прошёл»; правда цела — выход 0",
+    "R1г. --dry: DRY в модуле, «сухой прогон» в печати, dry = true в json"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "G03": {
+   "line": 238,
+   "what": "выход по passed",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R1б. печать: критерий не выполнен — «НЕ прошёл»; правда цела — выход 0"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "G04": {
+   "line": 238,
+   "what": "выход всегда 0",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R1в. правда провалена — выход 1"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "G05": {
+   "line": 235,
+   "what": "в json dry всегда false",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R1г. --dry: DRY в модуле, «сухой прогон» в печати, dry = true в json"
+   ],
+   "rc": 1,
+   "stderr": ""
+  },
+  "G06": {
+   "line": 226,
+   "what": "--dry не действует",
+   "killed_author": false,
+   "changes_behavior": true,
+   "killed_mine": true,
+   "mine_fails": [
+    "R1г. --dry: DRY в модуле, «сухой прогон» в печати, dry = true в json"
+   ],
+   "rc": 1,
+   "stderr": ""
+  }
+ }
+}

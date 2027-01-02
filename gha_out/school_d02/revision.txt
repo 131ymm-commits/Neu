@@ -1,0 +1,4 @@
+numpy 2.5.5 python 3.13.18
+ядер 4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+b6d3cc68b13dcb2ab89abfdd95af59ea1381089c

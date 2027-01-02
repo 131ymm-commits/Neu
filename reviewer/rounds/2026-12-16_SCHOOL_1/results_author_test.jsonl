@@ -1,0 +1,163 @@
+{"status": "alive", "first_fail": null, "sec": 54.2, "id": "N01", "file": "kid/noah.py", "note": "предметов не больше одного", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 54.1, "id": "N02", "file": "kid/noah.py", "note": "задачи только предмета 1 при любом SUBJ", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 5г. состояние: входы 55, H 210 у малыша, близнеца и тени; best на 35 задач; grows['29']; subj 1  [(56, 210)]", "sec": 34.7, "id": "N03", "file": "kid/noah.py", "note": "лишний вход", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 5а. предмет 1 с ростом: 2 дня без ошибки  [Traceback (most recent call last):", "sec": 24.7, "id": "N04", "file": "kid/noah.py", "note": "F не обновлён", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 54.5, "id": "N06", "file": "kid/noah.py", "note": "рост на ступени F принят", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 55.7, "id": "N07", "file": "kid/noah.py", "note": "рост на ступени 28 принят", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 55.1, "id": "N08", "file": "kid/noah.py", "note": "доза 0 принята", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.4, "id": "N10", "file": "kid/noah.py", "note": "моменты входов новых = 1", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N11", "file": "kid/noah.py", "note": "смещения новых = 1", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N12", "file": "kid/noah.py", "note": "новые → старые ≠ 0", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N13", "file": "kid/noah.py", "note": "моменты рекуррентных новых ≠ 0", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N14", "file": "kid/noah.py", "note": "выходы новых ≠ 0", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N15", "file": "kid/noah.py", "note": "bo обнулён", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 55.7, "id": "N16", "file": "kid/noah.py", "note": "порядок ключей (порядок суммы нормы градиента)", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 55.7, "id": "N20", "file": "kid/noah.py", "note": "масштаб входов новых 49^-1/2 (как a_grow)", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 54.9, "id": "N21", "file": "kid/noah.py", "note": "масштаб рекуррентных входов (2H)^-1/2", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N22", "file": "kid/noah.py", "note": "масштаб рекуррентных входов H^-1/2", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N23", "file": "kid/noah.py", "note": "масштаб входов 1/IN", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N25", "file": "kid/noah.py", "note": "моменты m новых = R", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.2, "id": "N26", "file": "kid/noah.py", "note": "Adam t сброшен (как a_grow)", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N27", "file": "kid/noah.py", "note": "EWC не растёт", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N28", "file": "kid/noah.py", "note": "якорь новых = 0", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 3а. add_fresh(k = H) — бит в бит dup.double(fresh): веса, моменты, важность, якорь", "sec": 0.3, "id": "N29", "file": "kid/noah.py", "note": "важность новых = R", "cut_s4": false}
+{"status": "killed", "first_fail": "падение:     x = X[t]; z = sig(x @ p[\"Wz\"] + h @ p[\"Uz\"] + p[\"bz\"]); r = sig(x @ p[\"Wr\"] + h @ p[\"Ur\"] + p[\"br\"]) |                                     ~~^~~~~~~~~ | ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 120 is different", "sec": 0.3, "id": "N30", "file": "kid/noah.py", "note": "возвращает старое H", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.0, "id": "N31", "file": "kid/noah.py", "note": "зонд роста на длине 3", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.4, "id": "N32", "file": "kid/noah.py", "note": "зерно роста малыша", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.3, "id": "N33", "file": "kid/noah.py", "note": "порядок зерна", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 5а. предмет 1 с ростом: 2 дня без ошибки  [^^^^^^^", "sec": 28.1, "id": "N34", "file": "kid/noah.py", "note": "H перед зондом не ставится", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 5а. предмет 1 с ростом: 2 дня без ошибки  [^^^^^^^", "sec": 28.1, "id": "N35", "file": "kid/noah.py", "note": "H после роста не ставится", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.3, "id": "N36", "file": "kid/noah.py", "note": "тень: новые = 0", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.5, "id": "N37", "file": "kid/noah.py", "note": "тень: новые = входы старых", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.5, "id": "N38", "file": "kid/noah.py", "note": "maxdP — среднее", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 50.5, "id": "N39", "file": "kid/noah.py", "note": "meta H не обновлён", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 49.8, "id": "N40", "file": "kid/noah.py", "note": "запись роста затирает прежние", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 50.6, "id": "N41", "file": "kid/noah.py", "note": "доза в записи — константа", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.3, "id": "N50", "file": "kid/noah.py", "note": "замок предметов ослаблен", "cut_s4": false}
+{"status": "killed", "first_fail": "падение:     and len(meta[\"best\"][\"kid\"]) == 35 and meta[\"grows\"][\"29\"][\"k\"] == 30 and meta[\"subj\"] == 1 and meta[\"stage\"] == 29, f\"{z['kid.Wz'].shape}\") |                                                                               ~~~~^^^^^^^^ | KeyError: 'subj'", "sec": 32.8, "id": "N51", "file": "kid/noah.py", "note": "subj не пишется", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.4, "id": "N52", "file": "kid/noah.py", "note": "нет защиты от второго роста", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 5в. рост +30: малыш и близнец H 210, функция сохранена (max|ΔP| < 1e-5)  [{}]", "sec": 33.4, "id": "N53", "file": "kid/noah.py", "note": "рост не в журнале", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 53.0, "id": "N54", "file": "kid/noah.py", "note": "доза — константа 30", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 5в. рост +30: малыш и близнец H 210, функция сохранена (max|ΔP| < 1e-5)  [{}]", "sec": 33.5, "id": "N55", "file": "kid/noah.py", "note": "рост ступенью позже", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 10.4, "id": "L01", "file": "kid/noah.py", "note": "поток дня", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4г. с копии kid6: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 24.6, "id": "L02", "file": "kid/noah.py", "note": "добавка ошибки учителя", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса True, meta True, журнал False]", "sec": 9.7, "id": "L03", "file": "kid/noah.py", "note": "дофамин", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса True, meta False, журнал False]", "sec": 9.7, "id": "L04", "file": "kid/noah.py", "note": "настроение", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 10.3, "id": "L05", "file": "kid/noah.py", "note": "спад шага", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 57.5, "id": "L06", "file": "kid/noah.py", "note": "настроение ≥ 0", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 10.5, "id": "L07", "file": "kid/noah.py", "note": "EWC дня", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 58.5, "id": "L08", "file": "kid/noah.py", "note": "приоритет памяти", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4г. с копии kid6: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 26.7, "id": "L09", "file": "kid/noah.py", "note": "доля урока близнеца", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 55.4, "id": "L10", "file": "kid/noah.py", "note": "отбор памяти при равенстве", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.6, "id": "L11", "file": "kid/noah.py", "note": "порядок памяти не сохраняется", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 9.6, "id": "L12", "file": "kid/noah.py", "note": "распределение снов", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 9.8, "id": "L13", "file": "kid/noah.py", "note": "шаг ночи", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4а. с нуля, 3 дня: оба прогона без ошибки  [s.fwd(X); p = s.p; n_ = len(Y); d = P.copy(); d[np.arange(n_), Y] -= 1; d *= (w / n_)[:, None]", "sec": 6.8, "id": "L14", "file": "kid/noah.py", "note": "ночь близнеца", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 10.7, "id": "L15", "file": "kid/noah.py", "note": "консолидация не той длины", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса True, meta True, журнал False]", "sec": 10.3, "id": "L16", "file": "kid/noah.py", "note": "журнал: дофамин", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса True, meta False, журнал False]", "sec": 10.0, "id": "L17", "file": "kid/noah.py", "note": "лучшее = min", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса True, meta True, журнал False]", "sec": 10.1, "id": "L18", "file": "kid/noah.py", "note": "забывание по ood", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 54.6, "id": "L19", "file": "kid/noah.py", "note": "тень раз в 20 дней", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса True, meta True, журнал False]", "sec": 10.0, "id": "L20", "file": "kid/noah.py", "note": "тень не в последний день", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4в. с копии kid6, 2 дня: оба прогона без ошибки  [^^^^^^^^^^^^^^^", "sec": 21.6, "id": "L21", "file": "kid/noah.py", "note": "открытие после последнего урока", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 53.7, "id": "L22", "file": "kid/noah.py", "note": "освоение строго", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.7, "id": "L23", "file": "kid/noah.py", "note": "срок урока 16 дней", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 50.3, "id": "L24", "file": "kid/noah.py", "note": "награда учителя", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 49.4, "id": "L25", "file": "kid/noah.py", "note": "UCB", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 49.4, "id": "L26", "file": "kid/noah.py", "note": "учитель берёт худшую стратегию", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.4, "id": "L27", "file": "kid/noah.py", "note": "история учителя не пишется", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.5, "id": "L28", "file": "kid/noah.py", "note": "журнал: дни урока", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.8, "id": "L29", "file": "kid/noah.py", "note": "счёт дней урока с 1", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 50.7, "id": "L30", "file": "kid/noah.py", "note": "рост kid2 при grown", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 50.5, "id": "L31", "file": "kid/noah.py", "note": "промежуточное сохранение", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.4, "id": "L32", "file": "kid/noah.py", "note": "журнал дня не в out", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.3, "id": "L33", "file": "kid/noah.py", "note": "бюджет вдвое меньше", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 8.4, "id": "L34", "file": "kid/noah.py", "note": "день меньше", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4г. с копии kid6: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 23.1, "id": "L35", "file": "kid/noah.py", "note": "ошибки учителя по близнецу", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 51.0, "id": "L36", "file": "kid/noah.py", "note": "< против <= (непрерывное)", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 9.5, "id": "L37", "file": "kid/noah.py", "note": "память без длины", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4г. с копии kid6: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 23.9, "id": "L38", "file": "kid/noah.py", "note": "стратегия учителя не та", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 9.6, "id": "L39", "file": "kid/noah.py", "note": "вес боли", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4г. с копии kid6: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса True, meta True, журнал False]", "sec": 23.9, "id": "L41", "file": "kid/noah.py", "note": "d0 = 0", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 4б. с нуля: состояние, meta и журнал noah.py = kid2.py бит в бит  [веса False, meta False, журнал False]", "sec": 10.3, "id": "L44", "file": "kid/noah.py", "note": "зерно близнеца", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 4679]", "sec": 0.3, "id": "S01", "file": "kid/subjects.py", "note": "цифры от старшей", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2667]", "sec": 0.3, "id": "S02", "file": "kid/subjects.py", "note": "29: argmin", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 11]", "sec": 0.3, "id": "S03", "file": "kid/subjects.py", "note": "29: до 8", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 1501]", "sec": 0.2, "id": "S04", "file": "kid/subjects.py", "note": "30: >=", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 52.8, "id": "S05", "file": "kid/subjects.py", "note": "30: только разряды a (эквивалент?)", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 2. литералы, посчитанные вручную (35 примеров, все 22 задачи)  [[('число различных цифр a', 1234567890, 0, 10, 9)]]", "sec": 0.3, "id": "S06", "file": "kid/subjects.py", "note": "31: до 10", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 1936]", "sec": 0.3, "id": "S07", "file": "kid/subjects.py", "note": "32: mod 6", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 1436]", "sec": 0.3, "id": "S08", "file": "kid/subjects.py", "note": "33: ничья — большая цифра", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2673]", "sec": 0.3, "id": "S09", "file": "kid/subjects.py", "note": "34: argmax", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 11]", "sec": 0.2, "id": "S10", "file": "kid/subjects.py", "note": "34: до 8", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2593]", "sec": 0.2, "id": "S11", "file": "kid/subjects.py", "note": "35", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 1551]", "sec": 0.2, "id": "S12", "file": "kid/subjects.py", "note": "37", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2723]", "sec": 0.2, "id": "S13", "file": "kid/subjects.py", "note": "38", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2480]", "sec": 0.2, "id": "S14", "file": "kid/subjects.py", "note": "39", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2396]", "sec": 0.2, "id": "S15", "file": "kid/subjects.py", "note": "40", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 5137]", "sec": 0.2, "id": "S16", "file": "kid/subjects.py", "note": "41–44: B транспонирована", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 8138]", "sec": 0.2, "id": "S17", "file": "kid/subjects.py", "note": "41–44: позднее связывание i, j", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2379]", "sec": 0.3, "id": "S18", "file": "kid/subjects.py", "note": "45: не след", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 3937]", "sec": 0.2, "id": "S19", "file": "kid/subjects.py", "note": "mtx", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 58.5, "id": "S20", "file": "kid/subjects.py", "note": "mmcell без mod (эквивалент для следа?)", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2448]", "sec": 0.3, "id": "S21", "file": "kid/subjects.py", "note": "46: цифры b", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 1]", "sec": 0.2, "id": "S22", "file": "kid/subjects.py", "note": "47: до 8", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 2513]", "sec": 0.3, "id": "S23", "file": "kid/subjects.py", "note": "48: нечётные", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 203]", "sec": 0.3, "id": "S24", "file": "kid/subjects.py", "note": "49: только разряды a", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 1281]", "sec": 0.3, "id": "S25", "file": "kid/subjects.py", "note": "50: ≥ 4", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 5г. состояние: входы 55, H 210 у малыша, близнеца и тени; best на 35 задач; grows['29']; subj 1  [(61, 210)]", "sec": 35.8, "id": "S26", "file": "kid/subjects.py", "note": "tasks(n) — на предмет больше", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1г. первые коды предметов 29, 35, 41, 46", "sec": 0.3, "id": "S27", "file": "kid/subjects.py", "note": "first_code", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 1520]", "sec": 0.3, "id": "S29", "file": "kid/subjects.py", "note": "_nd = min", "cut_s4": false}
+{"status": "killed", "first_fail": "ПРОВАЛ 1б. ответы = kid/ladder.py на длинах 1–10 и краях  [расхождений 6000]", "sec": 0.3, "id": "S30", "file": "kid/subjects.py", "note": "_dig сдвиг", "cut_s4": false}
+{"status": "alive", "first_fail": null, "sec": 36.4, "id": "R01", "file": "kid/school_read.py", "note": "прежние — 23", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 38.9, "id": "R02", "file": "kid/school_read.py", "note": "матрицы без «строки на столбец»", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7б. сводка: начало H 180 и 29 уроков, конец H 210 и урок 29; рост сегодня один; урок 29 открыт; 35 задач", "sec": 34.1, "id": "R03", "file": "kid/school_read.py", "note": "коды предмета без последней", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7б. сводка: начало H 180 и 29 уроков, конец H 210 и урок 29; рост сегодня один; урок 29 открыт; 35 задач", "sec": 32.5, "id": "R04", "file": "kid/school_read.py", "note": "предметы без последнего", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)  [[True, False, True, True, True, True]]", "sec": 31.5, "id": "R05", "file": "kid/school_read.py", "note": "порог Г1", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)  [[True, True, False, True, True, True]]", "sec": 28.8, "id": "R06", "file": "kid/school_read.py", "note": "порог Г2", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)  [[True, True, True, False, True, True]]", "sec": 29.9, "id": "R07", "file": "kid/school_read.py", "note": "порог Г3", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)  [[True, True, True, True, False, True]]", "sec": 30.3, "id": "R08", "file": "kid/school_read.py", "note": "порог Г4", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 29.5, "id": "R09", "file": "kid/school_read.py", "note": "зерно ворот = зерно учителя", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 27.7, "id": "R10", "file": "kid/school_read.py", "note": "длины 1–6", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 29.3, "id": "R11", "file": "kid/school_read.py", "note": "длины 3–7", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 27.2, "id": "R12", "file": "kid/school_read.py", "note": "100 на длину 4–7", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 26.2, "id": "R13", "file": "kid/school_read.py", "note": "9 цифр вместо 10", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 27.5, "id": "R14", "file": "kid/school_read.py", "note": "наборы 1–7 и 4–7 перепутаны", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7д. угадывание (задача 29, 10 цифр) = доля самого частого ответа", "sec": 29.1, "id": "R15", "file": "kid/school_read.py", "note": "угадывание = редкий ответ", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 30.7, "id": "R16", "file": "kid/school_read.py", "note": "minlength (эквивалент?)", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 31.0, "id": "R17", "file": "kid/school_read.py", "note": "acc17 по argmin", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 29.6, "id": "R18", "file": "kid/school_read.py", "note": "уверенность = min", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7в. угадывание и точности в [0, 1]; у «места наибольшей цифры» на 10 цифрах ответы 0–9", "sec": 28.3, "id": "R19", "file": "kid/school_read.py", "note": "самообман без обрезки", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 32.1, "id": "R20", "file": "kid/school_read.py", "note": "acc47 знаменатель", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 33.4, "id": "R21", "file": "kid/school_read.py", "note": "угадывание 4–7 по длине 4", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7г. точность на 10 цифрах (задача 29) по одному примеру = сводке  [0.10333333333333333 против 0.8966666666666666; /tmp/claude-0/s/165575337334/scratchpad/mut/R22/kid/gru.py:4: RuntimeWarning: o", "sec": 32.0, "id": "R22", "file": "kid/school_read.py", "note": "acc10 инвертирован", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7д. угадывание (задача 29, 10 цифр) = доля самого частого ответа", "sec": 33.2, "id": "R23", "file": "kid/school_read.py", "note": "угадывание 10 по половине", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 31.2, "id": "R24", "file": "kid/school_read.py", "note": "группа прежних без задачи 23", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 33.3, "id": "R25", "file": "kid/school_read.py", "note": "группа матриц без 24", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 33.3, "id": "R26", "file": "kid/school_read.py", "note": "без [1][1] — не та", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 32.5, "id": "R27", "file": "kid/school_read.py", "note": "Г3 без текущего урока", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 30.7, "id": "R28", "file": "kid/school_read.py", "note": "Г3 по всем задачам", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.5, "id": "R29", "file": "kid/school_read.py", "note": "Г4 против угадывания на 10 цифрах", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 27.7, "id": "R30", "file": "kid/school_read.py", "note": "Г4 без последней задачи", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7а. сводка дня идёт на заглушке  [de-0/s/165575337334/scratchpad/mut/R31/kid/school_read.py\", line 107, in show", "sec": 25.3, "id": "R31", "file": "kid/school_read.py", "note": "нет guess47 в группе", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7б. сводка: начало H 180 и 29 уроков, конец H 210 и урок 29; рост сегодня один; урок 29 открыт; 35 задач", "sec": 25.5, "id": "R32", "file": "kid/school_read.py", "note": "H — константа", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7б. сводка: начало H 180 и 29 уроков, конец H 210 и урок 29; рост сегодня один; урок 29 открыт; 35 задач", "sec": 26.1, "id": "R33", "file": "kid/school_read.py", "note": "урок +1", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.1, "id": "R34", "file": "kid/school_read.py", "note": "группы — урок −1", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.5, "id": "R35", "file": "kid/school_read.py", "note": "ход дня — две точки", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.9, "id": "R36", "file": "kid/school_read.py", "note": "ход: 1–7 вместо 10 цифр", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 29.7, "id": "R37", "file": "kid/school_read.py", "note": "ход: близнец", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 29.2, "id": "R38", "file": "kid/school_read.py", "note": "Г4 по первому предмету", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)  [[True, False, True, True, True, False]]", "sec": 28.9, "id": "R39", "file": "kid/school_read.py", "note": "Г1 наоборот", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.8, "id": "R40", "file": "kid/school_read.py", "note": "Г2 порог Г1 (эквивалент сейчас)", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)  [[True, True, True, False, True, True]]", "sec": 29.8, "id": "R41", "file": "kid/school_read.py", "note": "Г3 по началу дня", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)  [[False, True, True, True, True, False]]", "sec": 29.5, "id": "R42", "file": "kid/school_read.py", "note": "Г4 по началу дня", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 29.2, "id": "R43", "file": "kid/school_read.py", "note": "Г4 без предмета проходит", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.3, "id": "R44", "file": "kid/school_read.py", "note": "ход — первый предмет", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7б. сводка: начало H 180 и 29 уроков, конец H 210 и урок 29; рост сегодня один; урок 29 открыт; 35 задач", "sec": 26.3, "id": "R45", "file": "kid/school_read.py", "note": "рост сегодня — не тот ключ", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 27.9, "id": "R46", "file": "kid/school_read.py", "note": "открытые — только первый", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.3, "id": "R47", "file": "kid/school_read.py", "note": "дни — первый", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 28.6, "id": "R48", "file": "kid/school_read.py", "note": "забывание — первый день", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7г. точность на 10 цифрах (задача 29) по одному примеру = сводке  [0.10333333333333333 против 0.09; /tmp/claude-0/s/165575337334/scratchpad/mut/R49/kid/gru.py:4: RuntimeWarning: overflow encoun", "sec": 30.6, "id": "R49", "file": "kid/school_read.py", "note": "конец на другом наборе", "cut_s4": true}
+{"status": "alive", "first_fail": null, "sec": 30.2, "id": "R50", "file": "kid/school_read.py", "note": "текст ворот наоборот", "cut_s4": true}
+{"status": "killed", "first_fail": "падение:     o = json.load(open(js)); g1 = o[\"end\"][\"kid\"][\"groups\"] |                                   ~^^^^^^^ | KeyError: 'end'", "sec": 28.1, "id": "R51", "file": "kid/school_read.py", "note": "json — только ворота", "cut_s4": true}
+{"status": "killed", "first_fail": "ПРОВАЛ 7в. угадывание и точности в [0, 1]; у «места наибольшей цифры» на 10 цифрах ответы 0–9", "sec": 28.0, "id": "R53", "file": "kid/school_read.py", "note": "n не копится", "cut_s4": true}

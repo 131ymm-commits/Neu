@@ -1,0 +1,391 @@
+{
+ "N12": {
+  "note": "маркер только при THINK > 0",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "N19": {
+  "note": "осл.: self13 = self10",
+  "changes_plan": true,
+  "n_diff": 14,
+  "diff": [
+   "/_вне_плана_main_без_mseed/self/self13: 0.04414154744148255 → 0.02662492620944977",
+   "/base/self/self13: 0.030629126310348517 → 0.05144904577732086",
+   "/base2/self/self13: 0.030629126310348517 → 0.05144904577732086",
+   "/base3/self/self13: 0.030629126310348517 → 0.05144904577732086",
+   "/endmark/self/self13: 0.04534882318973542 → 0.050944331169128415",
+   "/main_endmark/self/self13: 0.06731591057777404 → 0.04440829980373383",
+   "/reg/self/self13: 0.036718265056610105 → 0.05241229951381683",
+   "/reg1/self/self13: 0.05689626348018646 → 0.056537309408187866",
+   "/regb/self/self13: 0.03766371190547943 → 0.05235841691493988",
+   "/regb1/self/self13: 0.05365145230293274 → 0.05629294526576996",
+   "/regshuf/self/self13: 0.036716596126556394 → 0.052400810718536375",
+   "/regshuf1/self/self13: 0.05793093848228455 → 0.05351172411441803"
+  ]
+ },
+ "N20": {
+  "note": "h_{T−1} у thinkpre — на шаг раньше",
+  "changes_plan": true,
+  "n_diff": 8,
+  "diff": [
+   "/thinkpre/probe_prev/a0/acc: 0.1 → 0.0975",
+   "/thinkpre/probe_prev/a1/acc: 0.8235 → 0.1085",
+   "/thinkpre/probe_prev/a2/acc: 0.2965 → 0.807",
+   "/thinkpre/probe_prev/a3/acc: 0.227 → 0.3175",
+   "/thinkpre/probe_prev/a4/acc: 0.1855 → 0.234",
+   "/thinkpre/probe_prev/a5/acc: 0.148 → 0.186",
+   "/thinkpre/probe_prev/a6/acc: 0.148 → 0.1515",
+   "/thinkpre/probe_prev/bmod7/acc: 0.149 → 0.133"
+  ]
+ },
+ "N23": {
+  "note": "пробник h_{T−1} проверяется на обучающей части",
+  "changes_plan": true,
+  "n_diff": 224,
+  "diff": [
+   "/_вне_плана_main_без_mseed/probe_prev/a0/acc: 0.104 → 0.1305",
+   "/_вне_плана_main_без_mseed/probe_prev/a0/major: 0.11 → 0.12",
+   "/_вне_плана_main_без_mseed/probe_prev/a1/acc: 0.7955 → 0.8015",
+   "/_вне_плана_main_без_mseed/probe_prev/a1/major: 0.11 → 0.1115",
+   "/_вне_плана_main_без_mseed/probe_prev/a2/acc: 0.272 → 0.2685",
+   "/_вне_плана_main_без_mseed/probe_prev/a2/major: 0.1105 → 0.111",
+   "/_вне_плана_main_без_mseed/probe_prev/a3/acc: 0.2255 → 0.233",
+   "/_вне_плана_main_без_mseed/probe_prev/a3/major: 0.1045 → 0.106",
+   "/_вне_плана_main_без_mseed/probe_prev/a4/acc: 0.178 → 0.1815",
+   "/_вне_плана_main_без_mseed/probe_prev/a4/major: 0.109 → 0.1135",
+   "/_вне_плана_main_без_mseed/probe_prev/a5/acc: 0.1575 → 0.156",
+   "/_вне_плана_main_без_mseed/probe_prev/a5/major: 0.108 → 0.1085"
+  ]
+ },
+ "N45": {
+  "note": "main: зерно по умолчанию 3241",
+  "changes_plan": false,
+  "n_diff": 68,
+  "diff": [
+   "/_вне_плана_main_без_mseed/conf/conf1: 0.12523148953914642 → 0.12463594228029251",
+   "/_вне_плана_main_без_mseed/conf/conf10: 0.13362492620944977 → 0.13379384577274323",
+   "/_вне_плана_main_без_mseed/conf/conf13: 0.13314154744148254 → 0.13326095044612885",
+   "/_вне_плана_main_без_mseed/conf/conf2: 0.12942728400230408 → 0.12999923527240753",
+   "/_вне_плана_main_без_mseed/conf/conf3: 0.13159668445587158 → 0.13201864063739777",
+   "/_вне_плана_main_без_mseed/conf/conf4: 0.13273721933364868 → 0.13213828206062317",
+   "/_вне_плана_main_без_mseed/conf/conf5: 0.13246557116508484 → 0.133089080452919",
+   "/_вне_плана_main_без_mseed/conf/conf6: 0.132911816239357 → 0.13311493396759033",
+   "/_вне_плана_main_без_mseed/conf/conf7: 0.13374628126621246 → 0.13358868658542633",
+   "/_вне_плана_main_без_mseed/curve: [{'acc10': 0.105, 'acc5': 0.103, 'acc7': 0.108, 'step': 1},  → [{'acc10': 0.111, 'acc5': 0.086, 'acc7': 0.112, 'step': 1}, ",
+   "/_вне_плана_main_без_mseed/final/acc1: 0.145 → 0.15",
+   "/_вне_плана_main_без_mseed/final/acc10: 0.107 → 0.11"
+  ]
+ },
+ "N47": {
+  "note": "json: вес маркера 2 у всех",
+  "changes_plan": true,
+  "n_diff": 12,
+  "diff": [
+   "/_вне_плана_main_без_mseed/mark: 1.0 → 2.0",
+   "/base/mark: 1.0 → 2.0",
+   "/base2/mark: 1.0 → 2.0",
+   "/base3/mark: 1.0 → 2.0",
+   "/reg/mark: 1.0 → 2.0",
+   "/reg1/mark: 1.0 → 2.0",
+   "/regb/mark: 1.0 → 2.0",
+   "/regb1/mark: 1.0 → 2.0",
+   "/regshuf/mark: 1.0 → 2.0",
+   "/regshuf1/mark: 1.0 → 2.0",
+   "/think/mark: 1.0 → 2.0",
+   "/thinkpre/mark: 1.0 → 2.0"
+  ]
+ },
+ "N54": {
+  "note": "осл.: пробники endmark без маркера",
+  "changes_plan": true,
+  "n_diff": 14,
+  "diff": [
+   "/endmark/probe/a0/acc: 0.901 → 0.84",
+   "/endmark/probe/a1/acc: 0.193 → 0.296",
+   "/endmark/probe/a2/acc: 0.1735 → 0.223",
+   "/endmark/probe/a3/acc: 0.15 → 0.1805",
+   "/endmark/probe/a4/acc: 0.12 → 0.151",
+   "/endmark/probe/a5/acc: 0.1235 → 0.138",
+   "/endmark/probe/a6/acc: 0.111 → 0.1255",
+   "/endmark/probe/bmod7/acc: 0.1455 → 0.141",
+   "/main_endmark/probe/a0/acc: 0.895 → 0.8065",
+   "/main_endmark/probe/a1/acc: 0.186 → 0.2795",
+   "/main_endmark/probe/a2/acc: 0.1675 → 0.2265",
+   "/main_endmark/probe/a3/acc: 0.159 → 0.1875"
+  ]
+ },
+ "O06": {
+  "note": "поток инициализации 33",
+  "changes_plan": true,
+  "n_diff": 670,
+  "diff": [
+   "/_вне_плана_main_без_mseed/conf/conf1: 0.12523148953914642 → 0.1252288669347763",
+   "/_вне_плана_main_без_mseed/conf/conf10: 0.13362492620944977 → 0.13270775973796844",
+   "/_вне_плана_main_без_mseed/conf/conf13: 0.13314154744148254 → 0.1325739324092865",
+   "/_вне_плана_main_без_mseed/conf/conf2: 0.12942728400230408 → 0.1281144767999649",
+   "/_вне_плана_main_без_mseed/conf/conf3: 0.13159668445587158 → 0.12995275855064392",
+   "/_вне_плана_main_без_mseed/conf/conf4: 0.13273721933364868 → 0.13067059218883514",
+   "/_вне_плана_main_без_mseed/conf/conf5: 0.13246557116508484 → 0.13152123987674713",
+   "/_вне_плана_main_без_mseed/conf/conf6: 0.132911816239357 → 0.13181838393211365",
+   "/_вне_плана_main_без_mseed/conf/conf7: 0.13374628126621246 → 0.1325666457414627",
+   "/_вне_плана_main_без_mseed/curve: [{'acc10': 0.105, 'acc5': 0.103, 'acc7': 0.108, 'step': 1},  → [{'acc10': 0.101, 'acc5': 0.079, 'acc7': 0.12, 'step': 1}, {",
+   "/_вне_плана_main_без_mseed/final/acc1: 0.145 → 0.036",
+   "/_вне_плана_main_без_mseed/final/acc10: 0.107 → 0.098"
+  ]
+ },
+ "O07": {
+  "note": "поток чисел [сид, 32, 3]",
+  "changes_plan": true,
+  "n_diff": 660,
+  "diff": [
+   "/_вне_плана_main_без_mseed/T_first: 4 → 5",
+   "/_вне_плана_main_без_mseed/conf/conf1: 0.12523148953914642 → 0.12499350309371948",
+   "/_вне_плана_main_без_mseed/conf/conf10: 0.13362492620944977 → 0.13321959972381592",
+   "/_вне_плана_main_без_mseed/conf/conf13: 0.13314154744148254 → 0.1327429562807083",
+   "/_вне_плана_main_без_mseed/conf/conf2: 0.12942728400230408 → 0.1290864646434784",
+   "/_вне_плана_main_без_mseed/conf/conf3: 0.13159668445587158 → 0.13122810423374176",
+   "/_вне_плана_main_без_mseed/conf/conf4: 0.13273721933364868 → 0.13236357271671295",
+   "/_вне_плана_main_без_mseed/conf/conf5: 0.13246557116508484 → 0.13211283087730408",
+   "/_вне_плана_main_без_mseed/conf/conf6: 0.132911816239357 → 0.13253161311149597",
+   "/_вне_плана_main_без_mseed/conf/conf7: 0.13374628126621246 → 0.1333654373884201",
+   "/_вне_плана_main_без_mseed/curve: [{'acc10': 0.105, 'acc5': 0.103, 'acc7': 0.108, 'step': 1},  → [{'acc10': 0.105, 'acc5': 0.103, 'acc7': 0.109, 'step': 1}, ",
+   "/_вне_плана_main_без_mseed/data_hash: 915260313556459522 → 865317231827114099"
+  ]
+ },
+ "O08": {
+  "note": "поток перестановок = поток чисел (отдельный объект)",
+  "changes_plan": true,
+  "n_diff": 81,
+  "diff": [
+   "/regshuf/conf/conf1: 0.12314833700656891 → 0.12315358221530914",
+   "/regshuf/conf/conf10: 0.13240081071853638 → 0.13240616023540497",
+   "/regshuf/conf/conf13: 0.1327165961265564 → 0.13272301852703094",
+   "/regshuf/conf/conf2: 0.12698601186275482 → 0.12699368596076965",
+   "/regshuf/conf/conf3: 0.12851816415786743 → 0.12852822244167328",
+   "/regshuf/conf/conf4: 0.13040640950202942 → 0.13040988147258759",
+   "/regshuf/conf/conf5: 0.13116469979286194 → 0.13116700947284698",
+   "/regshuf/conf/conf6: 0.13106277585029602 → 0.13106900453567505",
+   "/regshuf/conf/conf7: 0.1309942603111267 → 0.13100066781044006",
+   "/regshuf/curve: [{'acc10': 0.076, 'acc5': 0.065, 'acc7': 0.105, 'step': 2},  → [{'acc10': 0.076, 'acc5': 0.066, 'acc7': 0.105, 'step': 2}, ",
+   "/regshuf/final/acc3: 0.201 → 0.202",
+   "/regshuf/heads/a1: 0.088 → 0.086"
+  ]
+ },
+ "O09": {
+  "note": "tgt_own по 2 пачкам",
+  "changes_plan": true,
+  "n_diff": 2,
+  "diff": [
+   "/regshuf/tgt_own: 0.0164 → 0.0156",
+   "/regshuf1/tgt_own: 0.0164 → 0.0156"
+  ]
+ },
+ "O18": {
+  "note": "сиды по умолчанию 90–98",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "O24": {
+  "note": "головы и при λ = 0 (эквивалент?)",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "O28": {
+  "note": "хеш данных без b",
+  "changes_plan": true,
+  "n_diff": 14,
+  "diff": [
+   "/_вне_плана_main_без_mseed/data_hash: 915260313556459522 → 184276179024783102",
+   "/base/data_hash: 1267989635055693879 → 727701296315194735",
+   "/base2/data_hash: 1267989635055693879 → 727701296315194735",
+   "/base3/data_hash: 1267989635055693879 → 727701296315194735",
+   "/endmark/data_hash: 1267989635055693879 → 727701296315194735",
+   "/main_endmark/data_hash: 915260313556459522 → 184276179024783102",
+   "/reg/data_hash: 1267989635055693879 → 727701296315194735",
+   "/reg1/data_hash: 1267989635055693879 → 727701296315194735",
+   "/regb/data_hash: 1267989635055693879 → 727701296315194735",
+   "/regb1/data_hash: 1267989635055693879 → 727701296315194735",
+   "/regshuf/data_hash: 1267989635055693879 → 727701296315194735",
+   "/regshuf1/data_hash: 1267989635055693879 → 727701296315194735"
+  ]
+ },
+ "O29": {
+  "note": "хеш инициализации по трём ключам",
+  "changes_plan": true,
+  "n_diff": 14,
+  "diff": [
+   "/_вне_плана_main_без_mseed/init_hash: 253.726696 → 74.023523",
+   "/base/init_hash: 252.402049 → 72.460671",
+   "/base2/init_hash: 252.402049 → 72.460671",
+   "/base3/init_hash: 252.402049 → 72.460671",
+   "/endmark/init_hash: 252.402049 → 72.460671",
+   "/main_endmark/init_hash: 253.726696 → 74.023523",
+   "/reg/init_hash: 252.402049 → 72.460671",
+   "/reg1/init_hash: 252.402049 → 72.460671",
+   "/regb/init_hash: 252.402049 → 72.460671",
+   "/regb1/init_hash: 252.402049 → 72.460671",
+   "/regshuf/init_hash: 252.402049 → 72.460671",
+   "/regshuf1/init_hash: 252.402049 → 72.460671"
+  ]
+ },
+ "Q09": {
+  "note": "сводка пишет зерно пилота всегда",
+  "changes_plan": true,
+  "n_diff": 2,
+  "diff": [
+   "/S/mseed: 3250 → 3240",
+   "/show: REG32-01, сводка: 1000000 шагов, λ голов [0.3, 1.0], зерно м → REG32-01, сводка: 1000000 шагов, λ голов [0.3, 1.0], зерно м"
+  ]
+ },
+ "Q10": {
+  "note": "зерно по умолчанию 0 (эквивалент?)",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "Q18": {
+  "note": "ключи h_{T−1} из пробника h_T (эквивалент?)",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "Q19": {
+  "note": "h_{T−1}: наличие по первому сиду",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "Q22": {
+  "note": "самообман — медиана по сидам",
+  "changes_plan": true,
+  "n_diff": 36,
+  "diff": [
+   "/S/arms/base/self_mean/10: -0.0114 → -0.0009",
+   "/S/arms/base/self_mean/4: -0.0185 → 0.0",
+   "/S/arms/base/self_mean/7: -0.0034 → -0.0",
+   "/S/arms/base2/self_mean/10: -0.0217 → -0.0012",
+   "/S/arms/base2/self_mean/4: -0.0032 → -0.0011",
+   "/S/arms/base2/self_mean/7: 0.007 → 0.0001",
+   "/S/arms/base3/self_mean/10: -0.0048 → -0.0016",
+   "/S/arms/base3/self_mean/4: -0.0043 → 0.0004",
+   "/S/arms/base3/self_mean/7: 0.0039 → -0.0",
+   "/S/arms/endmark/self_mean/10: 0.0059 → 0.0",
+   "/S/arms/endmark/self_mean/4: 0.0042 → 0.0037",
+   "/S/arms/endmark/self_mean/7: 0.0163 → 0.0001"
+  ]
+ },
+ "Q23": {
+  "note": "h_{T−1} — медиана по сидам",
+  "changes_plan": true,
+  "n_diff": 97,
+  "diff": [
+   "/S/arms/base/probe_prev_mean/a0: 0.4091 → 0.3848",
+   "/S/arms/base/probe_prev_mean/a1: 0.3557 → 0.3085",
+   "/S/arms/base/probe_prev_mean/a2: 0.2361 → 0.1421",
+   "/S/arms/base/probe_prev_mean/a3: 0.4199 → 0.4205",
+   "/S/arms/base/probe_prev_mean/a4: 0.3797 → 0.3407",
+   "/S/arms/base/probe_prev_mean/a5: 0.3083 → 0.1469",
+   "/S/arms/base/probe_prev_mean/a6: 0.3268 → 0.286",
+   "/S/arms/base/probe_prev_mean/bmod7: 0.0679 → 0.039",
+   "/S/arms/base2/probe_prev_mean/a0: 0.2564 → 0.1916",
+   "/S/arms/base2/probe_prev_mean/a1: 0.283 → 0.2148",
+   "/S/arms/base2/probe_prev_mean/a2: 0.3978 → 0.4109",
+   "/S/arms/base2/probe_prev_mean/a3: 0.4183 → 0.2848"
+  ]
+ },
+ "Q25": {
+  "note": "решён с EPS (эквивалент?)",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "Q28": {
+  "note": "пары от 3 общих сидов",
+  "changes_plan": false,
+  "n_diff": 0,
+  "diff": []
+ },
+ "Q29": {
+  "note": "скорость только у решённых сидов (список короче)",
+  "changes_plan": true,
+  "n_diff": 13,
+  "diff": [
+   "/S/arms/base/first090: [650000, None, 950000, 650000, None, None, 650000, None, Non → [950000, 650000]",
+   "/S/arms/base2/first090: [650000, None, None, 650000, 900000, None, 650000, None, 100 → [900000, 650000, 1000000]",
+   "/S/arms/base3/first090: [650000, None, None, 650000, None, None, 650000, None, None, → [650000]",
+   "/S/arms/endmark/first090: [650000, None, 950000, 650000, 950000, None, 650000, 950000, → [650000, 950000, 950000, 650000, 950000, 650000]",
+   "/S/arms/reg/first090: [650000, None, None, 650000, None, None, 650000, None, 90000 → [900000]",
+   "/S/arms/reg1/first090: [650000, None, None, 650000, None, 950000, 650000, None, Non → [950000]",
+   "/S/arms/regb/first090: [650000, None, None, 650000, None, None, 650000, None, None, → [650000]",
+   "/S/arms/regb1/first090: [650000, 950000, None, 650000, None, None, 650000, None, Non → [650000, 950000]",
+   "/S/arms/regshuf/first090: [650000, None, None, 650000, None, 1000000, 650000, None, No → [1000000]",
+   "/S/arms/regshuf1/first090: [650000, None, None, 650000, None, None, 650000, None, None, → []",
+   "/S/arms/think/first090: [650000, None, None, 650000, None, None, 650000, None, None, → []",
+   "/S/arms/thinkpre/first090: [650000, None, None, 650000, None, None, 650000, None, None, → []"
+  ]
+ },
+ "Q33": {
+  "note": "λ в сводке — только первое",
+  "changes_plan": true,
+  "n_diff": 2,
+  "diff": [
+   "/S/lam: [0.3, 1.0] → [0.3]",
+   "/show: REG32-01, сводка: 1000000 шагов, λ голов [0.3, 1.0], зерно м → REG32-01, сводка: 1000000 шагов, λ голов [0.3], зерно мерных"
+  ]
+ },
+ "Q34": {
+  "note": "текст: h_{T−1} печатает h_T",
+  "changes_plan": true,
+  "n_diff": 1,
+  "diff": [
+   "/show: REG32-01, сводка: 1000000 шагов, λ голов [0.3, 1.0], зерно м → REG32-01, сводка: 1000000 шагов, λ голов [0.3, 1.0], зерно м"
+  ]
+ },
+ "Q35": {
+  "note": "текст: самообман без длины 10",
+  "changes_plan": true,
+  "n_diff": 1,
+  "diff": [
+   "/show: REG32-01, сводка: 1000000 шагов, λ голов [0.3, 1.0], зерно м → REG32-01, сводка: 1000000 шагов, λ голов [0.3, 1.0], зерно м"
+  ]
+ },
+ "P21": {
+  "note": "осл.: B и C — 100 000 шагов",
+  "changes_plan": true,
+  "n_diff": 20,
+  "diff": [
+   "/reg32_l90.sh: #!/bin/bash\n# REG32-01, пилот, сид 90, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 90, задание C: ветви base",
+   "/reg32_l91.sh: #!/bin/bash\n# REG32-01, пилот, сид 91, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 91, задание C: ветви base",
+   "/reg32_l92.sh: #!/bin/bash\n# REG32-01, пилот, сид 92, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 92, задание C: ветви base",
+   "/reg32_l93.sh: #!/bin/bash\n# REG32-01, пилот, сид 93, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 93, задание C: ветви base",
+   "/reg32_l94.sh: #!/bin/bash\n# REG32-01, пилот, сид 94, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 94, задание C: ветви base",
+   "/reg32_l95.sh: #!/bin/bash\n# REG32-01, пилот, сид 95, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 95, задание C: ветви base",
+   "/reg32_l96.sh: #!/bin/bash\n# REG32-01, пилот, сид 96, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 96, задание C: ветви base",
+   "/reg32_l97.sh: #!/bin/bash\n# REG32-01, пилот, сид 97, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 97, задание C: ветви base",
+   "/reg32_l98.sh: #!/bin/bash\n# REG32-01, пилот, сид 98, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 98, задание C: ветви base",
+   "/reg32_l99.sh: #!/bin/bash\n# REG32-01, пилот, сид 99, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 99, задание C: ветви base",
+   "/reg32_q90.sh: #!/bin/bash\n# REG32-01, пилот, сид 90, задание B: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 90, задание B: ветви base",
+   "/reg32_q91.sh: #!/bin/bash\n# REG32-01, пилот, сид 91, задание B: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 91, задание B: ветви base"
+  ]
+ },
+ "P22": {
+  "note": "осл.: C на зерне 3250",
+  "changes_plan": true,
+  "n_diff": 10,
+  "diff": [
+   "/reg32_l90.sh: #!/bin/bash\n# REG32-01, пилот, сид 90, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 90, задание C: ветви base",
+   "/reg32_l91.sh: #!/bin/bash\n# REG32-01, пилот, сид 91, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 91, задание C: ветви base",
+   "/reg32_l92.sh: #!/bin/bash\n# REG32-01, пилот, сид 92, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 92, задание C: ветви base",
+   "/reg32_l93.sh: #!/bin/bash\n# REG32-01, пилот, сид 93, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 93, задание C: ветви base",
+   "/reg32_l94.sh: #!/bin/bash\n# REG32-01, пилот, сид 94, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 94, задание C: ветви base",
+   "/reg32_l95.sh: #!/bin/bash\n# REG32-01, пилот, сид 95, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 95, задание C: ветви base",
+   "/reg32_l96.sh: #!/bin/bash\n# REG32-01, пилот, сид 96, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 96, задание C: ветви base",
+   "/reg32_l97.sh: #!/bin/bash\n# REG32-01, пилот, сид 97, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 97, задание C: ветви base",
+   "/reg32_l98.sh: #!/bin/bash\n# REG32-01, пилот, сид 98, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 98, задание C: ветви base",
+   "/reg32_l99.sh: #!/bin/bash\n# REG32-01, пилот, сид 99, задание C: ветви base → #!/bin/bash\n# REG32-01, пилот, сид 99, задание C: ветви base"
+  ]
+ }
+}

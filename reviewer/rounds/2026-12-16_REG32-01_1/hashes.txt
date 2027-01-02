@@ -1,0 +1,57 @@
+# REG32-01, раунд 1, этап «замысел». Предмет — коммит dcb07f3fa5220df296ccb3275086e59c733c269a
+# (ветка claude/practical-pasteur-86vf4h). Хеши — git rev-parse dcb07f3f:<путь>; сверено с git hash-object рабочей копии.
+ee5b273e2bba2b923cc11d85c13fd77849dafbe3 experiments/2026-12-16_REG32-01/README.md
+206532368ae2750cb9eb5ce0c1f8c73811c86d4b kid/reg32.py
+cde3c5db053e2e20acea8a5d37632eddbaea6c47 kid/reg32_read.py
+1dcbab3b2bd8e829c67f4b3040ecb296c324c791 experiments/2026-12-16_REG32-01/jobs/make_pilot.py
+71ae3843db8952b1e6120a27f6ef7c68700411d3 gha_par/reg32_dry.sh
+65810954a9b1f44fdf1c7c9a98702172411d673e gha_par/reg32_dry2.sh
+3d49c35fb203a90770e7a86eac928ff6fc95f1c8 docs/prior_art/2026-12-16_REG32.md
+c9cf5ca90a7caa2085bf19b7f3125faf4d98a5e1 docs/PRIORITY.md
+9132c0fa2a18353f07dd7838dcb7963e462c1573 docs/upgrades/2026-12-16.md
+9975576a29d7d5b79f2e440f393e36a14a0a695a kid/probe32.py
+b711db0aa34e5e7d8a93aa33be8992bf802c9949 kid/subjects.py
+# Мутанты автора (не читал до своих):
+15bfb2332893b0e7fe0509ea0fed90a436b9c39a experiments/2026-12-16_REG32-01/mutants_z1/log.txt
+d5532003b9bd13da861eb18cd3055943d0940970 experiments/2026-12-16_REG32-01/mutants_z1/log_read.txt
+effc08661cebc3913b6b63f80d2fded6bb76ea8c experiments/2026-12-16_REG32-01/mutants_z1/log_read_think.txt
+d5532003b9bd13da861eb18cd3055943d0940970 experiments/2026-12-16_REG32-01/mutants_z1/log_read_v2.txt
+e2ed7b89206c318af946b71183d5d75494b64360 experiments/2026-12-16_REG32-01/mutants_z1/log_think.txt
+15bfb2332893b0e7fe0509ea0fed90a436b9c39a experiments/2026-12-16_REG32-01/mutants_z1/log_v2.txt
+8cca935b21eaaa271acad851a25747ad21b9c8b2 experiments/2026-12-16_REG32-01/mutants_z1/run_mut.py
+63327e0c09dba089faee3102937be484b165d721 experiments/2026-12-16_REG32-01/mutants_z1/run_mut_read.py
+83720c229e998150c8ceb47ffd8cef88107026ee experiments/2026-12-16_REG32-01/mutants_z1/run_mut_read_think.py
+9f77d9aaaf84c01a30fa9ef76dd8e73116b1bb5e experiments/2026-12-16_REG32-01/mutants_z1/run_mut_think.py
+# Вывод сухих прогонов и пробника:
+0f8ccb05ab18d79f4f70dbc59e5caae8866682c1 gha_out/reg32_dry/base.txt
+abd7627592e05fef38b89c70d3bda251758dc8a5 gha_out/reg32_dry/log.txt
+2a00c171c965d24c8f17e60d425a49d2c7930a23 gha_out/reg32_dry/reg.txt
+6414e769566c0682a3624e9d9085320dacab751c gha_out/reg32_dry/regb.txt
+52bacd13248c752c92bbceb2eecf1e96e19d6960 gha_out/reg32_dry/regshuf.txt
+8b2e0e6cd7d5410789164398774643b3ea5c7a20 gha_out/reg32_dry/revision.txt
+f1d7d5121a7838aa6a2c457a14a1c7c8d94b0bde gha_out/reg32_dry/runs/base_s89.json
+1aa971de854e8701622f12b256b093b1d127462b gha_out/reg32_dry/runs/reg_s89.json
+2b25f7e5100e6acd344d0230062e09adac69ddab gha_out/reg32_dry/runs/regb_s89.json
+bf1596d4fb40f39ffc558e3b6732aaf6268e72ce gha_out/reg32_dry/runs/regshuf_s89.json
+3732e5868a1a3431210074da4717f1de67274a01 gha_out/reg32_dry/selftest.txt
+79383288cbbc89cb530b834dd4fa283fa9e9f038 gha_out/reg32_dry2/base.txt
+d8fb26df0272280b794c881cceee4f096b4527d5 gha_out/reg32_dry2/base2.txt
+b602cd1ef192fe18ba72622b554b6dec199025b2 gha_out/reg32_dry2/log.txt
+5e3f485acf44674a08015539b49edae466021d6c gha_out/reg32_dry2/revision.txt
+22767c06ba2d802eadb463e21c070932699ea621 gha_out/reg32_dry2/runs/base2_s89.json
+1e0f6b1666233479f942ac455926f07a466d3e0a gha_out/reg32_dry2/runs/base_s89.json
+85467131f2b321272904e7548641c74b3b93fe14 gha_out/reg32_dry2/runs/think_s89.json
+1fb6228bb8d28d2f69784769a226be71bf98d7e5 gha_out/reg32_dry2/runs/thinkpre_s89.json
+780e1ff9d508b2c900bd40d4f4e6fa0b21b1b0f1 gha_out/reg32_dry2/selftest.txt
+bab8cfa4359d2d9029961ff0d871fdfe5c22d7e8 gha_out/reg32_dry2/selftest_read.txt
+6ccef646884343fef28e2e205e41cc4ea17863d5 gha_out/reg32_dry2/think.txt
+3231b612b0863a779ddc84a382798946baf58598 gha_out/reg32_dry2/thinkpre.txt
+592d24db8a51dfc2251a91e241f9b0895f0a26db gha_out/school_probe32/log.txt
+a16c41e1754168764bc5fe2e564befa881bb3fbe gha_out/school_probe32/probe32.json
+dd077a9b783ee3dd4d4a63772e4e7d7d9936bd56 gha_out/school_probe32/probe32.txt
+71fe630e3a329177060d4bc8cb57c2bc6dfef983 gha_out/school_probe32/revision.txt
+468006ead180cf686b746477334ab9bb1c156796 gha_out/school_probe32/selftest.txt
+# Сверка «так же, как в X»:
+f89a073070ff15cc6207f5bc103328df7c991eb7 kid/gru.py
+c7a72d38cd6e5bdf97c0936a9bd0972f8e01b65d kid/tstat.py
+1df2e053767390c33ad27ba439c1a45889941c1e kid/kid2.py   (дописано в конце раунда: в предмете тот же блоб)

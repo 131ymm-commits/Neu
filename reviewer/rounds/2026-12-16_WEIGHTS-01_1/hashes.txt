@@ -1,0 +1,33 @@
+# Хеши проверяемых файлов (git hash-object), рабочая копия = HEAD d38fc7096efa82d9fd301dfb435f5786a859e119
+# предмет: 31b57516 (замысел), 9491377c (код и задание пилота); wsym — ea2b3b6a, 54259326; литература — b4b8d6c7
+0bd477d7eca4f5f426f7dda7afc53a8c82e0514d  experiments/2026-12-16_WEIGHTS-01/README.md
+77d43e6a3921b6c4774bf845ca337a6afa484c8b  kid/wdiary.py
+c1292306b9688dcdc8792c43a6cecbce644c77df  kid/test_wdiary.py
+60a46291d3fff973f22b639dfb8a67b905412b6c  kid/wsym.py
+7a1f39e60061a1639990beda3eebd3a3d308bf02  kid/test_wsym.py
+23372514d8e41357e025d2ba40f5db5c41682913  experiments/2026-12-16_WEIGHTS-01/jobs/weights01_pilot.sh
+dcef5c1b0657ffa170d4a4e254bb70970bd0e72b  docs/prior_art/2026-12-16_weights_math.md
+492656784544d7fad9338d31e789f4e422e3d4cc  docs/PRIORITY.md
+1df2e053767390c33ad27ba439c1a45889941c1e  kid/kid2.py
+f89a073070ff15cc6207f5bc103328df7c991eb7  kid/gru.py
+4b8060b553b231a54971f57166ca549703aa91ee  kid/noah.py
+a6ae21b3062989fc62b59e61c47340403ae5bb09  kid/school_read.py
+61f709fd6aa504458c382ce3066aae24fa400de3  tools/raw_status.py
+0bf6050d30ae5e0a9871d1885f523415603bbd2e  .github/workflows/neu-par.yml
+# README на 31b57516: cb1f66bea1fb233d4efea366a620ea8eaefde424
+# README на 9491377c: 0bd477d7eca4f5f426f7dda7afc53a8c82e0514d
+# 16.12.2026, конец раунда: HEAD b79837b6aac43f8335c8a7ae2237384b92557c72 — хеши предмета выше не изменились (сверка git hash-object)
+# патчи раунда:
+36610090d495e6426da3e9ee298c21a3e3591891  test_wdiary_r1.py
+64255b615aa233db441cbe3e941223862041d1bf  patch_test_wdiary_r1.diff
+1c23665989909c192b7b1dea2b6e5fbd5de07fec  patch_job_selftests.diff
+dcef3cb79bc947caa4b8b2f6914dbeb2ea751d1e  patch_wdiary_meta_blocks.diff
+265959508e320d13aeded4dfa8706c2c94d51c73  mutants/mutants_r1.py
+1d30b1aabb44b26493a818ad2dd58c96ecb13abf  mutants/mutants_r1b.py
+503c90863e39ceff3d9b21ea4f129ad8cf00a2b1  mutants/run_mutants.py
+c379d6d6738192d6bc1f34d54634db4987d03aed  mutants/run_patch.py
+4b92330f0bd3649b11751089d32d7cd41bca5410  mutants/probe_world.py
+70fce069670b605136d09672d8a338f6db8b469f  mutants/probe_targeted.py
+a9c7178e387c0206008e1247185c557096812e0b  world/make_world.py
+59e4cac1c8b9d30ca66d7a2ed1fd5d0c42c7ca14  adam_walk.py
+bfa69a3beefece27352478fffe124498f37a83ca  m2_null.py

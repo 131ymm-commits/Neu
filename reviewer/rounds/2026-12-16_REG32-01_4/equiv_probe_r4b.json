@@ -1,0 +1,326 @@
+{
+ "V10": {
+  "file": "kid/reg32_read.py",
+  "note": "λ голов a = λ строки 4, когда голов a нет нигде",
+  "table_worlds": 4000,
+  "table_diff": 828,
+  "diff_keys": {
+   "strong": 772,
+   "lam": 706
+  },
+  "example": {
+   "orig": {
+    "rows": [
+     [
+      4,
+      0.3
+     ],
+     [
+      4,
+      1.0
+     ],
+     "5н",
+     8
+    ],
+    "lam": [],
+    "lam_b": [
+     0.3,
+     1.0
+    ],
+    "jobs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "faster": [],
+    "row1": false
+   },
+   "mut": {
+    "rows": [
+     [
+      4,
+      0.3
+     ],
+     [
+      4,
+      1.0
+     ],
+     "5н",
+     8
+    ],
+    "lam": [
+     0.3
+    ],
+    "lam_b": [
+     0.3,
+     1.0
+    ],
+    "jobs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "faster": [],
+    "row1": false,
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 12,
+  "show_diff": 10
+ },
+ "V13": {
+  "file": "kid/reg32_read.py",
+  "note": "задания «ускоряющих» — только первой",
+  "table_worlds": 4000,
+  "table_diff": 16,
+  "diff_keys": {
+   "jobs": 16
+  },
+  "example": {
+   "orig": {
+    "rows": [
+     1,
+     [
+      3,
+      1.0
+     ]
+    ],
+    "lam": [
+     1.0
+    ],
+    "lam_b": [],
+    "jobs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "faster": [
+     "reg",
+     "regshuf",
+     "thinkpre"
+    ],
+    "row1": true
+   },
+   "mut": {
+    "rows": [
+     1,
+     [
+      3,
+      1.0
+     ]
+    ],
+    "lam": [
+     1.0
+    ],
+    "lam_b": [],
+    "jobs": [
+     "A",
+     "C"
+    ],
+    "faster": [
+     "reg",
+     "regshuf",
+     "thinkpre"
+    ],
+    "row1": true,
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "V15": {
+  "file": "kid/reg32_read.py",
+  "note": "строка 11: точка М2 ниже 0 вместо верхней границы (вне правок ea093902)",
+  "table_worlds": 4000,
+  "table_diff": 929,
+  "diff_keys": {
+   "machines": 929
+  },
+  "example": {
+   "orig": {
+    "rows": [
+     [
+      4,
+      0.3
+     ],
+     [
+      4,
+      1.0
+     ],
+     "5н",
+     8
+    ],
+    "lam": [],
+    "lam_b": [
+     0.3,
+     1.0
+    ],
+    "jobs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "faster": [],
+    "row1": false
+   },
+   "mut": {
+    "rows": [
+     [
+      4,
+      0.3
+     ],
+     [
+      4,
+      1.0
+     ],
+     "5н",
+     8
+    ],
+    "lam": [],
+    "lam_b": [
+     0.3,
+     1.0
+    ],
+    "jobs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "faster": [],
+    "row1": false,
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 16,
+  "show_diff": 16
+ },
+ "V02": {
+  "file": "kid/reg32_read.py",
+  "note": "faster: «позже на ≥ 4 точки» тоже в счёт раньше",
+  "table_worlds": 4000,
+  "table_diff": 474,
+  "diff_keys": {
+   "jobs": 102,
+   "faster": 474
+  },
+  "example": {
+   "orig": {
+    "rows": [
+     1,
+     "10ч"
+    ],
+    "lam": [],
+    "lam_b": [],
+    "jobs": [],
+    "faster": [],
+    "row1": true
+   },
+   "mut": {
+    "rows": [
+     1,
+     "10ч"
+    ],
+    "lam": [],
+    "lam_b": [],
+    "jobs": [
+     "C"
+    ],
+    "faster": [
+     "reg1"
+    ],
+    "row1": true,
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "V03": {
+  "file": "kid/reg32_read.py",
+  "note": "кандидат: ещё «только X ≥ 6» (6:4)",
+  "table_worlds": 4000,
+  "table_diff": 0,
+  "diff_keys": {},
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "V04": {
+  "file": "kid/reg32_read.py",
+  "note": "кандидат: ещё «перевес при ≥ 8 несовпавших» (5:3)",
+  "table_worlds": 4000,
+  "table_diff": 51,
+  "diff_keys": {
+   "rows": 51,
+   "jobs": 21,
+   "lam_b": 9,
+   "lam": 7
+  },
+  "example": {
+   "orig": {
+    "rows": [
+     1,
+     [
+      4,
+      0.3
+     ],
+     [
+      "2н",
+      1.0
+     ]
+    ],
+    "lam": [
+     1.0
+    ],
+    "lam_b": [
+     0.3
+    ],
+    "jobs": [
+     "A",
+     "C"
+    ],
+    "faster": [],
+    "row1": true
+   },
+   "mut": {
+    "rows": [
+     1,
+     [
+      3,
+      0.3
+     ],
+     [
+      4,
+      0.3
+     ],
+     [
+      2,
+      1.0
+     ]
+    ],
+    "lam": [
+     1.0
+    ],
+    "lam_b": [
+     0.3
+    ],
+    "jobs": [
+     "A",
+     "C"
+    ],
+    "faster": [],
+    "row1": true,
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 2,
+  "show_diff": 2
+ }
+}

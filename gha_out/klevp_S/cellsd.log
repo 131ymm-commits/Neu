@@ -1,0 +1,12 @@
+cellsd S 12 2500 in 0.428 ood 0.348
+cellsd S 12 5000 in 0.482 ood 0.401
+cellsd S 12 7500 in 0.496 ood 0.415
+cellsd S 12 10000 in 0.504 ood 0.407
+cellsd S 12 12500 in 0.521 ood 0.426
+cellsd S 12 15000 in 0.528 ood 0.419
+cellsd S 12 17500 in 0.542 ood 0.426
+cellsd S 12 20000 in 0.547 ood 0.442
+cellsd S 12 22500 in 0.551 ood 0.449
+cellsd S 12 25000 in 0.557 ood 0.458
+cellsd S 12 27500 in 0.553 ood 0.449
+cellsd S 12 30000 in 0.565 ood 0.454 loss 0.319 mute 0.387

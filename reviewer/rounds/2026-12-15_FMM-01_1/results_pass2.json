@@ -1,0 +1,687 @@
+{
+ "rows": [
+  {
+   "id": "S16",
+   "file": "scheme.py",
+   "what": "to_z2: любой ненулевой коэффициент — бит",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "to_z2 coef2"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A18. to_z2: коэффициент 2 — нуль; flip.py: сведение пар (a,b"
+   ]
+  },
+  {
+   "id": "V02",
+   "file": "verify.py",
+   "what": "ok: «или» у лучшей",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": true,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": [
+    "A17. verify.py: ok требует оба способа — при подмене любого "
+   ]
+  },
+  {
+   "id": "V04",
+   "file": "verify.py",
+   "what": "второй способ подменён первым",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": true,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": [
+    "A17. verify.py: ok требует оба способа — при подмене любого "
+   ]
+  },
+  {
+   "id": "V13",
+   "file": "verify.py",
+   "what": "второй способ на одной паре матриц",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "report bad_best",
+    "report cur_short"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A17. verify.py: ok требует оба способа — при подмене любого "
+   ]
+  },
+  {
+   "id": "V14",
+   "file": "verify.py",
+   "what": "первый способ подменён вторым",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": true,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": [
+    "A17. verify.py: ok требует оба способа — при подмене любого "
+   ]
+  },
+  {
+   "id": "H01",
+   "file": "flipcore.h",
+   "what": "rotl испорчен",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 22,
+   "mine_fails": [
+    "A10. ГСЧ: rnd() и rndn() совпадают с эталоном splitmix64 + x",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H02",
+   "file": "flipcore.h",
+   "what": "xoshiro: без ·9",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 22,
+   "mine_fails": [
+    "A10. ГСЧ: rnd() и rndn() совпадают с эталоном splitmix64 + x",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H03",
+   "file": "flipcore.h",
+   "what": "xoshiro: сдвиг 44",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 22,
+   "mine_fails": [
+    "A10. ГСЧ: rnd() и rndn() совпадают с эталоном splitmix64 + x",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H04",
+   "file": "flipcore.h",
+   "what": "splitmix: сдвиг 26",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 22,
+   "mine_fails": [
+    "A10. ГСЧ: rnd() и rndn() совпадают с эталоном splitmix64 + x",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H11",
+   "file": "flipcore.h",
+   "what": "группы из двух не сводятся",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0",
+    "flip 333 3 200000 1000000 0 0 0"
+   ],
+   "n_diff": 19,
+   "mine_fails": [
+    "A11. ядро: после flip и плюс-переходов схема верна и несводи",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H12",
+   "file": "flipcore.h",
+   "what": "сведение не смотрит позицию 2",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0",
+    "inv 2 3 4 4 20000 20 700",
+    "inv 3 3 3 3 30000 50 1500",
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2"
+   ],
+   "n_diff": 10,
+   "mine_fails": [
+    "A11. ядро: после flip и плюс-переходов схема верна и несводи",
+    "A13. сведение (KM Def. 2): 13 верных сводимых схем сводятся,",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H16",
+   "file": "flipcore.h",
+   "what": "группа обрезана до 4",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 444 1 300000 1000000 0 0 0",
+    "red группа из пяти, 4×4"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A13. сведение (KM Def. 2): 13 верных сводимых схем сводятся,",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H17",
+   "file": "flipcore.h",
+   "what": "нулевой c не выбрасывается",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "red нуль в позиции 2"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A13. сведение (KM Def. 2): 13 верных сводимых схем сводятся,"
+   ]
+  },
+  {
+   "id": "H18",
+   "file": "flipcore.h",
+   "what": "полное сведение без групп по c",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 17,
+   "mine_fails": [
+    "A11. ядро: после flip и плюс-переходов схема верна и несводи",
+    "A13. сведение (KM Def. 2): 13 верных сводимых схем сводятся,",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H19",
+   "file": "flipcore.h",
+   "what": "быстрая проверка не смотрит группы i",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 20,
+   "mine_fails": [
+    "A11. ядро: после flip и плюс-переходов схема верна и несводи",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H20",
+   "file": "flipcore.h",
+   "what": "быстрая проверка не смотрит группы j",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 17,
+   "mine_fails": [
+    "A11. ядро: после flip и плюс-переходов схема верна и несводи",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H21",
+   "file": "flipcore.h",
+   "what": "быстрая проверка без позиции c",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 15,
+   "mine_fails": [
+    "A11. ядро: после flip и плюс-переходов схема верна и несводи",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H24",
+   "file": "flipcore.h",
+   "what": "партнёр всегда первый",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "det1",
+    "det2",
+    "flip 234 5 100000 1000000 0 0 0",
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 1 200000 1000000 0 0 0",
+    "flip 333 2 200000 1000000 0 0 0"
+   ],
+   "n_diff": 22,
+   "mine_fails": [
+    "A12. ядро: flip_once достигает всех соседей школьной схемы (",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H30",
+   "file": "flipcore.h",
+   "what": "плюс: пара может делить c",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0",
+    "inv 2 3 4 4 20000 20 700",
+    "inv 3 3 3 3 30000 50 1500",
+    "revert"
+   ],
+   "n_diff": 5,
+   "mine_fails": [
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H32",
+   "file": "flipcore.h",
+   "what": "плюс: три роли из шести",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0",
+    "inv 2 3 4 4 20000 20 700",
+    "inv 3 3 3 3 30000 50 1500",
+    "revert"
+   ],
+   "n_diff": 5,
+   "mine_fails": [
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H33",
+   "file": "flipcore.h",
+   "what": "плюс без сведения",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "inv 2 3 4 4 20000 20 700",
+    "inv 3 3 3 3 30000 50 1500",
+    "revert"
+   ],
+   "n_diff": 4,
+   "mine_fails": [
+    "A11. ядро: после flip и плюс-переходов схема верна и несводи",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "H34",
+   "file": "flipcore.h",
+   "what": "плюс: одна попытка пары",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0",
+    "inv 2 3 4 4 20000 20 700",
+    "inv 3 3 3 3 30000 50 1500",
+    "revert"
+   ],
+   "n_diff": 5,
+   "mine_fails": [
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "F03",
+   "file": "flip.c",
+   "what": "сторож тупика 10³",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A6"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A6. изолированная схема без плюс-переходов: тупик, 0 flip, р"
+   ]
+  },
+  {
+   "id": "F04",
+   "file": "flip.c",
+   "what": "сторож не сбрасывается",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": true,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": [
+    "A14. flip.c: без плюс-переходов L не влияет; возврат к лучше"
+   ]
+  },
+  {
+   "id": "F05",
+   "file": "flip.c",
+   "what": "счёт L не сбрасывается после сведения",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0",
+    "revert"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "F06",
+   "file": "flip.c",
+   "what": "L на единицу раньше",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "flip 234 9 100000 500 3 0 0",
+    "flip 333 6 200000 2000 2 0 0",
+    "revert"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "F07",
+   "file": "flip.c",
+   "what": "потолок плюс-переходов на 1 выше",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "revert"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "F08",
+   "file": "flip.c",
+   "what": "возврат к лучшей и при R = BR",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": true,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": [
+    "A14. flip.c: без плюс-переходов L не влияет; возврат к лучше"
+   ]
+  },
+  {
+   "id": "F09",
+   "file": "flip.c",
+   "what": "возврат без копии схемы",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "revert"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A14. flip.c: без плюс-переходов L не влияет; возврат к лучше",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "F10",
+   "file": "flip.c",
+   "what": "новый лучший не сбрасывает счёт L",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "P03",
+   "file": "pool.c",
+   "what": "пул смешивает уровни",
+   "alive_author": true,
+   "changed": false,
+   "killed_mine": false,
+   "diff": [],
+   "n_diff": 0,
+   "mine_fails": []
+  },
+  {
+   "id": "P05",
+   "file": "pool.c",
+   "what": "«последняя» = первая схема пула",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2",
+    "pool seed2"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A15. пул: другой сид — другой путь; попыток в сводке = сумма",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "P08",
+   "file": "pool.c",
+   "what": "пустой новый пул принимается",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "A5"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A5. предел времени: flip и pool выходят и печатают сводку"
+   ]
+  },
+  {
+   "id": "P09",
+   "file": "pool.c",
+   "what": "сид не используется",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "pool 333 2 200000 5 24 2",
+    "pool seed2"
+   ],
+   "n_diff": 2,
+   "mine_fails": [
+    "A15. пул: другой сид — другой путь; попыток в сводке = сумма",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "P10",
+   "file": "pool.c",
+   "what": "не стоп на цели",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2",
+    "pool seed2"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A15. пул: другой сид — другой путь; попыток в сводке = сумма",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "P11",
+   "file": "pool.c",
+   "what": "счётчик flip",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "pool 233 1 100000 5 15 2",
+    "pool 333 2 200000 5 24 2",
+    "pool seed2"
+   ],
+   "n_diff": 3,
+   "mine_fails": [
+    "A15. пул: другой сид — другой путь; попыток в сводке = сумма",
+    "A16. закреплённый вывод (без секунд) совпадает с выводом ком"
+   ]
+  },
+  {
+   "id": "Y02",
+   "file": "flip.py",
+   "what": "сведение без пары (b, c)",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "reduce bc"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A18. to_z2: коэффициент 2 — нуль; flip.py: сведение пар (a,b"
+   ]
+  },
+  {
+   "id": "Y04",
+   "file": "flip.py",
+   "what": "лучшая — последняя того же ранга",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "walk 333"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "Y05",
+   "file": "flip.py",
+   "what": "одна роль flip",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": false,
+   "diff": [
+    "walk 222"
+   ],
+   "n_diff": 1,
+   "mine_fails": []
+  },
+  {
+   "id": "Y06",
+   "file": "flip.py",
+   "what": "нулевой c не выбрасывается",
+   "alive_author": true,
+   "changed": true,
+   "killed_mine": true,
+   "diff": [
+    "reduce zero_c"
+   ],
+   "n_diff": 1,
+   "mine_fails": [
+    "A18. to_z2: коэффициент 2 — нуль; flip.py: сведение пар (a,b"
+   ]
+  }
+ ],
+ "cpu_wall_s": 149.7
+}

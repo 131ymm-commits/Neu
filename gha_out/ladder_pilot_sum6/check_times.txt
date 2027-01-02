@@ -1,0 +1,9 @@
+ladder_read_selftest: 1.5 с, код выхода 0
+test_ladder_read: 116.8 с, код выхода 0
+test_ladder_read_r4: 17.0 с, код выхода 0
+test_ladder_read_r5: 21.4 с, код выхода 0
+test_ladder_hidden_check: 2.2 с, код выхода 0
+test_ladder_hidden_check_r5: 3.1 с, код выхода 0
+test_raw_status: 0.1 с, код выхода 0
+test_gen_test_jobs: 10.6 с, код выхода 0
+проверки: всё прошло

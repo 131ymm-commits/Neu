@@ -1,0 +1,17 @@
+{
+ "rows": [
+  {
+   "id": "F01",
+   "file": "flip.c",
+   "what": "итерация без flip считается как flip",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A6. изолированная схема без плюс-переходов (L = 0): тупик на первой ит"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  }
+ ],
+ "wall_s": 3.5
+}

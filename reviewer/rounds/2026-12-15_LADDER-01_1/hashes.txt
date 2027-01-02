@@ -1,0 +1,19 @@
+# LADDER-01, замысел, раунд 1 проверяющего. Хеши проверяемых файлов (git hash-object), 15.12.2026.
+# Предмет — коммит bf4d4d8e. Решение автора о совете и предсказаниях — коммит dd33f504 (в задании сначала стоял выдуманный 1f1f8b0d — такого объекта нет; поправка координатора, ERRORS № 430 в 773183c2).
+# После предмета: 855f19c9 «две серии, запускать пилот» — README изменён (К5 и §4); его хеш — ниже, строкой «после».
+b7eddca98feb4eecba2f7f59059cc5fda55f877a  experiments/2026-12-15_LADDER-01/README.md  (bf4d4d8e)
+a0752e0e713ed723d947c993e6587bd12539e66e  docs/council/2026-12-15_KID-ARCH_session94.md  (bf4d4d8e)
+57c354ad0ae8d978203cd1b8c5bef6518eae2ffc  docs/council/2026-12-15_KID-ARCH_session94_task.md  (bf4d4d8e)
+9fda7140bba93faef92ba2424542d39e4984557e  docs/council/2026-12-15_KID-ARCH_session94.json  (bf4d4d8e)
+0e79a470a89c8eb548c381f088e79504b31b0a92  docs/2026-12-15_kid_architecture.md  (bf4d4d8e)
+72b98e1c22ee43c61575a8caef294fb987199c05  docs/prior_art/2026-12-15_kid_measure.md  (bf4d4d8e)
+a8c8233d1e8fa1c66f7569e1bff18d158fff392d  kid/lab.py  (bf4d4d8e)
+ae52633e82721915cfcce372cc48d797cadb7262  kid/kid.py  (bf4d4d8e)
+1df2e053767390c33ad27ba439c1a45889941c1e  kid/kid2.py  (bf4d4d8e)
+2114d866019ae6884387de713e23719a6d90ca9a  kid/partner.py  (bf4d4d8e)
+f89a073070ff15cc6207f5bc103328df7c991eb7  kid/gru.py  (bf4d4d8e)
+3416f563e3e782ff79eb1043785320898bf91fd2  kid/dup.py  (bf4d4d8e)
+9266ffeccc98d336aa6932d812d00d9608bee2ea  kid/social.py  (bf4d4d8e)
+7441f62bab2b312868ff85f2ca0708130a26dd1e  kid/partner_read.py  (bf4d4d8e)
+c9a30de7c67a36c819772b5a6ab166af967ad29f  .claude/agents/reviewer.md  (bf4d4d8e)
+69faf7cce939ed18115a297b0799651ec567acb6  experiments/2026-12-15_LADDER-01/README.md  (после: 855f19c9, рабочая копия)

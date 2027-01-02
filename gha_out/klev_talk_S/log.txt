@@ -1,0 +1,406 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+f30e38034faa5d5adb134a28f13aac8750c263c1
+OK  step_back: градиенты как у Kid.backward
+OK  многоклеточность (свои веса): градиент против конечных разностей, отн. 6.0e-07
+OK  многоклеточность (общий геном): градиент против конечных разностей, отн. 3.4e-07
+OK  сигнал: на шаге t слышен сигнал партнёра шага t − 1, на шаге 0 — нули
+OK  без сигнала состояние A не зависит от b (утечки мимо канала нет)
+OK  рой: биты левого и правого соседа шага t − 1 (на шаге 0 — «тишина»); чётные видят a, нечётные — b
+OK  голосование большинством
+OK  погибшая клетка: живая слышит нули, ответ организма — по живой клетке
+OK  погибший муравей: соседи слышат от него «тишину», остальные связи целы
+OK  evaluate cells: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate cellscut: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm10: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate talk: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate cut: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate solo: меры последней точки — нет; обычная мера от них не меняется
+OK  cellscut: заглушённый канал на проверке ничего не меняет (сигнал и так нуль)
+OK  общий ответ пары: argmax суммы log P двух малышей
+OK  H — наименьший при бюджете (cellsh — H как у cellsd); параметры по формуле = число весов: S: solo 44, talk 27, cut 27, clone 42, cells 43, cellsd 27, cellscut 27, cellsh 27, swarm 11, swarm10 8; M: solo 100, talk 64, cut 64, clone 97, cells 98, cellsd 65, cellscut 65, cellsh 65, swarm 29, swarm10 23; L: solo 213, talk 144, cut 144, clone 210, cells 211, cellsd 144, cellscut 144, cellsh 144, swarm 67, swarm10 60
+OK  cellscut: веса GRU при рождении — как у cellsd того же сида; после 30 шагов выход сигнала — нули, остальное учится
+OK  swarm10: символы соседей из 10 с задержкой на шаг, на шаге 0 и без связи — «тишина» (10); выборка — в 0..9
+talk10 3 20 in 0.160 ood 0.156 cut 0.132 shuf 0.166 mi 0.38
+talk10 3 40 in 0.289 ood 0.251 cut 0.290 shuf 0.291 mi 0.36
+talk M 3 20 in 0.160 ood 0.156 joint 0.214
+talk M 3 40 in 0.289 ood 0.251 joint 0.309 loss 0.290
+solo 3 20 in 0.305 ood 0.268
+solo 3 40 in 0.329 ood 0.270
+solo M 3 20 in 0.305 ood 0.268
+solo M 3 40 in 0.329 ood 0.270
+cut10 3 20 in 0.222 ood 0.195
+cut10 3 40 in 0.298 ood 0.264
+cut M 3 20 in 0.222 ood 0.195 joint 0.208
+cut M 3 40 in 0.298 ood 0.264 joint 0.323 loss 0.298
+OK  talk при бюджете M = talk10 первой волны (40 шагов, бит в бит)
+OK  solo при бюджете M = solo первой волны (40 шагов, бит в бит)
+OK  cut при бюджете M = cut10 первой волны (40 шагов, бит в бит)
+OK  потеря члена у talk при M = in_cut и ood_cut talk10 первой волны (бит в бит)
+ИТОГ: все проверки прошли
+levels_read: самопроверка на заглушке прошла (L1–L16, парный t, None при неполных сидах, повтор бит в бит, обратные знаки L4 и L15)
+talk S 0 10000 in 0.398 ood 0.335 joint 0.427
+talk S 1 10000 in 0.392 ood 0.324 joint 0.411
+talk S 2 10000 in 0.394 ood 0.334 joint 0.410
+talk S 3 10000 in 0.406 ood 0.327 joint 0.419
+talk S 0 20000 in 0.427 ood 0.350 joint 0.438
+talk S 2 20000 in 0.429 ood 0.354 joint 0.436
+talk S 1 20000 in 0.432 ood 0.353 joint 0.451
+talk S 3 20000 in 0.430 ood 0.355 joint 0.445
+talk S 0 30000 in 0.444 ood 0.376 joint 0.463
+talk S 2 30000 in 0.447 ood 0.370 joint 0.460
+talk S 1 30000 in 0.441 ood 0.367 joint 0.454
+talk S 3 30000 in 0.447 ood 0.377 joint 0.457
+talk S 0 40000 in 0.487 ood 0.381 joint 0.503
+talk S 2 40000 in 0.462 ood 0.379 joint 0.477
+talk S 1 40000 in 0.463 ood 0.376 joint 0.478
+talk S 3 40000 in 0.465 ood 0.389 joint 0.463
+talk S 0 50000 in 0.497 ood 0.411 joint 0.521
+talk S 2 50000 in 0.468 ood 0.372 joint 0.478
+talk S 3 50000 in 0.473 ood 0.391 joint 0.483
+talk S 1 50000 in 0.490 ood 0.409 joint 0.509
+talk S 0 60000 in 0.500 ood 0.428 joint 0.510
+talk S 2 60000 in 0.499 ood 0.400 joint 0.507
+talk S 1 60000 in 0.512 ood 0.411 joint 0.530
+talk S 3 60000 in 0.509 ood 0.415 joint 0.526
+talk S 0 70000 in 0.507 ood 0.428 joint 0.525
+talk S 2 70000 in 0.488 ood 0.432 joint 0.503
+talk S 1 70000 in 0.529 ood 0.435 joint 0.547
+talk S 3 70000 in 0.516 ood 0.426 joint 0.527
+talk S 0 80000 in 0.516 ood 0.431 joint 0.531
+talk S 2 80000 in 0.500 ood 0.408 joint 0.506
+talk S 1 80000 in 0.544 ood 0.447 joint 0.554
+talk S 3 80000 in 0.529 ood 0.438 joint 0.561
+talk S 0 90000 in 0.507 ood 0.436 joint 0.520
+talk S 2 90000 in 0.501 ood 0.430 joint 0.518
+talk S 1 90000 in 0.554 ood 0.454 joint 0.581
+talk S 3 90000 in 0.545 ood 0.462 joint 0.580
+talk S 0 100000 in 0.536 ood 0.460 joint 0.552
+talk S 2 100000 in 0.504 ood 0.427 joint 0.519
+talk S 1 100000 in 0.572 ood 0.480 joint 0.603
+talk S 3 100000 in 0.564 ood 0.487 joint 0.591
+talk S 0 110000 in 0.533 ood 0.450 joint 0.554
+talk S 2 110000 in 0.513 ood 0.423 joint 0.532
+talk S 1 110000 in 0.583 ood 0.489 joint 0.622
+talk S 3 110000 in 0.578 ood 0.505 joint 0.626
+talk S 0 120000 in 0.528 ood 0.460 joint 0.548
+talk S 2 120000 in 0.512 ood 0.419 joint 0.528
+talk S 1 120000 in 0.586 ood 0.504 joint 0.636
+talk S 3 120000 in 0.593 ood 0.510 joint 0.648
+talk S 0 130000 in 0.531 ood 0.463 joint 0.550
+talk S 2 130000 in 0.511 ood 0.423 joint 0.519
+talk S 1 130000 in 0.598 ood 0.506 joint 0.651
+talk S 3 130000 in 0.608 ood 0.514 joint 0.674
+talk S 0 140000 in 0.549 ood 0.473 joint 0.570
+talk S 2 140000 in 0.521 ood 0.427 joint 0.531
+talk S 1 140000 in 0.608 ood 0.520 joint 0.671
+talk S 3 140000 in 0.618 ood 0.526 joint 0.696
+talk S 0 150000 in 0.550 ood 0.470 joint 0.585
+talk S 2 150000 in 0.514 ood 0.427 joint 0.527
+talk S 1 150000 in 0.610 ood 0.533 joint 0.668
+talk S 3 150000 in 0.630 ood 0.545 joint 0.701
+talk S 0 160000 in 0.563 ood 0.489 joint 0.595
+talk S 2 160000 in 0.524 ood 0.450 joint 0.541
+talk S 1 160000 in 0.611 ood 0.534 joint 0.676
+talk S 3 160000 in 0.632 ood 0.537 joint 0.721
+talk S 0 170000 in 0.565 ood 0.497 joint 0.606
+talk S 1 170000 in 0.616 ood 0.536 joint 0.679
+talk S 2 170000 in 0.520 ood 0.438 joint 0.537
+talk S 3 170000 in 0.636 ood 0.530 joint 0.710
+talk S 0 180000 in 0.585 ood 0.512 joint 0.622
+talk S 1 180000 in 0.623 ood 0.541 joint 0.691
+talk S 2 180000 in 0.530 ood 0.448 joint 0.547
+talk S 3 180000 in 0.635 ood 0.533 joint 0.709
+talk S 0 190000 in 0.592 ood 0.512 joint 0.646
+talk S 1 190000 in 0.617 ood 0.540 joint 0.688
+talk S 2 190000 in 0.537 ood 0.442 joint 0.554
+talk S 3 190000 in 0.633 ood 0.535 joint 0.708
+talk S 0 200000 in 0.596 ood 0.521 joint 0.653
+talk S 1 200000 in 0.628 ood 0.554 joint 0.689
+talk S 2 200000 in 0.526 ood 0.443 joint 0.544
+talk S 3 200000 in 0.633 ood 0.528 joint 0.718
+talk S 0 210000 in 0.608 ood 0.528 joint 0.670
+talk S 1 210000 in 0.629 ood 0.548 joint 0.703
+talk S 2 210000 in 0.540 ood 0.440 joint 0.562
+talk S 3 210000 in 0.627 ood 0.544 joint 0.711
+talk S 0 220000 in 0.627 ood 0.539 joint 0.690
+talk S 1 220000 in 0.636 ood 0.540 joint 0.705
+talk S 2 220000 in 0.535 ood 0.454 joint 0.560
+talk S 3 220000 in 0.633 ood 0.547 joint 0.709
+talk S 0 230000 in 0.626 ood 0.538 joint 0.702
+talk S 1 230000 in 0.632 ood 0.546 joint 0.696
+talk S 2 230000 in 0.537 ood 0.443 joint 0.562
+talk S 3 230000 in 0.640 ood 0.536 joint 0.723
+talk S 0 240000 in 0.631 ood 0.543 joint 0.713
+talk S 1 240000 in 0.631 ood 0.552 joint 0.711
+talk S 2 240000 in 0.537 ood 0.456 joint 0.557
+talk S 3 240000 in 0.634 ood 0.542 joint 0.713
+talk S 0 250000 in 0.637 ood 0.552 joint 0.719
+talk S 1 250000 in 0.634 ood 0.552 joint 0.708
+talk S 2 250000 in 0.541 ood 0.465 joint 0.574
+talk S 3 250000 in 0.648 ood 0.538 joint 0.721
+talk S 1 260000 in 0.636 ood 0.559 joint 0.709
+talk S 0 260000 in 0.642 ood 0.549 joint 0.720
+talk S 2 260000 in 0.549 ood 0.462 joint 0.576
+talk S 3 260000 in 0.638 ood 0.545 joint 0.722
+talk S 0 270000 in 0.645 ood 0.553 joint 0.726
+talk S 1 270000 in 0.638 ood 0.552 joint 0.711
+talk S 2 270000 in 0.554 ood 0.460 joint 0.580
+talk S 3 270000 in 0.647 ood 0.542 joint 0.733
+talk S 0 280000 in 0.639 ood 0.555 joint 0.725
+talk S 1 280000 in 0.642 ood 0.555 joint 0.719
+talk S 2 280000 in 0.555 ood 0.473 joint 0.587
+talk S 3 280000 in 0.643 ood 0.538 joint 0.726
+talk S 1 290000 in 0.641 ood 0.560 joint 0.721
+talk S 0 290000 in 0.641 ood 0.552 joint 0.717
+talk S 2 290000 in 0.557 ood 0.482 joint 0.585
+talk S 3 290000 in 0.644 ood 0.544 joint 0.722
+talk S 1 300000 in 0.637 ood 0.549 joint 0.720 loss 0.347
+talk S 0 300000 in 0.647 ood 0.558 joint 0.719 loss 0.386
+talk S 2 300000 in 0.567 ood 0.485 joint 0.602 loss 0.381
+talk S 3 300000 in 0.654 ood 0.559 joint 0.731 loss 0.355
+talk S 4 10000 in 0.406 ood 0.333 joint 0.420
+talk S 5 10000 in 0.414 ood 0.347 joint 0.422
+talk S 6 10000 in 0.407 ood 0.349 joint 0.425
+talk S 7 10000 in 0.397 ood 0.331 joint 0.414
+talk S 5 20000 in 0.434 ood 0.362 joint 0.449
+talk S 4 20000 in 0.433 ood 0.350 joint 0.448
+talk S 6 20000 in 0.422 ood 0.352 joint 0.431
+talk S 7 20000 in 0.428 ood 0.362 joint 0.444
+talk S 5 30000 in 0.445 ood 0.376 joint 0.468
+talk S 4 30000 in 0.452 ood 0.374 joint 0.475
+talk S 6 30000 in 0.447 ood 0.381 joint 0.462
+talk S 7 30000 in 0.464 ood 0.371 joint 0.479
+talk S 5 40000 in 0.474 ood 0.391 joint 0.500
+talk S 4 40000 in 0.483 ood 0.403 joint 0.510
+talk S 6 40000 in 0.468 ood 0.395 joint 0.492
+talk S 7 40000 in 0.497 ood 0.394 joint 0.508
+talk S 5 50000 in 0.486 ood 0.387 joint 0.503
+talk S 4 50000 in 0.511 ood 0.423 joint 0.525
+talk S 6 50000 in 0.491 ood 0.425 joint 0.513
+talk S 7 50000 in 0.497 ood 0.411 joint 0.516
+talk S 5 60000 in 0.507 ood 0.403 joint 0.537
+talk S 4 60000 in 0.515 ood 0.425 joint 0.550
+talk S 6 60000 in 0.506 ood 0.422 joint 0.525
+talk S 7 60000 in 0.511 ood 0.433 joint 0.527
+talk S 5 70000 in 0.517 ood 0.411 joint 0.552
+talk S 4 70000 in 0.527 ood 0.435 joint 0.571
+talk S 6 70000 in 0.516 ood 0.432 joint 0.531
+talk S 7 70000 in 0.517 ood 0.431 joint 0.525
+talk S 5 80000 in 0.515 ood 0.422 joint 0.566
+talk S 4 80000 in 0.527 ood 0.442 joint 0.569
+talk S 6 80000 in 0.525 ood 0.423 joint 0.542
+talk S 7 80000 in 0.516 ood 0.434 joint 0.529
+talk S 5 90000 in 0.516 ood 0.422 joint 0.574
+talk S 4 90000 in 0.540 ood 0.438 joint 0.569
+talk S 6 90000 in 0.524 ood 0.440 joint 0.545
+talk S 7 90000 in 0.516 ood 0.431 joint 0.530
+talk S 5 100000 in 0.520 ood 0.439 joint 0.583
+talk S 4 100000 in 0.552 ood 0.468 joint 0.604
+talk S 6 100000 in 0.521 ood 0.440 joint 0.548
+talk S 7 100000 in 0.522 ood 0.437 joint 0.544
+talk S 5 110000 in 0.528 ood 0.437 joint 0.589
+talk S 4 110000 in 0.558 ood 0.474 joint 0.624
+talk S 6 110000 in 0.532 ood 0.450 joint 0.561
+talk S 7 110000 in 0.550 ood 0.454 joint 0.565
+talk S 5 120000 in 0.532 ood 0.459 joint 0.596
+talk S 4 120000 in 0.571 ood 0.489 joint 0.616
+talk S 6 120000 in 0.540 ood 0.453 joint 0.581
+talk S 7 120000 in 0.562 ood 0.457 joint 0.591
+talk S 5 130000 in 0.540 ood 0.458 joint 0.588
+talk S 4 130000 in 0.590 ood 0.500 joint 0.641
+talk S 6 130000 in 0.533 ood 0.451 joint 0.556
+talk S 7 130000 in 0.557 ood 0.468 joint 0.595
+talk S 5 140000 in 0.542 ood 0.458 joint 0.592
+talk S 4 140000 in 0.581 ood 0.497 joint 0.641
+talk S 6 140000 in 0.536 ood 0.457 joint 0.565
+talk S 7 140000 in 0.562 ood 0.480 joint 0.593
+talk S 5 150000 in 0.549 ood 0.461 joint 0.611
+talk S 4 150000 in 0.592 ood 0.508 joint 0.642
+talk S 6 150000 in 0.533 ood 0.455 joint 0.572
+talk S 7 150000 in 0.581 ood 0.486 joint 0.623
+talk S 5 160000 in 0.557 ood 0.472 joint 0.598
+talk S 4 160000 in 0.600 ood 0.508 joint 0.656
+talk S 6 160000 in 0.537 ood 0.458 joint 0.562
+talk S 7 160000 in 0.588 ood 0.494 joint 0.623
+talk S 5 170000 in 0.554 ood 0.477 joint 0.601
+talk S 4 170000 in 0.610 ood 0.525 joint 0.666
+talk S 6 170000 in 0.536 ood 0.454 joint 0.567
+talk S 7 170000 in 0.585 ood 0.498 joint 0.633
+talk S 5 180000 in 0.560 ood 0.484 joint 0.606
+talk S 4 180000 in 0.612 ood 0.542 joint 0.677
+talk S 6 180000 in 0.544 ood 0.454 joint 0.584
+talk S 7 180000 in 0.598 ood 0.497 joint 0.658
+talk S 5 190000 in 0.564 ood 0.480 joint 0.620
+talk S 4 190000 in 0.620 ood 0.536 joint 0.702
+talk S 6 190000 in 0.552 ood 0.457 joint 0.592
+talk S 7 190000 in 0.622 ood 0.527 joint 0.686
+talk S 5 200000 in 0.579 ood 0.494 joint 0.643
+talk S 4 200000 in 0.630 ood 0.536 joint 0.722
+talk S 6 200000 in 0.537 ood 0.456 joint 0.577
+talk S 7 200000 in 0.634 ood 0.541 joint 0.714
+talk S 5 210000 in 0.584 ood 0.502 joint 0.652
+talk S 4 210000 in 0.624 ood 0.532 joint 0.712
+talk S 6 210000 in 0.538 ood 0.454 joint 0.581
+talk S 7 210000 in 0.648 ood 0.535 joint 0.728
+talk S 5 220000 in 0.591 ood 0.505 joint 0.670
+talk S 4 220000 in 0.649 ood 0.542 joint 0.727
+talk S 6 220000 in 0.548 ood 0.470 joint 0.590
+talk S 7 220000 in 0.632 ood 0.544 joint 0.704
+talk S 5 230000 in 0.592 ood 0.521 joint 0.666
+talk S 4 230000 in 0.643 ood 0.551 joint 0.732
+talk S 6 230000 in 0.551 ood 0.467 joint 0.596
+talk S 7 230000 in 0.637 ood 0.548 joint 0.724
+talk S 5 240000 in 0.606 ood 0.515 joint 0.690
+talk S 4 240000 in 0.650 ood 0.558 joint 0.741
+talk S 6 240000 in 0.557 ood 0.460 joint 0.609
+talk S 7 240000 in 0.645 ood 0.552 joint 0.733
+talk S 5 250000 in 0.609 ood 0.525 joint 0.706
+talk S 4 250000 in 0.646 ood 0.558 joint 0.738
+talk S 6 250000 in 0.562 ood 0.469 joint 0.617
+talk S 7 250000 in 0.647 ood 0.558 joint 0.729
+talk S 5 260000 in 0.613 ood 0.522 joint 0.701
+talk S 4 260000 in 0.652 ood 0.550 joint 0.750
+talk S 6 260000 in 0.563 ood 0.475 joint 0.610
+talk S 7 260000 in 0.636 ood 0.549 joint 0.721
+talk S 5 270000 in 0.609 ood 0.535 joint 0.699
+talk S 4 270000 in 0.651 ood 0.560 joint 0.748
+talk S 6 270000 in 0.557 ood 0.474 joint 0.614
+talk S 7 270000 in 0.650 ood 0.553 joint 0.733
+talk S 5 280000 in 0.607 ood 0.524 joint 0.707
+talk S 4 280000 in 0.645 ood 0.558 joint 0.753
+talk S 6 280000 in 0.560 ood 0.479 joint 0.621
+talk S 7 280000 in 0.644 ood 0.557 joint 0.723
+talk S 5 290000 in 0.615 ood 0.539 joint 0.709
+talk S 4 290000 in 0.646 ood 0.560 joint 0.740
+talk S 6 290000 in 0.560 ood 0.483 joint 0.609
+talk S 7 290000 in 0.649 ood 0.546 joint 0.732
+talk S 5 300000 in 0.619 ood 0.524 joint 0.714 loss 0.375
+talk S 4 300000 in 0.648 ood 0.562 joint 0.738 loss 0.369
+talk S 6 300000 in 0.550 ood 0.477 joint 0.604 loss 0.368
+talk S 7 300000 in 0.644 ood 0.548 joint 0.723 loss 0.370
+talk S 8 10000 in 0.403 ood 0.335 joint 0.412
+talk S 9 10000 in 0.406 ood 0.344 joint 0.443
+talk S 10 10000 in 0.403 ood 0.330 joint 0.437
+talk S 11 10000 in 0.399 ood 0.320 joint 0.434
+talk S 8 20000 in 0.431 ood 0.349 joint 0.447
+talk S 9 20000 in 0.431 ood 0.356 joint 0.459
+talk S 10 20000 in 0.429 ood 0.343 joint 0.444
+talk S 11 20000 in 0.420 ood 0.347 joint 0.441
+talk S 8 30000 in 0.452 ood 0.366 joint 0.457
+talk S 9 30000 in 0.454 ood 0.389 joint 0.472
+talk S 10 30000 in 0.471 ood 0.404 joint 0.476
+talk S 11 30000 in 0.454 ood 0.378 joint 0.455
+talk S 8 40000 in 0.487 ood 0.396 joint 0.514
+talk S 9 40000 in 0.481 ood 0.385 joint 0.505
+talk S 10 40000 in 0.502 ood 0.414 joint 0.509
+talk S 11 40000 in 0.478 ood 0.378 joint 0.489
+talk S 8 50000 in 0.516 ood 0.404 joint 0.531
+talk S 9 50000 in 0.515 ood 0.433 joint 0.543
+talk S 10 50000 in 0.498 ood 0.432 joint 0.514
+talk S 11 50000 in 0.505 ood 0.428 joint 0.513
+talk S 8 60000 in 0.519 ood 0.435 joint 0.535
+talk S 9 60000 in 0.518 ood 0.433 joint 0.557
+talk S 10 60000 in 0.510 ood 0.440 joint 0.529
+talk S 11 60000 in 0.531 ood 0.449 joint 0.558
+talk S 8 70000 in 0.539 ood 0.453 joint 0.563
+talk S 9 70000 in 0.533 ood 0.442 joint 0.583
+talk S 10 70000 in 0.522 ood 0.451 joint 0.551
+talk S 11 70000 in 0.544 ood 0.465 joint 0.567
+talk S 8 80000 in 0.545 ood 0.470 joint 0.571
+talk S 9 80000 in 0.538 ood 0.444 joint 0.588
+talk S 10 80000 in 0.536 ood 0.463 joint 0.565
+talk S 11 80000 in 0.558 ood 0.474 joint 0.594
+talk S 8 90000 in 0.558 ood 0.471 joint 0.583
+talk S 9 90000 in 0.545 ood 0.456 joint 0.608
+talk S 10 90000 in 0.541 ood 0.469 joint 0.576
+talk S 11 90000 in 0.569 ood 0.484 joint 0.618
+talk S 8 100000 in 0.561 ood 0.471 joint 0.604
+talk S 9 100000 in 0.555 ood 0.473 joint 0.604
+talk S 10 100000 in 0.558 ood 0.476 joint 0.600
+talk S 11 100000 in 0.587 ood 0.511 joint 0.643
+talk S 8 110000 in 0.573 ood 0.487 joint 0.622
+talk S 9 110000 in 0.570 ood 0.471 joint 0.621
+talk S 10 110000 in 0.567 ood 0.488 joint 0.619
+talk S 11 110000 in 0.600 ood 0.500 joint 0.669
+talk S 8 120000 in 0.585 ood 0.493 joint 0.640
+talk S 9 120000 in 0.573 ood 0.492 joint 0.623
+talk S 10 120000 in 0.571 ood 0.488 joint 0.617
+talk S 11 120000 in 0.612 ood 0.517 joint 0.673
+talk S 8 130000 in 0.583 ood 0.493 joint 0.637
+talk S 9 130000 in 0.577 ood 0.485 joint 0.637
+talk S 10 130000 in 0.579 ood 0.518 joint 0.633
+talk S 11 130000 in 0.622 ood 0.536 joint 0.695
+talk S 8 140000 in 0.589 ood 0.487 joint 0.648
+talk S 9 140000 in 0.585 ood 0.492 joint 0.647
+talk S 10 140000 in 0.589 ood 0.515 joint 0.646
+talk S 11 140000 in 0.626 ood 0.530 joint 0.706
+talk S 8 150000 in 0.593 ood 0.492 joint 0.661
+talk S 9 150000 in 0.590 ood 0.501 joint 0.654
+talk S 10 150000 in 0.613 ood 0.521 joint 0.672
+talk S 11 150000 in 0.623 ood 0.526 joint 0.715
+talk S 8 160000 in 0.612 ood 0.512 joint 0.688
+talk S 9 160000 in 0.587 ood 0.498 joint 0.653
+talk S 10 160000 in 0.610 ood 0.531 joint 0.679
+talk S 11 160000 in 0.633 ood 0.542 joint 0.708
+talk S 8 170000 in 0.623 ood 0.522 joint 0.698
+talk S 9 170000 in 0.596 ood 0.501 joint 0.674
+talk S 10 170000 in 0.615 ood 0.526 joint 0.690
+talk S 11 170000 in 0.633 ood 0.546 joint 0.713
+talk S 8 180000 in 0.625 ood 0.535 joint 0.708
+talk S 9 180000 in 0.599 ood 0.513 joint 0.675
+talk S 10 180000 in 0.626 ood 0.536 joint 0.704
+talk S 11 180000 in 0.637 ood 0.548 joint 0.717
+talk S 8 190000 in 0.635 ood 0.547 joint 0.717
+talk S 9 190000 in 0.585 ood 0.513 joint 0.676
+talk S 10 190000 in 0.618 ood 0.539 joint 0.694
+talk S 11 190000 in 0.635 ood 0.539 joint 0.713
+talk S 8 200000 in 0.626 ood 0.544 joint 0.712
+talk S 9 200000 in 0.601 ood 0.514 joint 0.689
+talk S 10 200000 in 0.625 ood 0.539 joint 0.692
+talk S 11 200000 in 0.633 ood 0.542 joint 0.714
+talk S 8 210000 in 0.626 ood 0.548 joint 0.700
+talk S 9 210000 in 0.600 ood 0.519 joint 0.686
+talk S 10 210000 in 0.618 ood 0.542 joint 0.699
+talk S 11 210000 in 0.632 ood 0.555 joint 0.722
+talk S 8 220000 in 0.638 ood 0.548 joint 0.711
+talk S 9 220000 in 0.608 ood 0.520 joint 0.677
+talk S 10 220000 in 0.618 ood 0.540 joint 0.696
+talk S 11 220000 in 0.640 ood 0.547 joint 0.720
+talk S 8 230000 in 0.637 ood 0.555 joint 0.720
+talk S 9 230000 in 0.620 ood 0.519 joint 0.693
+talk S 10 230000 in 0.622 ood 0.540 joint 0.705
+talk S 11 230000 in 0.648 ood 0.556 joint 0.726
+talk S 8 240000 in 0.637 ood 0.549 joint 0.710
+talk S 9 240000 in 0.609 ood 0.522 joint 0.696
+talk S 10 240000 in 0.629 ood 0.541 joint 0.709
+talk S 11 240000 in 0.648 ood 0.560 joint 0.727
+talk S 8 250000 in 0.638 ood 0.548 joint 0.717
+talk S 9 250000 in 0.622 ood 0.523 joint 0.707
+talk S 10 250000 in 0.626 ood 0.546 joint 0.699
+talk S 11 250000 in 0.655 ood 0.551 joint 0.740
+talk S 8 260000 in 0.646 ood 0.558 joint 0.717
+talk S 9 260000 in 0.633 ood 0.537 joint 0.718
+talk S 10 260000 in 0.642 ood 0.540 joint 0.716
+talk S 11 260000 in 0.651 ood 0.568 joint 0.736
+talk S 8 270000 in 0.641 ood 0.557 joint 0.720
+talk S 9 270000 in 0.621 ood 0.531 joint 0.713
+talk S 10 270000 in 0.623 ood 0.544 joint 0.691
+talk S 11 270000 in 0.651 ood 0.568 joint 0.734
+talk S 8 280000 in 0.633 ood 0.557 joint 0.718
+talk S 9 280000 in 0.631 ood 0.536 joint 0.719
+talk S 10 280000 in 0.626 ood 0.543 joint 0.699
+talk S 11 280000 in 0.661 ood 0.556 joint 0.744
+talk S 8 290000 in 0.649 ood 0.552 joint 0.734
+talk S 9 290000 in 0.625 ood 0.528 joint 0.714
+talk S 10 290000 in 0.629 ood 0.558 joint 0.699
+talk S 11 290000 in 0.659 ood 0.573 joint 0.733
+talk S 8 300000 in 0.645 ood 0.565 joint 0.728 loss 0.367
+talk S 9 300000 in 0.627 ood 0.528 joint 0.711 loss 0.366
+talk S 11 300000 in 0.660 ood 0.570 joint 0.741 loss 0.374
+talk S 10 300000 in 0.637 ood 0.547 joint 0.711 loss 0.356

@@ -1,0 +1,2 @@
+ключи сводки 4 без новых = сводка 3 (код cd353daf): да
+новые ключи есть: {'power_b3': True, 'decision_b2': True, 'decision_b3': True}

@@ -1,0 +1,3 @@
+ревизия 4884e6927e46888889cc3bb05497cd2629b68a15
+Model name:                              AMD EPYC 7763 64-Core Processor
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)

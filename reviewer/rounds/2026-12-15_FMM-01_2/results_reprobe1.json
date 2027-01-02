@@ -1,0 +1,59 @@
+{
+ "F04": [],
+ "F05": [],
+ "F06": [
+  "/runs/iso L7 steps 8/out"
+ ],
+ "F07": [
+  "/runs/iso L10 w0/out",
+  "/runs/iso L10 w1/out",
+  "/runs/iso L7 steps 23/out",
+  "/runs/iso L7 steps 8/out"
+ ],
+ "F10": [
+  "/runs/plus fails 112/out"
+ ],
+ "F11": [
+  "/runs/plus cascade 223/out"
+ ],
+ "F16": [
+  "/runs/time flip/over"
+ ],
+ "K03": [
+  "/runs/pool zero2/out",
+  "/runs/pool zero2/rc"
+ ],
+ "K13": [],
+ "K18": [],
+ "K35": [
+  "/runs/pool cascade/out",
+  "/runs/pool cascade/rc"
+ ],
+ "K36": [
+  "/runs/time pool 555/over"
+ ],
+ "K37": [
+  "/runs/time pool iso/best",
+  "/runs/time pool iso/has_S",
+  "/runs/time pool iso/rc"
+ ],
+ "K38": [
+  "/runs/pool hi223 31/out",
+  "/runs/pool hi223 31/rc",
+  "/runs/pool hi223 33/out",
+  "/runs/pool hi223 33/rc"
+ ],
+ "K43": [],
+ "P07": [
+  "/runs/time pool/best",
+  "/runs/time pool/over",
+  "/runs/time pool 555/over",
+  "/runs/time pool iso/over"
+ ],
+ "P10": [
+  "/runs/pool cascade/out",
+  "/runs/pool hi223 31/out",
+  "/runs/pool hi223 33/out",
+  "/runs/pool zero2/out"
+ ]
+}

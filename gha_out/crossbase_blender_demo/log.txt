@@ -1,0 +1,26 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Blender 5.0.1
+кадров: 96
+Blender 5.0.1
+
+Blender quit
+рендер: 224 с
+total 196
+drwxr-xr-x   2 runner runner  4096 Dec 14 05:19 .
+drwxr-xr-x 937 runner runner 53248 Dec 14 05:15 ..
+-rw-r--r--   1 runner runner  4329 Dec 14 05:19 blender_tail.log
+-rw-r--r--   1 runner runner 23962 Dec 14 05:19 kadr_72.jpg
+-rw-r--r--   1 runner runner   388 Dec 14 05:19 log.txt
+-rw-r--r--   1 runner runner 98354 Dec 14 05:19 noy_demo.mp4

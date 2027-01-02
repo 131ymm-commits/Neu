@@ -1,0 +1,1115 @@
+{
+ "extra": [
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_3/test_reg32_r3.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_3/test_reg32_read_r3.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_3/test_make_pilot_r3.py"
+ ],
+ "orig": {
+  "r1_pilot": [
+   true,
+   [],
+   9.6
+  ],
+  "r2_pilot": [
+   true,
+   [],
+   10.0
+  ],
+  "r3_pilot": [
+   true,
+   [],
+   0.8
+  ],
+  "author_reg32": [
+   true,
+   [],
+   4.9
+  ],
+  "r2_reg32": [
+   true,
+   [],
+   3.9
+  ],
+  "r1_reg32": [
+   true,
+   [],
+   12.3
+  ],
+  "r3_reg32": [
+   true,
+   [],
+   3.7
+  ],
+  "author_read": [
+   true,
+   [],
+   1.0
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.6
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.3
+  ],
+  "r2_read": [
+   true,
+   [],
+   0.4
+  ],
+  "r3_read": [
+   true,
+   [],
+   3.4
+  ]
+ },
+ "mutants": {
+  "E11": {
+   "note": "флаг только при THINK > 0",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.6
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     4.2
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     13.3
+    ],
+    "r3_reg32": [
+     true,
+     [],
+     4.0
+    ]
+   }
+  },
+  "E15": {
+   "note": "кривая endmark без флага",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.1
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     4.5
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     14.5
+    ],
+    "r3_reg32": [
+     false,
+     [
+      "✗ 2 вход каждой ветви во всех прямых проходах — формы README §3 (обучение, кривая, итог, уверенность, пробники, головы): ветвей с нарушением — 0; нарушения: {'endmark': [((5, 1000, 20), 'float32', 1.0), ((7, 1000, 20), 'float32', 1.0)]}",
+      "✗ 2б в том числе endmark: флаг 0,32 у последней цифры при обучении и во всех мерах (не 0, не 0,64)",
+      "✗ 3 последняя точка кривой (шаг 40) = итог на длинах 5, 7, 10 у всех 12 ветвей (сеть после неё не меняется; мерные наборы те же)"
+     ],
+     3.3
+    ]
+   }
+  },
+  "E16": {
+   "note": "кривая thinkpre без пустого шага",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     6.0
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     4.8
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     14.7
+    ],
+    "r3_reg32": [
+     false,
+     [
+      "✗ 2 вход каждой ветви во всех прямых проходах — формы README §3 (обучение, кривая, итог, уверенность, пробники, головы): ветвей с нарушением — 0; нарушения: {'thinkpre': [((5, 1000, 20), 'float32', 1.0), ((7, 1000, 20), 'float32', 1.0)]}",
+      "✗ 2в в том числе think и thinkpre: пустой шаг после (до) числа при обучении и во всех мерах, кривая тоже",
+      "✗ 3 последняя точка кривой (шаг 40) = итог на длинах 5, 7, 10 у всех 12 ветвей (сеть после неё не меняется; мерные наборы те же)"
+     ],
+     3.7
+    ]
+   }
+  },
+  "E20": {
+   "note": "обучение с флагом 0,64, меры — с 0,32",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.8
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     4.5
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     13.2
+    ],
+    "r3_reg32": [
+     false,
+     [
+      "✗ 2 вход каждой ветви во всех прямых проходах — формы README §3 (обучение, кривая, итог, уверенность, пробники, головы): ветвей с нарушением — 0; нарушения: {'endmark': [((2, 32, 20), 'float32', 1.6399998664855957), ((2, 32, 20), 'float32', 1.6399998664855957)]}",
+      "✗ 2б в том числе endmark: флаг 0,32 у последней цифры при обучении и во всех мерах (не 0, не 0,64)"
+     ],
+     3.8
+    ]
+   }
+  },
+  "E23": {
+   "note": "головы с флагом не отвергаются (вне плана)",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.5
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     4.2
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     12.0
+    ],
+    "r3_reg32": [
+     true,
+     [],
+     4.2
+    ]
+   }
+  },
+  "R04": {
+   "note": "знаковый p ≤ 0,02 (при n ≤ 10 эквивалентен?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.4
+    ]
+   }
+  },
+  "R14": {
+   "note": "опора endmark — base (другая машина)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 1 строка 1: каждая из 9 добавок, ускорившая свою опору (базу своего задания, README §3), — в «ускоряют», её задание — в тест",
+      "✗ 1б добавка не «ускоряет», если раньше она лишь чужой базы или другой ветви своего задания, а своей опоры — нет"
+     ],
+     3.0
+    ]
+   }
+  },
+  "R15": {
+   "note": "опора think — thinkpre",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 1 строка 1: каждая из 9 добавок, ускорившая свою опору (базу своего задания, README §3), — в «ускоряют», её задание — в тест",
+      "✗ 1б добавка не «ускоряет», если раньше она лишь чужой базы или другой ветви своего задания, а своей опоры — нет",
+      "✗ 7 через summary: строка 1 (base решает 5), «ускоряют» [think], задания [B], обрыв [regb1], строка 11 [base2, base3]",
+      "✗ 7б печать строки таблицы несёт «ускоряют» (think), обрыв (regb1) и строку 11 (base2, base3), а не пустые списки и не «нет»"
+     ],
+     3.1
+    ]
+   }
+  },
+  "R16": {
+   "note": "regb1 без опоры (не проверяется на ускорение)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 1 строка 1: каждая из 9 добавок, ускорившая свою опору (базу своего задания, README §3), — в «ускоряют», её задание — в тест"
+     ],
+     2.9
+    ]
+   }
+  },
+  "R17": {
+   "note": "опора reg1 — base (другая машина)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 1 строка 1: каждая из 9 добавок, ускорившая свою опору (базу своего задания, README §3), — в «ускоряют», её задание — в тест",
+      "✗ 1б добавка не «ускоряет», если раньше она лишь чужой базы или другой ветви своего задания, а своей опоры — нет"
+     ],
+     3.5
+    ]
+   }
+  },
+  "R18": {
+   "note": "задание B без endmark",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 1 строка 1: каждая из 9 добавок, ускорившая свою опору (базу своего задания, README §3), — в «ускоряют», её задание — в тест"
+     ],
+     2.9
+    ]
+   }
+  },
+  "R26": {
+   "note": "строгое < (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.4
+    ]
+   }
+  },
+  "R28": {
+   "note": "без стража n > 0 (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.4
+    ]
+   }
+  },
+  "R38": {
+   "note": "сиды опоры — по списку X (эквивалент в плане?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.1
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.5
+    ]
+   }
+  },
+  "R40": {
+   "note": "раньше или позже — всё равно",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 1б добавка не «ускоряет», если раньше она лишь чужой базы или другой ветви своего задания, а своей опоры — нет",
+      "✗ 2 «ускоряет»: X дошла до 0,9 позже опоры на 2 и на 8 точек у всех 10 сидов — нет; в строке 1 все добавки позже своих опор — «ускоряют» пусто, заданий нет"
+     ],
+     3.0
+    ]
+   }
+  },
+  "R42": {
+   "note": "строка 11: без «М2 выше 0»",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 3 строка 11: интервал М2 base2 − base (base3 − base) целиком выше 0 — да; ниже 0 — да; нижняя граница ровно 0 — нет"
+     ],
+     3.0
+    ]
+   }
+  },
+  "R45": {
+   "note": "строка 1 без base",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 1 строка 1: каждая из 9 добавок, ускорившая свою опору (базу своего задания, README §3), — в «ускоряют», её задание — в тест",
+      "✗ 6б строка 1 — когда решает base, base2 или base3 (каждая по отдельности, через summary): строки [1]; при 4 решённых — не [1]",
+      "✗ 7 через summary: строка 1 (base решает 5), «ускоряют» [think], задания [B], обрыв [regb1], строка 11 [base2, base3]",
+      "✗ 7б печать строки таблицы несёт «ускоряют» (think), обрыв (regb1) и строку 11 (base2, base3), а не пустые списки и не «нет»"
+     ],
+     2.6
+    ]
+   }
+  },
+  "R49": {
+   "note": "задания строки 1 без сортировки",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.7
+    ]
+   }
+  },
+  "R53": {
+   "note": "строка 3 только без c (буква README)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r3_read": [
+     true,
+     [],
+     2.5
+    ]
+   }
+  },
+  "R58": {
+   "note": "расходятся — только в одну сторону",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 4 λ: интервалы reg − regshuf (ниже 0) и reg1 − regshuf1 (выше 0) по разные стороны — обе λ, задания A и C"
+     ],
+     2.5
+    ]
+   }
+  },
+  "R61": {
+   "note": "М1 выбора λ без вычета «только опора»",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 4б λ по М1 «только первый минус только второй»: reg − base 4:2 (2) против reg1 − base3 3:0 (3) — λ 1; 3:0 (3) против 5:2 (3) — ничья, по точке М2 (0 против 0,05) — λ 1"
+     ],
+     2.9
+    ]
+   }
+  },
+  "R68": {
+   "note": "строка 5 без think − thinkpre",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 5 строка 5 — только при всех трёх разностях think; think − base2 и think − endmark без think − thinkpre — 5н (задание B)"
+     ],
+     3.5
+    ]
+   }
+  },
+  "R81": {
+   "note": "таблица без проверки пар (эквивалент в плане?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     true,
+     [],
+     2.9
+    ]
+   }
+  },
+  "R82": {
+   "note": "--mseed съедает хвост (эквивалент в плане: флаг последний)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.1
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r3_read": [
+     true,
+     [],
+     2.6
+    ]
+   }
+  },
+  "R84": {
+   "note": "печать: строка 11 всегда «нет»",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 7б печать строки таблицы несёт «ускоряют» (think), обрыв (regb1) и строку 11 (base2, base3), а не пустые списки и не «нет»"
+     ],
+     2.5
+    ]
+   }
+  },
+  "R85": {
+   "note": "печать: «ускоряют» всегда пусто",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.1
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 7б печать строки таблицы несёт «ускоряют» (think), обрыв (regb1) и строку 11 (base2, base3), а не пустые списки и не «нет»"
+     ],
+     3.3
+    ]
+   }
+  },
+  "R86": {
+   "note": "печать: обрыв всегда пусто",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 7б печать строки таблицы несёт «ускоряют» (think), обрыв (regb1) и строку 11 (base2, base3), а не пустые списки и не «нет»"
+     ],
+     2.7
+    ]
+   }
+  },
+  "R87": {
+   "note": "base3 никогда не «решает» (строка 1); первая версия падала NameError — переписана",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r3_read": [
+     false,
+     [
+      "✗ 6 «решает» (М1 ≥ 5 из 10) — у каждой из 12 ветвей: 5 решённых сидов — да, 4 — нет",
+      "✗ 6б строка 1 — когда решает base, base2 или base3 (каждая по отдельности, через summary): строки [1]; при 4 решённых — не [1]"
+     ],
+     3.4
+    ]
+   }
+  },
+  "G08": {
+   "note": "сводка: --mseed литералом (эквивалент в плане?)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     12.6
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     13.7
+    ],
+    "r3_pilot": [
+     true,
+     [],
+     0.8
+    ]
+   }
+  },
+  "G11": {
+   "note": "main: зерно по умолчанию 3250 (CLI всегда передаёт — эквивалент?)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     14.9
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     11.9
+    ],
+    "r3_pilot": [
+     true,
+     [],
+     0.8
+    ]
+   }
+  },
+  "G13": {
+   "note": "сводка: падение не валит задание",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": true,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     14.6
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     11.5
+    ],
+    "r3_pilot": [
+     false,
+     [
+      "✗ 1 сама сводка упала (код 1; например, зерно мер жизней не то, что в плане) — задание сводки падает (код не 0), а не отчитывается кодом 0"
+     ],
+     0.8
+    ]
+   }
+  },
+  "G14": {
+   "note": "замок: файл дважды (эквивалент?)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     14.4
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     11.8
+    ],
+    "r3_pilot": [
+     true,
+     [],
+     0.8
+    ]
+   }
+  }
+ }
+}

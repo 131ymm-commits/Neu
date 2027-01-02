@@ -1,0 +1,707 @@
+{
+ "round": "SCHOOL р1",
+ "commit": "e044474b",
+ "total": 163,
+ "by_file": {
+  "kid/noah.py": 82,
+  "kid/subjects.py": 29,
+  "kid/school_read.py": 52
+ },
+ "author_test": {
+  "killed": 90,
+  "alive": 73,
+  "alive_by_file": {
+   "kid/noah.py": 39,
+   "kid/subjects.py": 2,
+   "kid/school_read.py": 32
+  }
+ },
+ "alive_on_author_classes": {
+  "probe": 50,
+  "code": 12,
+  "equiv": 11
+ },
+ "behavior_changing": 62,
+ "my_patch": {
+  "killed_of_alive": 63,
+  "alive": [
+   "N31",
+   "N38",
+   "N50",
+   "N52",
+   "L06",
+   "L31",
+   "L36",
+   "S05",
+   "S20",
+   "R16"
+  ],
+  "behavior_changing_alive": [],
+  "base": "всё прошло (v4, 2 мин 27 с)"
+ },
+ "phone_js_truth_mutants": {
+  "JM1": true,
+  "JM2": true,
+  "JM3": true,
+  "JM4": true
+ },
+ "rows": [
+  {
+   "id": "N01",
+   "file": "kid/noah.py",
+   "what": "предметов не больше одного",
+   "class": "меняет (зонд)",
+   "why": "зонд: P2,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N02",
+   "file": "kid/noah.py",
+   "what": "задачи только предмета 1 при любом SUBJ",
+   "class": "меняет (зонд)",
+   "why": "зонд: P2,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N06",
+   "file": "kid/noah.py",
+   "what": "рост на ступени F принят",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "недопустимый NOAH_GROWS (ступень F) принят молча — отказ F",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N07",
+   "file": "kid/noah.py",
+   "what": "рост на ступени 28 принят",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "недопустимый NOAH_GROWS (ступень 28) принят молча — отказ F",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N08",
+   "file": "kid/noah.py",
+   "what": "доза 0 принята",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "доза 0 принята — отказ F",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N16",
+   "file": "kid/noah.py",
+   "what": "порядок ключей (порядок суммы нормы градиента)",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P4",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N20",
+   "file": "kid/noah.py",
+   "what": "масштаб входов новых 49^-1/2 (как a_grow)",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N21",
+   "file": "kid/noah.py",
+   "what": "масштаб рекуррентных входов (2H)^-1/2",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N26",
+   "file": "kid/noah.py",
+   "what": "Adam t сброшен (как a_grow)",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N31",
+   "file": "kid/noah.py",
+   "what": "зонд роста на длине 3",
+   "class": "эквивалент",
+   "why": "зонд max|ΔP| на длине 3 — на верном коде 0, как и на 7",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck_v4.jsonl"
+  },
+  {
+   "id": "N32",
+   "file": "kid/noah.py",
+   "what": "зерно роста малыша",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N33",
+   "file": "kid/noah.py",
+   "what": "порядок зерна",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N36",
+   "file": "kid/noah.py",
+   "what": "тень: новые = 0",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N37",
+   "file": "kid/noah.py",
+   "what": "тень: новые = входы старых",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N38",
+   "file": "kid/noah.py",
+   "what": "maxdP — среднее",
+   "class": "эквивалент",
+   "why": "max|ΔP| — среднее; на верном коде 0",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck_v4.jsonl"
+  },
+  {
+   "id": "N39",
+   "file": "kid/noah.py",
+   "what": "meta H не обновлён",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N40",
+   "file": "kid/noah.py",
+   "what": "запись роста затирает прежние",
+   "class": "меняет (зонд)",
+   "why": "зонд: P2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N41",
+   "file": "kid/noah.py",
+   "what": "доза в записи — константа",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "запись k при k≠30 — проверка D (k 20)",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "N50",
+   "file": "kid/noah.py",
+   "what": "замок предметов ослаблен",
+   "class": "эквивалент",
+   "why": "отказ остаётся: ValueError при входах состояния больше IN",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck_v4.jsonl"
+  },
+  {
+   "id": "N52",
+   "file": "kid/noah.py",
+   "what": "нет защиты от второго роста",
+   "class": "эквивалент",
+   "why": "в ступень входят раз за жизнь; запись роста идёт с состоянием при откате",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck_v4.jsonl"
+  },
+  {
+   "id": "N54",
+   "file": "kid/noah.py",
+   "what": "доза — константа 30",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "доза при k≠30 — проверка D (k 20)",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L06",
+   "file": "kid/noah.py",
+   "what": "настроение ≥ 0",
+   "class": "эквивалент",
+   "why": "настроение ровно 0 — событие меры ноль",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck_v4.jsonl"
+  },
+  {
+   "id": "L08",
+   "file": "kid/noah.py",
+   "what": "приоритет памяти",
+   "class": "меняет (зонд)",
+   "why": "зонд: P3",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck_v3.jsonl"
+  },
+  {
+   "id": "L10",
+   "file": "kid/noah.py",
+   "what": "отбор памяти при равенстве",
+   "class": "меняет (зонд)",
+   "why": "зонд: P4",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck_v3.jsonl"
+  },
+  {
+   "id": "L11",
+   "file": "kid/noah.py",
+   "what": "порядок памяти не сохраняется",
+   "class": "меняет (зонд)",
+   "why": "зонд: P4",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck_v3.jsonl"
+  },
+  {
+   "id": "L19",
+   "file": "kid/noah.py",
+   "what": "тень раз в 20 дней",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "тень на днях %10, но не %20 — проверка G (день 5630)",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L22",
+   "file": "kid/noah.py",
+   "what": "освоение строго",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "открытие при точности ровно 0,9 — проверка I",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L23",
+   "file": "kid/noah.py",
+   "what": "срок урока 16 дней",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "срок урока 16 дней вместо 15 — проверка I",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L24",
+   "file": "kid/noah.py",
+   "what": "награда учителя",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P3,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L25",
+   "file": "kid/noah.py",
+   "what": "UCB",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P3,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L26",
+   "file": "kid/noah.py",
+   "what": "учитель берёт худшую стратегию",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P3,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L27",
+   "file": "kid/noah.py",
+   "what": "история учителя не пишется",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P3,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L28",
+   "file": "kid/noah.py",
+   "what": "журнал: дни урока",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P3,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L29",
+   "file": "kid/noah.py",
+   "what": "счёт дней урока с 1",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P3,P4,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L30",
+   "file": "kid/noah.py",
+   "what": "рост kid2 при grown",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "рост kid2 на ступени 24 у жизни без grown — проверка G2 (H 360 у kid2, у мутанта роста нет)",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck_v3.jsonl"
+  },
+  {
+   "id": "L31",
+   "file": "kid/noah.py",
+   "what": "промежуточное сохранение",
+   "class": "эквивалент",
+   "why": "промежуточное сохранение; меняется только при падении задания",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck_v4.jsonl"
+  },
+  {
+   "id": "L32",
+   "file": "kid/noah.py",
+   "what": "журнал дня не в out",
+   "class": "меняет (зонд)",
+   "why": "зонд: P1,P2,P3,P7",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L33",
+   "file": "kid/noah.py",
+   "what": "бюджет вдвое меньше",
+   "class": "меняет (зонд)",
+   "why": "зонд: P4",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "L36",
+   "file": "kid/noah.py",
+   "what": "< против <= (непрерывное)",
+   "class": "эквивалент",
+   "why": "<= против < на непрерывном rng.random",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck_v4.jsonl"
+  },
+  {
+   "id": "S05",
+   "file": "kid/subjects.py",
+   "what": "30: только разряды a (эквивалент?)",
+   "class": "эквивалент",
+   "why": "разряды за длиной a дают 0 > цифра b — ложь",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "S20",
+   "file": "kid/subjects.py",
+   "what": "mmcell без mod (эквивалент для следа?)",
+   "class": "эквивалент",
+   "why": "след берёт mod 10 снаружи",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R01",
+   "file": "kid/school_read.py",
+   "what": "прежние — 23",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R02",
+   "file": "kid/school_read.py",
+   "what": "матрицы без «строки на столбец»",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R09",
+   "file": "kid/school_read.py",
+   "what": "зерно ворот = зерно учителя",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R10",
+   "file": "kid/school_read.py",
+   "what": "длины 1–6",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R11",
+   "file": "kid/school_read.py",
+   "what": "длины 3–7",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R12",
+   "file": "kid/school_read.py",
+   "what": "100 на длину 4–7",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R13",
+   "file": "kid/school_read.py",
+   "what": "9 цифр вместо 10",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R14",
+   "file": "kid/school_read.py",
+   "what": "наборы 1–7 и 4–7 перепутаны",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R16",
+   "file": "kid/school_read.py",
+   "what": "minlength (эквивалент?)",
+   "class": "эквивалент",
+   "why": "minlength не меняет max bincount",
+   "mine": "alive",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R17",
+   "file": "kid/school_read.py",
+   "what": "acc17 по argmin",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R18",
+   "file": "kid/school_read.py",
+   "what": "уверенность = min",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R20",
+   "file": "kid/school_read.py",
+   "what": "acc47 знаменатель",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R21",
+   "file": "kid/school_read.py",
+   "what": "угадывание 4–7 по длине 4",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R24",
+   "file": "kid/school_read.py",
+   "what": "группа прежних без задачи 23",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R25",
+   "file": "kid/school_read.py",
+   "what": "группа матриц без 24",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R26",
+   "file": "kid/school_read.py",
+   "what": "без [1][1] — не та",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R27",
+   "file": "kid/school_read.py",
+   "what": "Г3 без текущего урока",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R28",
+   "file": "kid/school_read.py",
+   "what": "Г3 по всем задачам",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R29",
+   "file": "kid/school_read.py",
+   "what": "Г4 против угадывания на 10 цифрах",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R30",
+   "file": "kid/school_read.py",
+   "what": "Г4 без последней задачи",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R34",
+   "file": "kid/school_read.py",
+   "what": "группы — урок −1",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R35",
+   "file": "kid/school_read.py",
+   "what": "ход дня — две точки",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "ход дня по двум точкам на журнале длиннее 2 строк — J0",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R36",
+   "file": "kid/school_read.py",
+   "what": "ход: 1–7 вместо 10 цифр",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R37",
+   "file": "kid/school_read.py",
+   "what": "ход: близнец",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R38",
+   "file": "kid/school_read.py",
+   "what": "Г4 по первому предмету",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_gate_grid",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R40",
+   "file": "kid/school_read.py",
+   "what": "Г2 порог Г1 (эквивалент сейчас)",
+   "class": "эквивалент",
+   "why": "пороги Г1 и Г2 сейчас оба 0,02 — эквивалент при нынешних константах (убит проверкой устройства J0)",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R43",
+   "file": "kid/school_read.py",
+   "what": "Г4 без предмета проходит",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "Г4 без предмета проходит — J0",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R44",
+   "file": "kid/school_read.py",
+   "what": "ход — первый предмет",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R46",
+   "file": "kid/school_read.py",
+   "what": "открытые — только первый",
+   "class": "меняет (строка кода / моя проверка)",
+   "why": "в сводке только первое открытие при нескольких — I",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R47",
+   "file": "kid/school_read.py",
+   "what": "дни — первый",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R48",
+   "file": "kid/school_read.py",
+   "what": "забывание — первый день",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  },
+  {
+   "id": "R50",
+   "file": "kid/school_read.py",
+   "what": "текст ворот наоборот",
+   "class": "меняет (зонд)",
+   "why": "зонд: P5_subj1,P5_subj2",
+   "mine": "killed",
+   "mine_file": "results_r1_selfcheck.jsonl"
+  }
+ ]
+}

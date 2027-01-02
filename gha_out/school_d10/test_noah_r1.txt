@@ -1,0 +1,37 @@
+OK  A. tasks(n) для n = 0…4 — 0, 6, 12, 17, 22 задачи; first_code 29, 35, 41, 46
+OK  B. add_fresh (IN 55, H 180, k 30): новые входы N(0, 55^−½), рекуррентные N(0, 210^−½) из того же потока; якорь = они; t Adam прежний; порядок ключей прежний  [{'Hn': 210, 't': 12345, 'new': True, 'anchor': True, 'order': True}]
+OK  C. grow_more на kid6: зёрна [день, 29, 4558/4559], тень растёт теми же нейронами (старое в тени прежнее), t прежний, H 210 в K и meta; второй рост — запись 29 цела, k 20, H 230  [{'kid': True, 'twin': True, 'ema_new': True, 'ema_old': True, 't': True, 'H': [210, 210, 210, 210], 'g29': [30, True], 'keys': ['29', '35'], 'k35': 20, 'H2': [230, 230]}]
+OK  F. отказ: NOAH_GROWS=35:30 при NOAH_SUBJ=1 (ступень F)  [and k > 0 for s, k in GROWS.items()), "рост — только на входе в предмет школы"
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: рост — только на входе в предмет школы
+]
+OK  F. отказ: NOAH_GROWS=28:30 при NOAH_SUBJ=1 (ступень 28)  [and k > 0 for s, k in GROWS.items()), "рост — только на входе в предмет школы"
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: рост — только на входе в предмет школы
+]
+OK  F. отказ: NOAH_GROWS=29:0 при NOAH_SUBJ=1 (доза 0)  [and k > 0 for s, k in GROWS.items()), "рост — только на входе в предмет школы"
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: рост — только на входе в предмет школы
+]
+OK  J0. ход дня на 24 точках (0, 2, 6, 12, 23; малыш, 10 цифр по 0–23); Г4 — по последнему предмету; без предмета Г4 не проходит; Г2 — со своим порогом  [{'curve': True, 'g4_two': [False, True], 'g4_none': False, 'g2_own_threshold': [True, False]}]
+OK  I. урок открывается при точности ровно 0,9 и на 15-й день (sd 0 после); три открытия за 3 дня — сводка берёт все, дни — первый и последний, забывание — последнего дня  [{'mastery_0.9': 28, 'sd15': [28, 0], 'unlocked': True, 'days': True, 'forg': True, 'grows': True}]
+OK  D. NOAH_GROWS=29:20: H 200 у малыша, близнеца и тени, meta H 200, запись k 20; журнал дня скопирован в out/log.jsonl  [/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp
+  sig = lambda x: 1 / (1 + np.exp(-x))
+]
+OK  J. сводка: все меры по задачам (малыш и близнец, начало и конец), группы и ворота — независимым пересчётом (зерно 16122026, длины и пороги README)  [({'bad': 0, 'first': [], 'gate': True, 'pass': True}, '/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp\n  sig = lambda x: 1 / (1 + np.exp(-x))\n', '/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp\n  sig = lambda x: 1 / (1 + np.exp(-x))\n')]
+OK  J2. текст сводки о воротах совпадает с json
+OK  E. NOAH_SUBJ=2: 41 задача (входы 61), урок 35 «(a+b) mod 7» открыт, рост на 35 (H 210), subj 2  [/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp
+  sig = lambda x: 1 / (1 + np.exp(-x))
+]
+OK  E2. сводка предмета 2: коды предметов, Г4 по предмету 2, ход дня — задачи 35–40  [/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp
+  sig = lambda x: 1 / (1 + np.exp(-x))
+]
+OK  F2. отказ: состояние с предметом 2 при NOAH_SUBJ=0 — текстом замка  [
+    assert meta.get("subj", 0) <= SUBJ, "состояние уже училось большему числу предметов"  # NOAH
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: состояние уже училось большему числу предметов
+]
+OK  G. открытие урока 28 (учитель: n, r, UCB, история, sd) и тень на дне 5630 — noah.py = kid2.py бит в бит  [((True, True, True), '/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp\n  sig = lambda x: 1 / (1 + np.exp(-x))\n/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp\n  sig = lambda x: 1 / (1 + np.exp(-x))\n')]
+OK  G2. вход в ступень 24 без записи grown (рост kid2, H 180 → 360): noah.py = kid2.py бит в бит  [((True, True, True), 360, '/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp\n  sig = lambda x: 1 / (1 + np.exp(-x))\n/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp\n  sig = lambda x: 1 / (1 + np.exp(-x))\n')]
+OK  H. отбор памяти (KID_DAY 320, MEMN 320: 10 записей в сутки, хранится 10: равенство в 1-е сутки, отбор со 2-х) и стоп по бюджету (поддельные часы, 3,5 с → 3 дня) — noah.run = kid2.run бит в бит  [({'a': '/tmp/noah_r1_ddrdd581/h_k', 'b': '/tmp/noah_r1_ddrdd581/h_n', 'c': '/tmp/noah_r1_ddrdd581/h_k2', 'd': '/tmp/noah_r1_ddrdd581/h_n2'}, '/home/runner/work/Neu/Neu/kid/gru.py:4: RuntimeWarning: overflow encountered in exp\n  sig = lambda x: 1 / (1 + np.exp(-x))\n')]
+ИТОГ: всё прошло

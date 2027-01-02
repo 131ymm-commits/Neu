@@ -1,0 +1,34 @@
+#!/bin/bash
+# WEIGHTS-01 (линия ВЕСА-1): законы З1–З6 и прогнозы П1–П6 на учебном дне DAY (PREREG-WEIGHTS-01).
+# Задание делается из этого шаблона заменой ровно двух строк: DAY=… и MODE=… (test — тест, repeat — повтор, день теста + 1).
+# Тест — первый учебный день, чьё задание пущено после коммита регистрации; задание пускается, когда день закончен.
+set -euo pipefail
+DAY=NN
+MODE=test
+OUT=gha_out/weights01_${MODE}_d${DAY}; mkdir -p "$OUT"
+pip install -q numpy==2.5.5 scipy==1.18.1
+{ echo "ревизия $(git rev-parse HEAD)"; lscpu | grep 'Model name'; nproc; python3 -c "import numpy, scipy; print('numpy', numpy.__version__, 'scipy', scipy.__version__)"; } | tee "$OUT/machine.txt"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export KID_CELL=gru KID_LEN=7 KID_ORDER=msb KID_DREAMFRESH=1 KID_EMA=0.999 KID_TASKS=matmul KID_GROW=24
+# замок: код правды и вердикта — как в коммите регистрации
+sha256sum -c experiments/2026-12-16_WEIGHTS-01/locks.sha256 | tee "$OUT/locks.txt"
+for t in test_wdiary test_wsym test_wdiary_r1 test_wdiary_r2 test_wdiary_r3 test_wdiary_r2_reviewer; do
+  python3 kid/$t.py | tee "$OUT/selftest_$t.txt"; grep -q '^ИТОГ: всё прошло' "$OUT/selftest_$t.txt"
+done
+python3 experiments/2026-12-16_WEIGHTS-01/test_verdict.py | tee "$OUT/selftest_verdict.txt"; grep -q '^ИТОГ: всё прошло' "$OUT/selftest_verdict.txt"
+CHAIN="gha_out/kid5_msb_df_grow/state gha_out/kid6_grow/state"
+D2=$(printf '%02d' $((10#$DAY)))
+for i in $(seq 1 $((10#$DAY))); do CHAIN="$CHAIN gha_out/school_d$(printf '%02d' "$i")/state"; done
+for p in $CHAIN; do [ -f "$p/meta.json" ] || { echo "нет $p/meta.json — цепочка неполна"; exit 1; }; done
+NOAH_SUBJ=$(python3 -c "import json, sys; print(max(int(json.load(open(p + '/meta.json')).get('subj', 0) or 0) for p in sys.argv[1:]))" $CHAIN)
+export NOAH_SUBJ
+echo "цепочка: $CHAIN; NOAH_SUBJ=$NOAH_SUBJ" | tee "$OUT/chain.txt"
+s=$(date +%s)
+python3 kid/wdiary.py --json "$OUT/wdiary.json" --probes 2000 --seed 16122028 $CHAIN | tee "$OUT/run.txt"
+echo "время $(( $(date +%s) - s )) с" | tee -a "$OUT/run.txt"
+if [ "$MODE" = test ]; then
+  python3 experiments/2026-12-16_WEIGHTS-01/verdict.py "$OUT/wdiary.json" "gha_out/school_d$D2/state" --out "$OUT/verdict.json" | tee "$OUT/verdict.txt"
+else
+  PREV=$(printf '%02d' $((10#$DAY - 1)))
+  python3 experiments/2026-12-16_WEIGHTS-01/verdict.py "$OUT/wdiary.json" "gha_out/school_d$PREV/state" "gha_out/school_d$D2/state" --out "$OUT/verdict.json" | tee "$OUT/verdict.txt"
+fi

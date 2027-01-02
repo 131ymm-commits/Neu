@@ -1,0 +1,55 @@
+{
+ "extra": [],
+ "orig": {
+  "author_read": [
+   true,
+   [],
+   0.9
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.5
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.3
+  ],
+  "r2_read": [
+   true,
+   [],
+   0.3
+  ]
+ },
+ "mutants": {
+  "R87": {
+   "note": "base3 никогда не «решает» (строка 1); первая версия падала NameError — переписана",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  }
+ }
+}

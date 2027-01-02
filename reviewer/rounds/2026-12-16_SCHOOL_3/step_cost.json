@@ -1,0 +1,52 @@
+{
+ "subj1_H210": {
+  "IN": 55,
+  "H": 210,
+  "grads_ms": 4.577,
+  "fwd300_ms": 11.371,
+  "ratio_grads": 1.0,
+  "ratio_fwd": 1.0,
+  "min_450_intel_est": 141.5,
+  "min_450_amd_est": 117.9
+ },
+ "subj2_noGrow_H210": {
+  "IN": 61,
+  "H": 210,
+  "grads_ms": 4.665,
+  "fwd300_ms": 11.042,
+  "ratio_grads": 1.019,
+  "ratio_fwd": 0.971,
+  "min_450_intel_est": 144.2,
+  "min_450_amd_est": 120.1
+ },
+ "subj2_grow30_H240": {
+  "IN": 61,
+  "H": 240,
+  "grads_ms": 5.097,
+  "fwd300_ms": 13.902,
+  "ratio_grads": 1.114,
+  "ratio_fwd": 1.223,
+  "min_450_intel_est": 157.6,
+  "min_450_amd_est": 131.3
+ },
+ "subj3_grow30_H270": {
+  "IN": 66,
+  "H": 270,
+  "grads_ms": 7.555,
+  "fwd300_ms": 18.448,
+  "ratio_grads": 1.651,
+  "ratio_fwd": 1.622,
+  "min_450_intel_est": 233.6,
+  "min_450_amd_est": 194.6
+ },
+ "subj4_grow30_H300": {
+  "IN": 71,
+  "H": 300,
+  "grads_ms": 8.017,
+  "fwd300_ms": 19.711,
+  "ratio_grads": 1.752,
+  "ratio_fwd": 1.733,
+  "min_450_intel_est": 247.9,
+  "min_450_amd_est": 206.5
+ }
+}

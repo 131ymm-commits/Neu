@@ -1,0 +1,13 @@
+--- a/docs/school/jobs/school_day.sh	2026-12-16 13:50:31.880281466 +0000
++++ b/docs/school/jobs/school_day.sh	2026-12-16 13:50:31.924690693 +0000
+@@ -34,7 +34,9 @@
+   tail -1 "$f"
+ done
+ export NOAH_SUBJ=__SUBJ__ NOAH_GROWS=__GROWS__ NOAH_FINAL=subject
+-mkdir -p "$ST"; cp "$PREV/state.npz" "$PREV/meta.json" "$ST/"
++# SCHOOL р3: повтор дня под тем же именем (после коммита частичного вывода) — без следов прошлого прогона: noah.py дописывает $ST/log.jsonl,
++# gzip не перезаписывает log.jsonl.gz
++rm -rf "$ST" "$OUT/log.jsonl" "$OUT/log.jsonl.gz"; mkdir -p "$ST"; cp "$PREV/state.npz" "$PREV/meta.json" "$ST/"
+ date -u +"жизнь с %H:%M:%S UTC"
+ (cd kid && python3 noah.py 450 "../$OUT" "../$ST" $((__MIN__*60)))
+ n=$(wc -l < "$OUT/log.jsonl"); { if [ "$n" -eq 450 ]; then echo "дней жизни $n из 450: полный учебный день"; else echo "дней жизни $n из 450: стоп по часам (предохранитель __MIN__ минут)"; fi; } | tee "$OUT/days.txt"

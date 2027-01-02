@@ -1,0 +1,72 @@
+{
+ "orig": {
+  "J_ok": true,
+  "J_retry_other_name_runs": true,
+  "J_edit_seed_stops": true,
+  "J_edit_procs_stops": true,
+  "J_edit_check_stops": true,
+  "J_gen_changed_stops": true,
+  "J_r4_changed_stops": true,
+  "J_read_changed_stops": true,
+  "J_prereg_changed_stops": true,
+  "J_excl_changed_stops": true,
+  "J_committed_change_stops": true,
+  "jobs_all_ok": true,
+  "S_ok": true,
+  "S_ok_counts": true,
+  "S_seed_cause_stops": true,
+  "S_seed_last_stops": true,
+  "S_part_stops": true,
+  "S_scale_stops": true,
+  "S_lock_reg_stops": true,
+  "S_lock_missing_stops": true,
+  "S_lock_changed_stops": true,
+  "S_lock_differs_stops": true,
+  "S_sum_edit_stops": true,
+  "S_raw_changed_stops": true,
+  "S_testraw_changed_stops": true,
+  "S_missing_then_bad_stops": true,
+  "S_r4_fail_stops": true,
+  "S_not_applied_no_verdict": true,
+  "S_retry_after_lock_sum_runs": false
+ },
+ "mutants": {
+  "JW1": {
+   "kind": "строка самопроверки задания стирает замок (tee без -a)",
+   "gen_broken": false,
+   "behavior_changed": true,
+   "diff": [
+    "S_not_applied_no_verdict",
+    "S_ok"
+   ],
+   "stand_rc": 1
+  },
+  "JW2": {
+   "kind": "печать вердикта по пустому списку провалов, а не по «применены»",
+   "gen_broken": false,
+   "behavior_changed": true,
+   "diff": [
+    "S_not_applied_no_verdict"
+   ],
+   "stand_rc": 1
+  },
+  "JW3": {
+   "kind": "сводка без pipefail: выход сверки json/замков теряется в tee",
+   "gen_broken": false,
+   "behavior_changed": true,
+   "diff": [
+    "S_lock_changed_stops",
+    "S_lock_differs_stops",
+    "S_lock_missing_stops",
+    "S_lock_reg_stops",
+    "S_missing_then_bad_stops",
+    "S_part_stops",
+    "S_retry_after_lock_sum_runs",
+    "S_scale_stops",
+    "S_seed_cause_stops",
+    "S_seed_last_stops"
+   ],
+   "stand_rc": 1
+  }
+ }
+}

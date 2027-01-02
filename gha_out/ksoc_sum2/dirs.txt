@@ -1,0 +1,1 @@
+папки: gha_out/ksoc_talk10 gha_out/ksoc_clone10 gha_out/ksoc_talk2 gha_out/ksoc_cut10 gha_out/ksoc_shuffle10 gha_out/ksoc_solo gha_out/ksoc_cutq10 gha_out/ksoc_cut10_mi gha_out/ksoc_shuffle10_mi
