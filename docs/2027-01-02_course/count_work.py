@@ -15,7 +15,7 @@ import subprocess
 import sys
 
 LINES = [
-    ('обучение трансформеров', r'^(AUTO-|FED-|CORE-|NSFLOW|MIX-|FOURIER|MATHW|PYTHIA|equiv_auto)'),
+    ('обучение трансформеров', r'^(AUTO-|FED-|PYTHIA|equiv_auto)'),
     ('оценщик под отбором', r'^(EVO-|EVAL-|SCORE-|SELECT-|PRECOND-|TESTER-|TRUST-|OCCOR|OCGEO|OCMIX|OCINT|OCPOST|'
      r'OCREP|OCSHIFT|OCFEAT|OCSHUF|CVO-|DEFER-|CHILD-|KAGGLE-|SMUGGLE-|PERSUADE-|CALIB-|OBSERVER|INV-)'),
     ('согласие голов', r'^(OCDIV|PLATON|SPECTRUM|DIV-|DIVERSE-|PRED-)'),
@@ -24,7 +24,7 @@ LINES = [
     ('Linux и дистилляция', r'^(LINUX-|KERNEL|DISTILL)'),
     ('квант изменения', r'^(ORBIT|KV-)'),
     ('луковица и архив', r'^(ONION|UIA)'),
-    ('Ной-малыш', r'^(KID|SOCIAL|LADDER|REG32|WEIGHTS|MODLAB|SCHOOL)'),
+    ('Ной-малыш', r'^(KID|SOCIAL|LADDER|REG32|WEIGHTS|MODLAB|SCHOOL|CORE-|NSFLOW|MIX-|FOURIER|MATHW)'),  # CORE…MATHW — опыты с малышом, 17–21.12.2026
     ('тензоры и числа', r'^(TENSOR|FMM|NUMERO)'),
 ]
 OTHER = [
@@ -97,7 +97,22 @@ def main():
         rows.append({'line': ln, 'commits': round(sum(w.values()), 1), 'by_month': {m: round(w[m], 1) for m in months},
                      'days': len(days[ln]), 'first': min(days[ln]), 'last': max(days[ln]), 'experiments': len(exps[ln]),
                      'exp_by_month': dict(sorted(collections.Counter(d[:7] for d in exps[ln].values()).items()))})
-    res = {'work_commits': total, 'machine_commits': machine, 'months': months, 'rows': rows, 'unknown': dict(unknown)}
+    # доли среди коммитов, у которых линия определилась (без строки «журналы, инструменты, прочее»)
+    lined = {ln: w for ln, w in work.items() if ln != 'журналы, инструменты, прочее'}
+    share = {}
+    for m in months:
+        al = sum(w[m] for w in lined.values())
+        main_ = lined['оценщик под отбором'][m]
+        sup = lined['согласие голов'][m] + lined['головы вместе'][m]
+        share[m] = {'lined': round(al, 1), 'main': round(main_, 1), 'main_pct': round(100 * main_ / al, 1) if al else None,
+                    'main_and_heads_pct': round(100 * (main_ + sup) / al, 1) if al else None,
+                    'side': round(al - main_ - sup, 1), 'side_pct': round(100 * (al - main_ - sup) / al, 1) if al else None,
+                    'experiments_main': sum(d[:7] == m for d in exps['оценщик под отбором'].values()),
+                    'experiments_all': sum(d[:7] == m for ln in lined for d in exps[ln].values())}
+    al = sum(sum(w.values()) for w in lined.values())
+    side = al - sum(sum(lined[n].values()) for n in ('оценщик под отбором', 'согласие голов', 'головы вместе'))
+    res = {'work_commits': total, 'machine_commits': machine, 'months': months, 'rows': rows, 'unknown': dict(unknown),
+           'share': share, 'lined_total': round(al, 1), 'side_total': round(side, 1), 'side_total_pct': round(100 * side / al, 1)}
     if '--json' in sys.argv:
         with open(sys.argv[sys.argv.index('--json') + 1], 'w', encoding='utf-8') as fh:
             json.dump(res, fh, ensure_ascii=False, indent=1)
@@ -106,6 +121,10 @@ def main():
     for r in rows:
         print('%-32s %8.0f %5d  %s  %s' % (r['line'], r['commits'], r['days'],
               ' '.join('%5.0f' % r['by_month'][m] for m in months), r['exp_by_month']))
+    for m, v in share.items():
+        print('%s: коммитов по линиям %.0f; оценщик %.0f (%s %%); вместе с головами %s %%; стороннее %.0f (%s %%); опытов об оценщике %d из %d' % (
+            m, v['lined'], v['main'], v['main_pct'], v['main_and_heads_pct'], v['side'], v['side_pct'], v['experiments_main'], v['experiments_all']))
+    print('всего по линиям %.0f, стороннего %.0f (%.1f %%)' % (al, side, 100 * side / al))
     if unknown:
         print('не разнесены:', dict(unknown))
 

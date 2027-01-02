@@ -311,6 +311,20 @@ if need(PIL is not None, "нет pilot_numbers.json (python3 %s/make_pilot_numbe
     need([r["generations"] for r in PIL["pilots"]] == [1000, 500, PN["generations"]] and PIL["pilots"][2]["T"] == PN["T"],
          "pilot_numbers.json: бюджеты пилотов не 1000, 500 и бюджет теста или порог третьего не порог теста")
 
+# ---------- пост-хок задание «края» (совет 89, п. K6; если есть): суммы, самопроверка
+ED_DIR = os.path.join(ROOT, "gha_out", "orbit01_edges2")
+ED = None
+if os.path.exists(os.path.join(ED_DIR, "edges.json")):
+    ED = J(ED_DIR, "edges.json")
+    ed_sums = [l.split("  ", 1) for l in rd(ED_DIR, "machine.txt").splitlines() if re.match(r"[0-9a-f]{64}  ", l)]
+    ed_sums = {os.path.basename(x[1]): x[0] for x in ed_sums}
+    need(ed_sums.get("test.json") == sha_file(os.path.join(AN, "test.json")), "задание «края» читало не тот test.json, что лежит в ветке")
+    need(ed_sums.get("posthoc_edges.py") == sha_file(os.path.join(H, "posthoc_edges.py")), "posthoc_edges.py в ветке не тот, которым шло задание «края»")
+    need(ed_sums.get("analyze_orbit.py") == sha_file(os.path.join(H, "analyze_orbit.py")), "analyze_orbit.py в ветке не тот, которым шло задание «края»")
+    need(ED["registered_reproduced"]["mismatches"] == 0 and ED["registered_reproduced"]["compared"] > 0
+         and ED["selfcheck"]["passed"] == ED["selfcheck"]["total"], "самопроверка задания «края» не чистая")
+    need(rd(ED_DIR, "frozen_check.txt").strip().endswith("расхождений 0"), "сверка замороженных файлов в задании «края» не чистая")
+
 # ---------- пост-хок задание «хоть раз» (если есть): шаги, суммы, самопроверка
 PH_DIR = os.path.join(ROOT, "gha_out", "orbit01_posthoc_ever")
 PH, PH_SHA, PH_RUN = None, None, None
@@ -516,7 +530,26 @@ def registry_point(k, arm, pt):
                 subj, numbers_of(k), tost_of(k), n(ALPHA, 5), FAMILY, UNSET_NOTE[:-1] + " (PREREG, строка %d)." % LINE["expect"], tail)}
 
 
+def council_tail(k):
+    """Оговорки совета 89 к записям K1, K2 и K6; числа — из задания «края» и из разбора регистрации."""
+    if ED is None:
+        return ""
+    if k == "K6":
+        e = ED["checks"]["K6"]["T"]
+        flips = [x for x in e["neighbors"] if x["verdict"] != lab["K6"]["label"]]
+        return (" Хрупко: до смены ярлыка — %d прогон из %d (иной исход одного прогона меняет ярлык на «%s» в %d случаях из %d). "
+                "Не читать как «`diag` не зависит от точки орбиты»: у K5 знак тот же, а ярлык «%s». Точность уровня у границы не проверялась." % (
+                    e["fragility"]["runs_to_change"], conf["K6"]["n"], e["fragility"]["verdicts_after"][0], len(flips), len(e["neighbors"]), lab["K5"]["label"]))
+    if k == "K2":
+        return (" За бюджет %d поколений; настройки выбраны в точке 1 на 12 сидах; доля в точке 1 ниже, чем у соседних точек, и причина этого не проверялась. "
+                "K1 и K2 сравнивают с одной и той же точкой 1: их веса не складываются." % GENS)
+    return ""
+
+
 REGS = [registry_point(*p) for p in POINTS]
+for _r in REGS:
+    if _r["claim"] is not None:
+        _r["claim"] += council_tail(_r["check"])
 keep("registry", REGS)
 
 
@@ -951,6 +984,28 @@ if PH is not None:
         "; ".join("`%s` — %d из %d" % (c, PH["conditions"][c]["ever_not_final"], PH["conditions"][c]["n"])
                   for c in ("iso_l0.25", "iso_l1", "iso_l4", "diag_l0.25", "diag_l1", "diag_l4", "tanh_l1", "tanh_flip"))))
     A("")
+if ED is not None:
+    A("**К одному прогону и к способу счёта интервала — пост-хок, после данных** (решение совета 89; задание `orbit01_edges2`, `posthoc_edges.py`; вердиктов не меняет). Края — интервала вердикта, граница — ±%s." % n(MARGIN, 2))
+    A("")
+    A("| проверка | разбор | при T − 50 | при T + 50 | без сида %d | без поправки +0,5 | счётный способ | прогонов до смены ярлыка |" % SD["dropped_seed"])
+    A("|---|---|---|---|---|---|---|---|")
+
+    def edge(r):
+        return "%s…%s, %s" % (sg(r["ci_tost"][0], 4), sg(r["ci_tost"][1], 4), r["verdict"])
+    for k in VERDICT_KS:
+        e = ED["checks"][k]
+        A("| %s | %s | %s | %s | %s | %s | %s | %d → %s |" % (
+            k, edge(e["T"]["registered"]), edge(e["T_minus_50"]["registered"]), edge(e["T_plus_50"]["registered"]), edge(e["without_seed"]["registered"]),
+            edge(e["T"]["wald"]), edge(e["T"]["score"]), e["T"]["fragility"]["runs_to_change"], " или ".join(e["T"]["fragility"]["verdicts_after"])))
+    A("")
+    e = ED["checks"]["K6"]["T"]
+    A("У K6 иной исход одного прогона: " + "; ".join("%d / %d — край %s, %s" % (x["n10"], x["n01"], sg(x["ci_tost"][0], 4), x["verdict"]) for x in e["neighbors"])
+      + ". Граница ±0,149 ярлык K6 %s, граница ±0,148 — %s." % (
+          "не меняет" if e["margin_shift"]["0.149"] == lab["K6"]["label"] else "меняет",
+          "не меняет" if e["margin_shift"]["0.148"] == lab["K6"]["label"] else "меняет"))
+    A("Поправка +0,5 сдвигает середину интервала к нулю, то есть к «эквивалентно» (`analyze_orbit.py`, строки 76–78); без неё нижний край K6 — %s, ярлык %s. Насколько точен уровень у самой границы, не проверялось." % (
+        sg(e["wald"]["ci_tost"][0], 4), "тот же" if e["wald"]["verdict"] == lab["K6"]["label"] else "другой"))
+    A("")
 A("## 5. Описание без вердикта (интервалы 95 %; в реестр как утверждения не идёт)")
 A("**Изотропный поиск по точкам орбиты** (настройки из точки 1):")
 A("")
@@ -990,9 +1045,14 @@ A("**Точка настройки и её соседи у `iso`** (PREREG, ст
     LINE["dip"], share("iso_l1"), share("perm"), share("iso_l0.5"), share("iso_l2"), share("iso_l0.25"),
     sg(sec["S1a"]["diff"], 4), sg(sec["S1a"]["ci95"][0], 4), sg(sec["S1a"]["ci95"][1], 4),
     sg(sec["S1b"]["diff"], 4), sg(sec["S1b"]["ci95"][0], 4), sg(sec["S1b"]["ci95"][1], 4),
-    "не выполнено: оба интервала лежат выше нуля, пункт остаётся в описи" if dip_seen else
+    "не выполнено: оба интервала лежат выше нуля (читать условие через два интервала 95 % решено после данных), пункт остаётся в описи" if dip_seen else
     "по этим двум интервалам не решается: хотя бы один из них содержит ноль или лежит ниже нуля"))
 A("")
+if PH is not None:
+    fell = {c: PH["conditions"][c]["ever_not_final"] for c in DIAG + ISO}
+    A("**Дошли и опустились** (описание, без объяснения; считано по %d записям правды, это оценка снизу): у `diag` прогонов, которые были не ниже T на записанном поколении и закончили ниже, — от %d до %d по пяти точкам, у `iso` — от %d до %d по семи. Мера «по итогу» смешивает достижение порога и удержание на нём." % (
+        len(PH["recorded_generations"]), min(fell[c] for c in DIAG), max(fell[c] for c in DIAG), min(fell[c] for c in ISO), max(fell[c] for c in ISO)))
+    A("")
 diag_rows = [("λ = 1/16", sec["S1d"]), ("λ = 1/4", conf["K6"]), ("λ = 4", conf["K5"]), ("λ = 16", sec["S1c"])]
 diag_neg = [pt for pt, r in diag_rows if r["diff"] < 0]
 diag_excl = [pt for pt, r in diag_rows if r["ci95"][1] < 0 or r["ci95"][0] > 0]
@@ -1074,6 +1134,18 @@ if PH is not None:
     A("- Мера — итог прогона (правда после последнего поколения). По второму чтению её названия («хоть раз был не ниже T на записанном поколении») %s (§4, пост-хок). Регистрация записала итог и назвала основание (строка %d): «%s»; второе чтение — мера по лучшим из записанных весов. Название меры для записей реестра (строка %d) этого различия не несёт: расхождение названия и определения — моя ошибка (ERRORS № 369). Второе чтение считано по %d записям правды (поколения %s), а не по каждому поколению: между записями правда не писалась. Разборы при T − 50, при T + 50 и без сида %d по второму чтению не делались." % (
         ("ярлык другой у: " + ", ".join(ph_changed)) if ph_changed else "ярлыки проверок те же", LINE["final_def"], FINAL_REASON, LINE["measure"], len(PH["recorded_generations"]),
         ", ".join(str(x) for x in PH["recorded_generations"]), SD["dropped_seed"]))
+if PH is not None:   # поколения записей берутся из пост-хок разбора
+    gens, c4, c1, cq = PH["recorded_generations"], cs["iso_l4"]["curve_solved_share"], cs["iso_l1"]["curve_solved_share"], cs["iso_l0.25"]["curve_solved_share"]
+    lead = [g_ for g_, x, y in zip(gens, c4, cq) if x > y]
+    lag = [g_ for g_, x, y in zip(gens, c4, cq) if x < y]
+    gap = [x - y for x, y in zip(c4, c1)]
+    top = max(range(len(gap)), key=lambda i: gap[i])
+    A("- **Бюджет и ярлык K1.** Запас точки 4 перед точкой 1 у `iso` меняется по записям от %s (поколение %d) до %s (поколение %d); %s Ярлык K1 относится к бюджету %d; чувствительность к бюджету не считалась." % (
+        sg(gap[top], 4), gens[top], sg(gap[-1], 4), gens[-1],
+        "точка 4 впереди точки 1/4 в последний раз на поколении %d, а с поколения %d позади неё." % (lead[-1], min(g_ for g_ in lag if g_ > lead[-1]))
+        if lead and [g_ for g_ in lag if g_ > lead[-1]] else "порядок точек 4 и 1/4 по записям не меняется.", GENS))
+A("- Бюджет %d поколений и порог T выбраны по пилотам Б (сиды вне теста) до регистрации, правилами, записанными до этих пилотов." % GENS)
+A("- Мутантов у `outcome_orbit.py` не считали: он читает ярлыки, которые ставит `analyze_orbit.py`. Сдвиг границы проверен у самого ярлыка (§4).")
 A("- Мощность (PREREG, строка %d) считалась для базовых долей %s, эффекта ±%s и независимых исходов пары. В тесте доля в точке 1 — %s у `iso` и %s у `diag`; %s." % (
     LINE["n_rule"], "; ".join(n(b, 2) for b in PIL["power"]["bases"]), n(MARGIN, 2), n(cs["iso_l1"]["solved_share"], 4), n(cs["diag_l1"]["solved_share"], 4),
     "; ".join("у `%s` она %s" % (a, "внутри сетки баз" if min(PIL["power"]["bases"]) <= cs[c]["solved_share"] <= max(PIL["power"]["bases"]) else
