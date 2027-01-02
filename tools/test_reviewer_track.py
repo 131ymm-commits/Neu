@@ -122,6 +122,13 @@ def main():
         write(T, [dict(op='round', experiment='T-9', round=1, stage='регистрация', predictions=2, dir=os.path.join(S, 'r9'), findings=[])])
         rc, o = run(T, '--stage', 'T-9', 'регистрация'); outs.append(o)
         chk('21 расхождение числа предсказаний — код 1', rc == 1 and 'в строке раунда 2, в файле 3' in o)
+        # 21б, 21в. список внутри словаря с пояснениями читается; словарь без списка — ошибка (JUDGE-01, 02.01.2027)
+        for name, body, n, err in (('21б словарь со списком', dict(note='СЕКРЕТ-XYZ', predictions=preds), 3, False), ('21в словарь без списка', dict(note='СЕКРЕТ-XYZ'), 0, True)):
+            json.dump(body, open(os.path.join(S, 'r9', 'predictions.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            write(T, [dict(op='round', experiment='T-9', round=1, stage='регистрация', predictions=3, dir=os.path.join(S, 'r9'), findings=[])])
+            rc, o = run(T); outs.append(o); s = json.loads(o)
+            chk(name, rc == 0 and s['предсказаний'] == n and ('ошибки файлов предсказаний' in s) == err)
+        json.dump(preds, open(os.path.join(S, 'r9', 'predictions.json'), 'w', encoding='utf-8'), ensure_ascii=False)
         # 22–24. исход не 0 и не 1
         for bad in (True, 2, 0.5):
             write(T, rep + [dict(op='outcome', experiment='T-1', round=1, id='П3', outcome=bad)]); rc, o = run(T); outs.append(o)

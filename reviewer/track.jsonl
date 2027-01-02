@@ -420,3 +420,19 @@
 {"op": "verdict", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "J8", "verdict": "верно", "harm": "большой", "note": "Порчи m04, m10 и m18 проверил чтением: мои проверки их не видят. Его проверка лежит рядом с кодом, замок утечки расширен, пересчёт вторым способом дополнен правилом чтения и прогнозами."}
 {"op": "verdict", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "J9", "verdict": "верно", "harm": "средний", "note": "Наклон 1,083 получил сам из четырёх напечатанных чисел. Строка «наклон первого прохода» добавлена, слова о формуле JUDGE-00 исправлены."}
 {"op": "verdict", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "J10", "verdict": "верно", "harm": "малый", "note": "35 задач из 101 и 12 % прибавки — сошлось. В плане: об отборе говорят 66 задач."}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П1", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П2", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П3", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П4", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П5", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П6", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П7", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П8", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П9", "outcome": 0, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П10", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П11", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П12", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П13", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П14", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П15", "outcome": 1, "note": "критерий посчитан по gha_out/judge01_open/open.json"}
+{"op": "outcome", "date": "2027-01-02", "experiment": "JUDGE-01", "round": 1, "id": "П16", "outcome": 0, "note": "критерий посчитан по gha_out/judge01_open/open.json"}

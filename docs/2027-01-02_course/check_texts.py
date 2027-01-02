@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DOC = (ROOT / 'docs/EVALUATOR.md').read_text(encoding='utf-8')
 COURSE = (ROOT / 'docs/2027-01-02_course.md').read_text(encoding='utf-8')
-REFS = {'zc': 'origin/claude/zealous-carson-87we1s', 'pp': 'origin/claude/practical-pasteur-86vf4h',
-        'pa': 'origin/claude/pensive-albattani-hzfvhj', 'nm': 'origin/claude/nice-mayer-hnhuq8'}
+# коммиты, которыми ветки влиты в main 02.01.2027: сами ветки живут дальше, и номера утверждений в них меняются
+REFS = {'zc': '13c1ca57', 'pp': '0145303d', 'pa': 'f087f0c4', 'nm': 'b60988d6'}
 
 
 def norm(s):
@@ -211,8 +211,8 @@ COURSE_PLACES = [
     ('Ракету в Factorio головы запустили', 'file:docs/PROJECT_MAP.md', 'Ракета запущена'),
     ('заявил 112, завод дал 17,8', 'file:docs/PROJECT_MAP.md', 'например, 112 против 17,8'),
     ('Вспомогательные головы помогают', 'claim:C-016', 'в основном неспецифичный'),
-    ('гипотеза C-134 той ветки', 'pp-claim:C-134', 'один мозг, видящий весь вход, лучше всех форм социума при каждом бюджете'),
-    ('гипотеза C-132 там же', 'pp-claim:C-132', 'хуже случайного кандидата'),
+    ('гипотеза C-158; до слияния — C-134 той ветки', 'pp-claim:C-134', 'один мозг, видящий весь вход, лучше всех форм социума при каждом бюджете'),
+    ('гипотеза C-156; до слияния — C-132 там же', 'pp-claim:C-132', 'хуже случайного кандидата'),
     ('23 клетки из 24', 'pa-claim:C-136', '23 клетки блока 1 из 24'),
     ('не точнее, чем в случайные числа', 'nm-claim:C-130', 'не точнее, чем в случайные числа'),
     ('мощность мала', 'nm-claim:C-130', 'Мощность 0,23'),

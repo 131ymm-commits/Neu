@@ -91,6 +91,8 @@ def read_predictions(r):
         preds = json.load(open(path, encoding='utf-8'))
     except ValueError:
         return [], f'{name}: не json'
+    if isinstance(preds, dict):          # список внутри словаря с пояснениями (JUDGE-01, 02.01.2027)
+        preds = preds.get('predictions')
     if not isinstance(preds, list) or not preds:
         return [], f'{name}: не список или пусто'
     ids = []
