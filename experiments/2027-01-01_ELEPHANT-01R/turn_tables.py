@@ -10,7 +10,7 @@ from math import sqrt
 from pathlib import Path
 
 import old  # noqa: F401
-from turn_analyze import NAMES, SHOWN
+from turn_analyze import NAMES, SHOWN, SIDES, checks
 from turn_run import read
 
 WORDS = {"повтор": "группа − одна голова, решено", "без справки": "то же без справки, решено", "справка": "выигрыш со справкой − без неё, точных итогов из 6", "цепочка": "цепочка − группа, решено, среднее двух обёрток"}
@@ -41,6 +41,17 @@ def show(head: str, rows: list[list[str]]) -> None:
     print()
 
 
+def unguarded(found: dict) -> list[list[str]]:
+    """Те же проверки без папок, где защита модели насовсем остановила голову хоть в одной из ветвей, которые проверка сравнивает."""
+    rows = []
+    for name, now in found["проверки"].items():
+        bad = {seed for arm in SIDES[name] for seed, row in found["по папкам"][arm].items() if row["защита"]}
+        if bad:
+            row = checks({arm: {seed: row for seed, row in part.items() if seed not in bad} for arm, part in found["по папкам"].items()}, json.loads((Path(__file__).parent / "plan.json").read_text())["альфа"])[name]
+            rows.append([name, str(len(bad)), *(f"{num(one.get('разность', one.get('среднее')), 2, True)}, {one['итог']}" for one in (now, row))])
+    return rows
+
+
 def main() -> None:
     found = json.loads(Path(sys.argv[1]).read_text())
     between = lambda row, places=2: f"от {num(row['интервал'][0], places, True)} до {num(row['интервал'][1], places, True)}"
@@ -48,6 +59,8 @@ def main() -> None:
           ("**" + row["итог"] + "**" if row["вердикт"] else row["итог"] + " (описание)") + (f"; сама по себе видна: {', '.join(row['видна отдельно']) or 'ни там, ни там'}" if "видна отдельно" in row else "")] for name, row in found["проверки"].items()])
     show("ветвь|решено|доля, 95 %|точных итогов из 6|уверенность|Брайер|Брайер одного числа|пишет, тыс. токенов|друг за другом|цена пакетом, $", [[NAMES[arm], f"{row['решено']} из {row['папок']}", f"{num(row['доля'])} (от {num(share(row['решено'], row['папок'])[0])} до {num(share(row['решено'], row['папок'])[1])})",
           num(row["точных итогов из 6"], 1), num(row["уверенность"]), num(row["Брайер"], 3), num(row["Брайер одного числа из прошлого опыта"], 3), num(row["выход"] / 1000, 0), num(row["путь"] / 1000, 0), num(row["цена"] / 2, 3)] for arm, row in found["ветви"].items()])
+    if rows := unguarded(found):
+        show("проверка|папок с остановкой защитой|как считалось|без этих папок", rows)
     one = found["по папкам"]["one"].values()                                    # архивные числа названы в PREREG, §7
     show("одна голова со справкой|папок|решено|короче 40 тысяч токенов|длиннее 128 тысяч", [["в архиве", "42", "20 (0,48)", "21 (0,50)", "2 (0,05)"], ["сейчас", str(len(one)),
           *(f"{many} ({num(many / len(one))})" for many in (sum(row["y"] for row in one), sum(row["выход"] < 40_000 for row in one), sum(row["выход"] >= 128_000 for row in one)))]])

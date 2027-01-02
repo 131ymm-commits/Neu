@@ -5,7 +5,7 @@
 Миры: заглушка проходит весь опыт на двадцати папках, дальше часть её ответов портится наугад, по-своему в каждой ветви; у части миров не хватает
 папок или второй ступени целиком. Каждый мир считают turn_analyze.py и turn_recheck.py, как в настоящем прогоне.
 Таблицы: случайные «решено» и «точных итогов» без ответов, от 8 до 76 папок; на них сравниваются только правила проверок — p, поправка Холма,
-слова, вердикты. Таблиц тысячи, поэтому среди них есть и стоящие у самого порога.
+интервалы, слова, вердикты, в какой обёртке видна цепочка. Таблиц тысячи, поэтому среди них есть и стоящие у самого порога.
 Потом в первый код вносится по одной порче: второй обязан заметить каждую, на мирах или на таблицах.
 """
 from __future__ import annotations
@@ -47,6 +47,13 @@ SPOILS = {
     "Стьюдент с лишней степенью": ("student(mean / wide, count - 1)", "student(mean / wide, count)"),
     "цена без приведения": ('sum(call["cost"] for call in calls) / share', 'sum(call["cost"] for call in calls)'),
     "другой мерой — та же мера": ('"y" if name == "справка" else "exact"', '"exact" if name == "справка" else "y"'),
+    "интервал пар без добавленных единиц": ("A.paired_ci(better, worse, len(seeds))", "A.paired_ci(better - 1, worse - 1, len(seeds))"),
+    "интервал среднего по нормальному закону": ("mean - high * wide, mean + high * wide", "mean - 1.96 * wide, mean + 1.96 * wide"),
+    "«видна сама по себе» и в обратную сторону": ('row["p"] < alpha and row["разность"] * found["цепочка"]["среднее"] > 0', 'row["p"] < alpha'),
+    "«видна сама по себе» не в той обёртке": ('(("со справкой", "turn", "link"), ("без справки", "bareturn", "barelink"))', '(("без справки", "turn", "link"), ("со справкой", "bareturn", "barelink"))'),
+    "пары ветвей задом наперёд": ("pair(out[b], out[a])", "pair(out[a], out[b])"),
+    "решили все ветви вместо хотя бы одной": ('sum(any(part[seed]["y"]', 'sum(all(part[seed]["y"]'),
+    "Брайер без квадрата": ('st.mean((one["p"] - one["y"]) ** 2 for one in every)', 'st.mean(abs(one["p"] - one["y"]) for one in every)'),
     "судит по первой площадке": ("A.judge(folder, answer)", 'A.judge(folder, answer and answer | {"site": folder["sites"][0]})'),
 }
 
@@ -100,9 +107,7 @@ def tables(first, second, count: int) -> int:
         out = {arm: {seed: {"y": row[arm][0], "exact": row[arm][1]} for seed, row in rows.items() if arm in row} for arm in SIX}
         try:
             one, other = first.checks(out, 0.05), second.four(list(rows.values()), [row for row in rows.values() if len(row) == 6], 0.05)
-            same = one.keys() == other.keys() and all(
-                abs(row.get("разность", row.get("среднее")) - other[name][0]) < 1e-9 and abs(row["p"] - other[name][1]) < 1e-5 and abs(row.get("p по Холму", row["p"]) - other[name][2]) < 1e-5
-                and row["итог"] == other[name][3] and row["вердикт"] == (name == "повтор" or other["повтор"][3] == "да") for name, row in one.items())
+            same = one.keys() == other.keys() and all(second.same(here, there, 1e-5) for name, row in one.items() for _, here, there in second.beside(row, other[name], name == "повтор" or other["повтор"][3] == "да"))
         except Exception:
             same = False
         wrong += not same

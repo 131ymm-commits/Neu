@@ -10,8 +10,9 @@
 Порядок — как в задании: вторая ступень идёт, только если прошёл повтор. Правило то же, что в анализе: на первых 30 мирах каждого вида итог
 сверяется с turn_analyze.checks. Где выигрыш мал, ворота проходит редкий мир, поэтому таких миров больше.
 Деньги: цены папок — из архива ELEPHANT-01 (со справкой) и первой пробы (без неё), по цене пакета; у цепочки со справкой цены нет,
-берётся цена без справки, умноженная на то, во сколько раз справка удорожает группу. Средние цены известны по 42 и 10 папкам, то есть неточно:
-поэтому в каждом мире сперва наугад берётся такой же набор прежних папок, а из него — папки прогона.
+берётся цена без справки, умноженная на то, во сколько раз справка удорожает группу. Два ответа архива, упёршиеся в прежний предел, считаются
+дошедшими до нового, 200 тысяч токенов. Средние цены известны по 42 и 10 папкам, то есть неточно: поэтому в каждом мире сперва наугад берётся
+такой же набор прежних папок, а из него — папки прогона.
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ import numpy as np
 import old
 import elephant_analyze as A
 from turn_analyze import SIX, checks, load, student, table
+from turn_run import MOST
 
 ALPHA = 0.05
 LEFT, SPARE = 44 - 4.6430, 0.36                 # осталось после двух проб; запас на худшую цену последнего тяжёлого вызова
@@ -101,8 +103,10 @@ def old_folders() -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, np.ndar
     sides = lambda rows, arms: np.array([[[rows[arm][seed]["y"], rows[arm][seed]["exact"]] for arm in arms] for seed in sorted(rows[arms[0]])], float)
     price = {arm: np.array([part[seed]["цена"] / 2 for seed in sorted(part)]) for arm, part in [*before.items(), *((f"bare{arm}", bare[arm]) for arm in ("one", "link", "turn"))]}
     pairs = sides(before, ("one", "link"))
-    whole = pairs.copy()
-    whole[[before["one"][seed]["выход"] >= 128_000 for seed in sorted(before["one"])], 0] = (1, 6)
+    whole, written = pairs.copy(), np.array([before["one"][seed]["выход"] for seed in sorted(before["one"])])
+    cut = written >= 128_000
+    whole[cut, 0] = (1, 6)
+    price["one"][cut] += np.maximum(0, MOST["one"] - written[cut]) * 5 * 0.5e-6 / 2      # длинный вход — впятеро, пакет — вдвое дешевле
     return pairs, whole, sides(bare, ("one", "link", "turn")), price
 
 
@@ -161,7 +165,7 @@ def play(number: int, row: tuple, pairs: np.ndarray, trial: np.ndarray, worlds: 
     gate = found["повтор"] > 0
     part = lambda rows: 100 * rows[gate].mean() if gate.any() else 0.0
     print(f"  {name:50} | миров {worlds} | повтор ({truth['повтор']:+.2f}): да {100 * gate.mean():.1f}, наоборот {100 * (found['повтор'] < 0).mean():.2f} | из прошедших ворота: "
-          + " | ".join(f"{check} ({truth[check]:+.2f}): {WORDS[check][1]} {part(found[check] > 0):.1f}, {WORDS[check][-1]} {part(found[check] < 0):.1f}" for check in LAST)
+          + " | ".join(f"{check} ({truth[check]:+.2f}): {WORDS[check][1]} {part(found[check] > 0):.2f}, {WORDS[check][-1]} {part(found[check] < 0):.2f}" for check in LAST)
           + f" | ни «без справки», ни «справка» {part((found['без справки'] == 0) & (found['справка'] == 0)):.1f} | хоть одна из трёх неверна {part(wrong['без справки'] | wrong['справка'] | wrong['цепочка']):.1f}"
           + f" | завышены: повтор на {first[gate].mean() - truth['повтор']:+.3f}, справка на {more[gate].mean() - truth['справка']:+.3f}, цепочка на {line[gate].mean() - truth['цепочка']:+.3f}"
           + f" | будь «справка» по решённым: усиливает {part(solved > 0):.1f}, только она {part((solved > 0) & (found['справка'] <= 0)):.1f}, только по точным {part((solved <= 0) & (found['справка'] > 0)):.1f}"
@@ -182,8 +186,8 @@ def repeat(pairs: np.ndarray, whole: np.ndarray, worlds: int, count: int) -> Non
         signs = np.concatenate(signs)
         seen[name] = [float((signs == way).mean()) for way in (1, 0, -1)]
         print(f"повтор, выигрыш {name} ({kept * (base[:, 1] - base[:, 0])[:, Y].mean():+.3f}): да {100 * seen[name][0]:.1f}, не решено {100 * seen[name][1]:.1f}, наоборот {100 * seen[name][2]:.2f}")
-    none, full = seen["+0.00"], seen["как в архиве"]
-    print(f"вес опоры, бит: повтор прошёл — по номинальному уровню {log2(full[0] / 0.025):+.1f}, по настоящему {log2(full[0] / none[0]):+.1f}; не решён — против архивного выигрыша {log2(full[1] / none[1]):+.1f}, против +0,15 {log2(seen['+0.15'][1] / none[1]):+.1f}")
+    small, full = seen["+0.15"], seen["как в архиве"]
+    print(f"вес опоры, бит: на наименьшем интересном выигрыше, +0,15: прошёл {log2(small[0] / 0.025):+.1f}, не решён {log2(small[1] / 0.975):+.1f}; на архивном: {log2(full[0] / 0.025):+.1f} и {log2(full[1] / 0.975):+.1f}")
 
 
 def main() -> None:
