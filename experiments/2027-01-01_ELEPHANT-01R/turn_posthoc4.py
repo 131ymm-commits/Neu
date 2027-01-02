@@ -1,4 +1,4 @@
-"""СЛОН-01R: четвёртый разбор после итогов — по третьему чтению отчёта. Вердикта не меняет, в реестр вердиктом не идёт.
+"""СЛОН-01R: четвёртый разбор после итогов — по третьему и четвёртому чтению отчёта. Вердикта не меняет, в реестр вердиктом не идёт.
 
   turn_posthoc4.py ИТОГ.json КУДА.json
 
@@ -8,7 +8,8 @@
    чтения по очереди от них не зависит. Две проверки пар, каждая на уровне 0,025. Исходы — при разной доле решённых на деле. Отдельно — одна проверка,
    против одной головы, на обычном уровне 0,05: этой мерой меряются все варианты. И как часто везение группы в этом прогоне уступит сопернику той же силы.
 3. Цена: со справкой группа пишет больше, чем без неё; во столько же раз больше пусть пишет и чтение по очереди. Обмен записками на длинной папке —
-   от двух полных кругов до того же удорожания, что на короткой папке прошлого опыта.
+   от двух полных кругов до того же удорожания, что на короткой папке прошлого опыта. Считать от группы с разрезанными связями: она дороже.
+   Та же проверка на остаток денег: сколько новых папок, увидит ли +0,15 и не кончатся ли деньги раньше.
 4. Два судьи ответа группы на одних и тех же папках: второе чтение той же группой или чтение другим способом. Судья подтверждает число, если второй счёт
    назвал такое же, не ноль. Мера — на сколько ошибка Брайера меньше, чем у одного числа; доли верных берутся с остальных папок.
    Плюс-минус — 1,96 ошибки среднего по папкам.
@@ -17,6 +18,7 @@
 from __future__ import annotations
 
 import json
+import random
 import statistics as st
 import sys
 from math import comb
@@ -26,10 +28,11 @@ import old
 import elephant_analyze as A
 from turn_analyze import load, pair, table
 from turn_posthoc import case, fisher, numbers
+from turn_posthoc2 import passes
 from turn_posthoc3 import ALONE, GROUP, PARTS, TURN, least
 from turn_tables import num, show
 
-LEVEL, USUAL, MARGIN = 0.025, 0.05, 0.15
+LEVEL, USUAL, MARGIN, LEFT = 0.025, 0.05, 0.15, 25.18
 
 
 def chances(many: int, rate: float) -> list[float]:
@@ -107,6 +110,9 @@ def main() -> None:
 
     out["по очереди против других, без справки"] = {names[arm]: {what: pair(probe["turn"], probe[arm])[what] for what in ("только первая", "только вторая", "p")} for arm in ("one", "link")}
     print("По очереди против других в первой пробе: " + "; ".join(f"{who} — {row['только первая']} и {row['только вторая']}, p = {num(row['p'], 3)}" for who, row in out["по очереди против других, без справки"].items()) + ".\n")
+    gap = {"без справки": pair(probe["link"], probe["one"]), "со справкой": pair(parts["link"], parts["one"])}
+    out["группа минус одна голова"] = {name: {what: row[what] for what in ("разность", "интервал", "p")} for name, row in gap.items()}
+    print("Группа минус одна голова: " + "; ".join(f"{name} {num(row['разность'], 2, True)} (от {num(row['интервал'][0], 2, True)} до {num(row['интервал'][1], 2, True)})" for name, row in gap.items()) + ".\n")
     told, others = numbers(bare, TURN), [numbers(early, GROUP), numbers(bare, GROUP), numbers(early, ALONE), numbers(bare, ALONE), numbers(bare, PARTS)]
     same = [(seed, site) for seed in told for site in case(seed, 44)["truth"] if any(other[seed].get(site) == told[seed].get(site) for other in others if seed in other)]
     out["по очереди: подтверждено разных чисел"] = len(same)
@@ -132,10 +138,17 @@ def main() -> None:
     longer = mean(parts["link"], "выход") / mean(probe["link"], "выход")
     turn = (mean(probe["turn"], "вход") * 0.05 + mean(probe["turn"], "выход") * longer * 0.25) / 1e6
     once = mean(parts["link"], "цена") / 2
-    swap = dearer(test)
+    swap, cut = dearer(test), sum(row["cost"] for key, row in test.items() if "|44|order:medium|" in key) / 32 / 2
     out["цена"] = {"со справкой группа пишет больше, раз": longer, "по очереди, папка": turn, "по очереди, 76 папок": 76 * turn, "по очереди, 10 папок": 10 * turn, "группа ещё раз, 76 папок": 76 * once,
-                   "все три вместе": 86 * turn + 76 * once, "обмен дороже группы без обмена, раз": swap, "обмен, 86 папок, от": 86 * 2 * once, "обмен, 86 папок, до": 86 * swap * once}
+                   "все три вместе": 86 * turn + 76 * once, "обмен дороже группы без обмена, раз": swap, "группа, разрез поперёк связей, папка": cut, "обмен, 86 папок, от": 86 * 2 * cut, "обмен, 86 папок, до": 86 * swap * cut}
     print("Цена, $: " + "; ".join(f"{name} {num(value)}" for name, value in out["цена"].items()) + ".\n")
+
+    past = table({"one": "2001-2032", "link": "2001-2032"}, test, share=1.0)[0]
+    apart = (sum(past["one"][seed]["y"] != past["link"][seed]["y"] for seed in past["one"]) + cells[1, 0] + cells[0, 1]) / (len(past["one"]) + 76)
+    bills, chance, rounds = [(parts["one"][seed]["цена"] + parts["link"][seed]["цена"]) / 2 for seed in parts["one"]], random.Random(20270102), 20000
+    out["та же проверка на остаток"] = {"осталось": LEFT, "исходы двух ветвей расходятся, доля папок": apart} | {str(count): {
+        "цена": count * st.mean(bills), "увидит +0,15": passes(count, 0.15, apart)[0], "денег не хватит": sum(sum(chance.choices(bills, k=count)) > LEFT for _ in range(rounds)) / rounds} for count in (130, 134)}
+    print(f"Та же проверка на остаток, {num(LEFT)} $: " + "; ".join(f"{count} папок — {num(row['цена'], 1)} $, увидит +0,15 в {num(100 * row['увидит +0,15'], 0)} случаях из ста, денег не хватит в {num(100 * row['денег не хватит'], 0)}" for count, row in out["та же проверка на остаток"].items() if count.isdigit()) + ".\n")
 
     archive, ten, more = numbers(early | test, GROUP), list(range(1011, 1021)), list(range(2001, 2011))
     again = {seed: numbers(bare, GROUP)[seed] for seed in ten} | {seed: numbers(stand, GROUP)[seed] for seed in more}
@@ -150,6 +163,8 @@ def main() -> None:
         rows += [[f"{name}: {who}", f"{row['подтверждено']} из {row['чисел']}", str(row["из них верны"]), f"{num(row['выигрыш'], 3, True)} ± {num(row['±'], 3)}"] for who, (_, row) in found.items()]
         row = out["судьи ответа группы"][name]["второй минус первый"]
         rows.append([f"{name}: второй минус первый", "", "", f"{num(row['выигрыш'], 3, True)} ± {num(row['±'], 3)}"])
+    out["числа группы прошлого опыта, верные без судьи"] = {name: judge(archive, again, seeds)[1]["верно без судьи"] for name, seeds in (("1011–1020", ten), ("2001–2010", more))}
+    print("\nЧисла группы прошлого опыта, верные без судьи: " + "; ".join(f"папки {name} — {right} из 60" for name, right in out["числа группы прошлого опыта, верные без судьи"].items()) + ".")
     wide = judge(numbers(now, GROUP) | archive, numbers(now, ALONE) | numbers(early | test, ALONE), [seed for seed in sorted({*numbers(now, GROUP), *archive}) if seed in {**numbers(now, ALONE), **numbers(early | test, ALONE)}])[1]
     out["судьи ответа группы"]["одна голова, все папки"] = wide
     rows.append(["одна голова, все папки", f"{wide['подтверждено']} из {wide['чисел']}", str(wide["из них верны"]), f"{num(wide['выигрыш'], 3, True)} ± {num(wide['±'], 3)}"])
