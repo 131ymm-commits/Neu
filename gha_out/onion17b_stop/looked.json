@@ -1,0 +1,76 @@
+{
+ "hexyl-kit-1": {
+  "команд с базой": 3,
+  "открыты": [
+   "sizes",
+   "sysio"
+  ],
+  "скопированы": [
+   "sizes"
+  ],
+  "в деле": {
+   "sizes": "своя копия, строк 41 из 41"
+  },
+  "без дела": [],
+  "строк в программе": 532,
+  "строк из базы в деле": 41,
+  "пакеты": [],
+  "слова": [
+   "- `src/sizes.rs`: copied from /kit unchanged. I use only `sizes::parse(s: &str) -> Option<u64>`. It takes digits plus an optional unit: `b`=512, `K`/`k`/`KiB` = 1024, `KB`/`kB` = 1000, and likewise M, G, and so on. I special-case `b` myself using the block size. The `human`/`Unit`/`Round` parts are unused and cause warnings."
+  ]
+ },
+ "nonogrid-kit-1": {
+  "команд с базой": 0,
+  "открыты": [],
+  "скопированы": [],
+  "в деле": {},
+  "без дела": [],
+  "строк в программе": 849,
+  "строк из базы в деле": 0,
+  "пакеты": [],
+  "слова": [
+   "Nothing has been written yet. /work is still the empty starter project. I have only explored /docs and /cases. I have not opened /kit, /opt/utils, or the crate list beyond the task text, and I have not run run_checks.",
+   "1. Read /kit/src/args.rs and others only if needed. Likely copy nothing, and write my own parser and solver. Keep it in one main.rs plus modules."
+  ]
+ },
+ "qsv_select-kit-1": {
+  "команд с базой": 2,
+  "открыты": [
+   "args"
+  ],
+  "скопированы": [],
+  "в деле": {},
+  "без дела": [],
+  "строк в программе": 444,
+  "строк из базы в деле": 0,
+  "пакеты": [
+   "csv"
+  ],
+  "слова": [
+   "All 124 example cases pass. The program is a hand-written selector parser plus the `csv` crate for reading; no kit pieces were used, since none fit the selector syntax. The binary builds to /build/release/qsv_select."
+  ]
+ },
+ "tssql-kit-1": {
+  "команд с базой": 3,
+  "открыты": [
+   "posix_re"
+  ],
+  "скопированы": [
+   "posix_re"
+  ],
+  "в деле": {},
+  "без дела": [
+   "posix_re"
+  ],
+  "строк в программе": 1504,
+  "строк из базы в деле": 0,
+  "пакеты": [
+   "regex"
+  ],
+  "слова": [
+   "- I have read `/kit/src/posix_re.rs`. Its signature is `compile(pat: &str, extended: bool, ignore_case: bool) -> Result<regex::bytes::Regex, String>`. It needs the `regex` crate. I have not copied it in yet.",
+   "1. Write `/work/src/main.rs` as a single file: CSV reader, tokenizer, recursive-descent parser with header-text printer, evaluator, aggregates, join, group, order, output writer, and the error paths above. Copy `/kit/src/posix_re.rs` to `/work/src/` and use `posix_re::compile(pat, true, false)` for `=~`. Add `regex` to Cargo.toml (it is in /opt/crates).",
+   "- **src/posix_re.rs**: copied from /kit, but not used yet. For `=~` I currently use `regex::Regex::new` directly."
+  ]
+ }
+}
