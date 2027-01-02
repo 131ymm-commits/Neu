@@ -10,7 +10,8 @@
 5. Сколько папок нужно, чтобы увидеть такой выигрыш.
 6. Одна голова, которая бросила считать (ответ короче 40 тысяч токенов), и она же, когда считала: верна ли, уверена ли, сколько стоит; что на тех же папках
    у группы. Рядом — архив и первая проба, где справки не было. Длина ответа как судья одной головы — тем же счётом, что и судья группы.
-7. Когда одна голова бросает считать: архивные папки вчетверо короче и разные усилия.
+7. Когда одна голова бросает считать: те же задачи ELEPHANT-01 в папке вчетверо короче и разные усилия. На низком усилии у десяти задач по четыре ответа.
+8. Связка: папку читает одна голова, а если её ответ короткий — группа. Что дала бы на готовых ответах и сколько стоит.
 """
 from __future__ import annotations
 
@@ -123,13 +124,13 @@ def main() -> None:
         one, group, kinds = part["one"], part["link"], {}
         for kind, some in (("бросила", [seed for seed in one if one[seed]["выход"] < SHORT]), ("считала", [seed for seed in one if one[seed]["выход"] >= SHORT])):
             mean = lambda arm, what: st.mean(arm[seed][what] for seed in some)
-            kinds[kind] = {"папок": len(some), "решила одна голова": sum(one[seed]["y"] for seed in some), "точных": mean(one, "exact"), "уверенность": mean(one, "p"), "токенов": mean(one, "выход"), "цена пакетом": mean(one, "цена") / 2, "решила группа": sum(group[seed]["y"] for seed in some), "точных у группы": mean(group, "exact")}
-            rows.append([name, kind, str(len(some)), f"{kinds[kind]['решила одна голова']} ({num(kinds[kind]['решила одна голова'] / len(some))})", num(kinds[kind]["уверенность"]), num(kinds[kind]["точных"], 1), num(kinds[kind]["токенов"] / 1000, 0), num(kinds[kind]["цена пакетом"], 3), f"{kinds[kind]['решила группа']} ({num(kinds[kind]['решила группа'] / len(some))})", num(kinds[kind]["точных у группы"], 1)])
+            kinds[kind] = {"папок": len(some), "решила одна голова": sum(one[seed]["y"] for seed in some), "точных": mean(one, "exact"), "уверенность": mean(one, "p"), "не сосчитала": sum(one[seed]["p"] <= 0.2 for seed in some), "токенов": mean(one, "выход"), "цена пакетом": mean(one, "цена") / 2, "решила группа": sum(group[seed]["y"] for seed in some), "точных у группы": mean(group, "exact")}
+            rows.append([name, kind, str(len(some)), f"{kinds[kind]['решила одна голова']} ({num(kinds[kind]['решила одна голова'] / len(some))})", num(kinds[kind]["уверенность"]), str(kinds[kind]["не сосчитала"]), num(kinds[kind]["точных"], 1), num(kinds[kind]["токенов"] / 1000, 0), num(kinds[kind]["цена пакетом"], 3), f"{kinds[kind]['решила группа']} ({num(kinds[kind]['решила группа'] / len(some))})", num(kinds[kind]["точных у группы"], 1)])
         judge = agree(one, {seed: {"назвала": row["назвала"] if row["выход"] >= SHORT else "бросила"} for seed, row in one.items()})       # «совпали» здесь значит «считала»
         judge["p"] = fisher(kinds["бросила"]["решила одна голова"], kinds["бросила"]["папок"], kinds["считала"]["решила одна голова"], kinds["считала"]["папок"])
         out["бросила считать"][name] = kinds | {"судья": judge}
         judges.append([name, num(judge["p"], 4), *(num(judge[f"Брайер {what}"], 3) for what in ("судьи", "одного числа", "подогнанной уверенности группы"))])
-    show("прогон|одна голова|папок|решила|её уверенность|точных итогов|пишет, тыс. токенов|цена пакетом, $|группа на тех же папках решила|точных итогов у группы", rows)
+    show("прогон|одна голова|папок|решила|её уверенность|из них не выше 0,2|точных итогов|пишет, тыс. токенов|цена пакетом, $|группа на тех же папках решила|точных итогов у группы", rows)
     show("прогон|бросила против считала, p|Брайер судьи по длине|одного числа|уверенности самой головы, подогнанной", judges)
 
     cells = {}
@@ -139,8 +140,19 @@ def main() -> None:
             if arm.startswith("one:") and int(fill) > 1:                        # короткая папка считается за десять тысяч токенов: там короткий ответ ничего не значит
                 folder = W.make(int(seed), fill=int(fill), **WORLD)
                 cells.setdefault((int(fill), arm.split(":")[1]), []).append((row["inp"], row["out"], A.judge(folder, P.parse_answer(row["result"], folder["sites"]))))
-    out["длина и усилие"] = [{"раз": fill, "усилие": effort, "вход": st.mean(inp for inp, *_ in rows), "папок": len(rows), "короче 40 тысяч": sum(size < SHORT for _, size, _ in rows), "решено": sum(one["y"] for *_, one in rows), "точных": st.mean(one["exact"] for *_, one in rows)} for (fill, effort), rows in sorted(cells.items())]
-    show("архив: папка, тыс. токенов|усилие одной головы|папок|ответ короче 40 тысяч|решено|точных итогов", [[num(row["вход"] / 1000, 0), {"low": "низкое", "medium": "среднее", "high": "высокое"}[row["усилие"]], str(row["папок"]), f"{row['короче 40 тысяч']} ({num(row['короче 40 тысяч'] / row['папок'])})", f"{row['решено']} ({num(row['решено'] / row['папок'])})", num(row["точных"], 1)] for row in out["длина и усилие"]])
+    out["длина и усилие"] = [{"раз": fill, "усилие": effort, "вход": st.mean(inp for inp, *_ in rows), "ответов": len(rows), "короче 40 тысяч": sum(size < SHORT for _, size, _ in rows), "решено": sum(one["y"] for *_, one in rows), "точных": st.mean(one["exact"] for *_, one in rows)} for (fill, effort), rows in sorted(cells.items())]
+    show("архив: папка, тыс. токенов|усилие одной головы|ответов|ответ короче 40 тысяч|решено|точных итогов", [[num(row["вход"] / 1000, 0), {"low": "низкое", "medium": "среднее", "high": "высокое"}[row["усилие"]], str(row["ответов"]), f"{row['короче 40 тысяч']} ({num(row['короче 40 тысяч'] / row['ответов'])})", f"{row['решено']} ({num(row['решено'] / row['ответов'])})", num(row["точных"], 1)] for row in out["длина и усилие"]])
+
+    out["связка"], rows = {}, []
+    everything = {arm: both[arm] | runs["сейчас"][arm] for arm in ("one", "link")}
+    for name, part in (("обе прежние", both), ("сейчас", runs["сейчас"]), ("всё вместе", everything)):
+        one, group = part["one"], part["link"]
+        short = {seed for seed in one if one[seed]["выход"] < SHORT}
+        chain = {seed: group[seed] if seed in short else one[seed] for seed in one}
+        out["связка"][name] = row = {"папок": len(one), "одна голова": sum(one[seed]["y"] for seed in one), "группа": sum(group[seed]["y"] for seed in one), "связка": sum(chain[seed]["y"] for seed in one), "связка − группа": pair(chain, group),
+                                     "цена": {"одна голова": st.mean(one[seed]["цена"] for seed in one) / 2, "группа": st.mean(group[seed]["цена"] for seed in one) / 2, "связка": st.mean(one[seed]["цена"] + (group[seed]["цена"] if seed in short else 0) for seed in one) / 2}}
+        rows.append([name, str(len(one)), *(str(row[who]) for who in ("одна голова", "группа", "связка")), *(num(row["цена"][who], 3) for who in ("одна голова", "группа", "связка"))])
+    show("связка: короткий ответ — папку читает группа|папок|решила одна голова|группа|связка|цена папки пакетом, $: одна голова|группа|связка", rows)
     Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 
