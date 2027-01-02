@@ -10,6 +10,7 @@
 5. Сколько папок нужно, чтобы увидеть такой выигрыш.
 6. Одна голова, которая бросила считать (ответ короче 40 тысяч токенов), и она же, когда считала: верна ли, уверена ли, сколько стоит; что на тех же папках
    у группы. Рядом — архив и первая проба, где справки не было. Длина ответа как судья одной головы — тем же счётом, что и судья группы.
+7. Когда одна голова бросает считать: архивные папки вчетверо короче и разные усилия.
 """
 from __future__ import annotations
 
@@ -22,7 +23,10 @@ from pathlib import Path
 
 import old
 import elephant_analyze as A
+import elephant_prompts as P
+import elephant_world as W
 from turn_analyze import agree, load, mean_test, pair, table
+from turn_run import WORLD
 from turn_tables import num, show
 
 PLACES = {"проба ELEPHANT-01": ("pilot", "1011-1020"), "проверка ELEPHANT-01": ("test", "2001-2032")}
@@ -127,6 +131,16 @@ def main() -> None:
         judges.append([name, num(judge["p"], 4), *(num(judge[f"Брайер {what}"], 3) for what in ("судьи", "одного числа", "подогнанной уверенности группы"))])
     show("прогон|одна голова|папок|решила|её уверенность|точных итогов|пишет, тыс. токенов|цена пакетом, $|группа на тех же папках решила|точных итогов у группы", rows)
     show("прогон|бросила против считала, p|Брайер судьи по длине|одного числа|уверенности самой головы, подогнанной", judges)
+
+    cells = {}
+    for place, _ in PLACES.values():
+        for key, row in A.load(str(old.OLD / place))[0].items():
+            seed, fill, arm, _ = key.split("|")
+            if arm.startswith("one:") and int(fill) > 1:                        # короткая папка считается за десять тысяч токенов: там короткий ответ ничего не значит
+                folder = W.make(int(seed), fill=int(fill), **WORLD)
+                cells.setdefault((int(fill), arm.split(":")[1]), []).append((row["inp"], row["out"], A.judge(folder, P.parse_answer(row["result"], folder["sites"]))))
+    out["длина и усилие"] = [{"раз": fill, "усилие": effort, "вход": st.mean(inp for inp, *_ in rows), "папок": len(rows), "короче 40 тысяч": sum(size < SHORT for _, size, _ in rows), "решено": sum(one["y"] for *_, one in rows), "точных": st.mean(one["exact"] for *_, one in rows)} for (fill, effort), rows in sorted(cells.items())]
+    show("архив: папка, тыс. токенов|усилие одной головы|папок|ответ короче 40 тысяч|решено|точных итогов", [[num(row["вход"] / 1000, 0), {"low": "низкое", "medium": "среднее", "high": "высокое"}[row["усилие"]], str(row["папок"]), f"{row['короче 40 тысяч']} ({num(row['короче 40 тысяч'] / row['папок'])})", f"{row['решено']} ({num(row['решено'] / row['папок'])})", num(row["точных"], 1)] for row in out["длина и усилие"]])
     Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 
