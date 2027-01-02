@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Проверка .github/workflows/neu-cache.yml на заглушке: две части одного задания подряд, а между ними чужой пуш.
 
+Второй случай — части порознь (`# порознь`, ONION-17B): идут одновременно с одного коммита, каждая пишет свой журнал.
 Повод — ERRORS № 490: вторая часть начинала с коммита запуска, не видела журнала первой и не могла записать свой.
 Шаги берутся из самого workflow и выполняются в пустом репозитории на диске. Сети нет.
 Запуск: python3 -B tools/test_neu_cache.py [другой файл workflow]
@@ -34,8 +35,9 @@ def main():
         if not ok:
             failed.append(name)
 
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
+    for apart in (False, True):
+      with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp); print("части порознь:" if apart else "части подряд:")
         start = """git init -q --bare remote.git; git init -q -b b first; cd first; git config user.name x; git config user.email x@example.com
 mkdir gha_cache gha_out; cat > gha_cache/x.sh; echo 1 > other.txt; echo старое > gha_out/keep.txt
 git add -A; git commit -qm start; git push -q ../remote.git b"""
@@ -50,15 +52,21 @@ git add -A; git commit -qm start; git push -q ../remote.git b"""
             for name in STEPS:
                 if name not in steps:
                     continue
-                line = steps[name].replace("${{ matrix.job }}", "x").replace("${{ matrix.part }}", str(part))
+                line = steps[name].replace("${{ matrix.job }}", "x").replace("${{ matrix.part }}", str(part)).replace("${{ matrix.apart }}", str(apart).lower())
                 line = line.replace("${{ steps.run.outcome }}", "success").replace("sleep $((RANDOM % 20 + 5))", "sleep 0")
-                done = sh(place, line, HOME=str(home), RUNNER_TEMP=str(temp), GITHUB_REF_NAME="b")
+                done = sh(place, line, HOME=str(home), RUNNER_TEMP=str(temp), GITHUB_REF_NAME="b", GITHUB_ENV=str(temp / "env"), GITHUB_OUTPUT=str(temp / "output"))
                 check(f"часть {part}, шаг «{name}»", done.returncode == 0, done.stdout + done.stderr)
-            if part == 1:
+            if part == 1 and not apart:
                 sh(tmp, "git clone -q -b b remote.git other; cd other; git config user.name y; git config user.email y@example.com; echo 2 > other.txt; git commit -qam other; git push -q origin b")
 
         sh(tmp, "git clone -q -b b remote.git last")
         last = tmp / "last"
+        if apart:
+            logs = [(last / f"gha_out/x/log_{k}.txt").read_text(encoding="utf8") if (last / f"gha_out/x/log_{k}.txt").exists() else "" for k in (1, 2)]
+            check("порознь: у каждой части свой журнал", [x.split("\n")[:2] for x in logs] == [[f"часть {k}", f"работа, часть {k}"] for k in (1, 2)], str(logs))
+            check("порознь: вывод первой части не стёрт второй", (last / "gha_out/x/part1.txt").exists() and (last / "gha_out/x/part2.txt").exists())
+            check("порознь: чужой вывод не тронут", (last / "gha_out/keep.txt").exists())
+            continue
         log = (last / "gha_out/x/log.txt").read_text(encoding="utf8") if (last / "gha_out/x/log.txt").exists() else ""
         check("в журнале обе части по порядку", log.split("\n")[:4] == ["часть 1", "работа, часть 1", "часть 2", "работа, часть 2"], log)
         check("вывод обеих частей на месте", (last / "gha_out/x/part1.txt").exists() and (last / "gha_out/x/part2.txt").exists())

@@ -1,5 +1,5 @@
 # Расписание линии STREAMS — слово автора 09.12.2026: «расписание в main разрешаю» (journal/DECISIONS.md, 09.12.2026).
-# Код и вывод — в рабочей ветке (CODE_REF); после слияния её PR сюда ставится main. Ключей не использует.
+# Код и вывод — в CODE_REF: с 02.01.2027, после слияния веток, это main. Ключей не использует.
 #   Суббота 06:37 UTC — оценка прошедшего окна:
 #     • STREAMS-01 (окно 03.12–09.12.2026) — зарегистрированным заданием experiments/2026-12-02_STREAMS-01/jobs_streams01_score.sh,
 #       один раз: если gha_out/streams01_score/score.json ещё нет (регистрация 521f145a, хеши hashes_streams01.json, замок времени в коде);
@@ -23,7 +23,7 @@ concurrency:
   group: streams-weekly
   cancel-in-progress: false
 env:
-  CODE_REF: claude/zealous-carson-87we1s
+  CODE_REF: main
 jobs:
   cycle:
     runs-on: ubuntu-latest
