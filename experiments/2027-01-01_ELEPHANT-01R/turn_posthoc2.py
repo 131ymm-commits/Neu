@@ -11,6 +11,8 @@
 7. Прогноз повтора с поправкой на отбор: все настоящие выигрыши от −0,40 до +0,60 заранее равновероятны.
 8. Что можно узнать на оставшиеся деньги.
 9. Два счёта одной папки, дополнение: сколько раз неверны оба; и ELEPHANT-02 — два председателя с одними и теми же записками против чтения порознь.
+10. Прикидка голосования и для одной головы: тот же способ, что в первом разборе для группы. Видно, что даёт само голосование, а что — группа.
+11. Мелочи отчёта: угадала бы голова столько же наугад; группа с разрезанными связями в прошлом опыте; вес счёта 25 против 14; какую долю группы показала бы прошедшая проверка.
 """
 from __future__ import annotations
 
@@ -20,13 +22,15 @@ import random
 import re
 import statistics as st
 import sys
-from math import exp, lgamma, log, sqrt
+from collections import Counter
+from math import comb, exp, lgamma, log, log2, sqrt
 from pathlib import Path
 
 import old
 import elephant_analyze as A
+import elephant_prompts as P
 from turn_analyze import load, pair, student, table
-from turn_posthoc import PLACES, SHORT, fisher, numbers, passes, twice
+from turn_posthoc import PLACES, SHORT, ballot, case, fisher, gate, numbers, passes, twice
 from turn_tables import num, show
 
 ADMITS = re.compile(r"\bpartial\b|\bincomplete\b|placeholder|not computed|unverified|probably missing|unable to"
@@ -146,6 +150,46 @@ def main() -> None:
         row["неверны оба"] = row["площадок"] - row["верен первый"] - row["верен второй"] + row["оба верны"]
         rows.append([name, *(str(row.get(what, 0)) for what in ("папок", "площадок", "верен первый", "верен второй", "совпали", "оба верны", "неверны оба", "совпали на нуле неверно", "совпали на другом неверном"))])
     show("два счёта одной папки|папок|сверено чисел|верны: первый|второй|числа совпали|из них верны|неверны оба|из них совпали на нуле|на другом числе", rows)
+
+    ranked = {seed: sorted(case(seed, 44)["truth"], key=case(seed, 44)["truth"].get, reverse=True) for seed in range(5001, 5077)}
+    told = numbers(raw["сейчас"], "44|one:high|1")
+    real = {seed: [told[seed].get(site, 0.0) - case(seed, 44)["truth"][site] for site in ranked[seed]] for seed in told}
+    chance, rounds, rows, out["голосование одной головы, прикидка"] = random.Random("СЛОН-01R, голосование одной головы"), 400, [], {}
+    for many in range(1, 6):
+        sums = Counter()
+        for _ in range(rounds):
+            for seed, sites in ranked.items():
+                truth = [case(seed, 44)["truth"][site] for site in sites]
+                final, _ = ballot([[value + shift for value, shift in zip(truth, real[run])] for run in chance.sample(sorted(real), many)])
+                sums.update({"решено": final.index(max(final)) == 0, "точных": sum(one == two for one, two in zip(final, truth))})
+        every = rounds * len(ranked)
+        out["голосование одной головы, прикидка"][str(many)] = row = {"решено": sums["решено"] / every, "точных": sums["точных"] / every, "цена": many * each["one"], "цена без надбавки": many * out["без надбавки"]["one"]}
+        again = first["голосование, прикидка"][str(many)]
+        rows.append([str(many), num(row["решено"]), num(row["точных"], 1), num(row["цена"], 3), num(row["цена без надбавки"], 3), num(again["решено"]), num(again["точных"], 1), num(again["цена"], 3)])
+    show("прикидка: прогонов на папку|одна голова: решено|точных итогов|цена папки, $|без надбавки|группа: решено|точных итогов|цена папки, $", rows)
+
+    shorts = [row for row in one.values() if row["выход"] < SHORT]
+    lucky = sum(row["y"] for row in shorts)
+    out["короткие ответы и догадка"] = {"папок": len(shorts), "решено": lucky, "наугад": len(shorts) / 6, "p": sum(comb(len(shorts), good) * (1 / 6) ** good * (5 / 6) ** (len(shorts) - good) for good in range(lucky, len(shorts) + 1)),
+                                        "длинные без точных итогов": sorted(int(seed) for seed, row in one.items() if row["выход"] >= SHORT and row["exact"] == 0)}
+    print(f"Короткие ответы: решено {lucky} из {len(shorts)}, наугад вышло бы {num(len(shorts) / 6, 0)}, p {num(out['короткие ответы и догадка']['p'], 3)}. Длинные ответы без единого точного итога: {', '.join(map(str, out['короткие ответы и догадка']['длинные без точных итогов']))}.")
+    solved = {}
+    for arm, name in (("link", "one:high|1"), ("cut", "order:medium|chair")):
+        solved[arm] = {seed: A.judge(case(seed, 44), P.parse_answer(texts["test"][f"{seed}|44|{name}"]["result"], case(seed, 44)["sites"]))["y"] for seed in range(2001, 2033)}
+    out["связи разрезаны, ELEPHANT-01"] = row = pair({seed: {"y": y} for seed, y in solved["cut"].items()}, {seed: {"y": y} for seed, y in solved["link"].items()}) | {"группа": sum(solved["cut"].values()), "одна голова": sum(solved["link"].values())}
+    print(f"ELEPHANT-01, связи разрезаны: группа {row['группа']}, одна голова {row['одна голова']} из {row['папок']}; только группа {row['только первая']}, только одна голова {row['только вторая']}; {num(row['разность'], 2, True)} (от {num(row['интервал'][0], 2, True)} до {num(row['интервал'][1], 2, True)}), p {num(row['p'], 2)}.")
+    more, less, _ = first["клетки"][1]
+    out["вес счёта, бит"] = more * log2((apart + 0.15) / apart) + less * log2((apart - 0.15) / apart)
+    print(f"Счёт {more} против {less}: настоящий выигрыш +0,15 против нуля — {num(out['вес счёта, бит'], 1, True)} бита.")
+    both = [sum(one[seed]["y"] and group[seed]["y"] for seed in one), sum(not one[seed]["y"] and not group[seed]["y"] for seed in one)]
+    gain, now_apart, rest = (more - less) / 76, (more + less) / 76, both[0] / sum(both)
+    chance_of = seen_share = 0.0
+    for pairs in range(33):
+        for up in range(gate(pairs), pairs + 1):
+            weight = cell(up, pairs - up, 32, gain, now_apart)
+            chance_of, seen_share = chance_of + weight, seen_share + weight * (up + (32 - pairs) * rest) / 32
+    out["доля группы в прошедшей проверке"] = {"на деле": st.mean(row["y"] for row in group.values()), "показала бы": seen_share / chance_of, "прошла бы": chance_of}
+    print(f"Будь доли такими, как сейчас, прошедшая проверка на 32 папках показала бы у группы {num(seen_share / chance_of)} решённых вместо {num(out['доля группы в прошедшей проверке']['на деле'])}.")
     Path(sys.argv[3]).write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 

@@ -161,15 +161,35 @@ for cut, name in (("order:medium", "связи разрезаны"), ("link:medi
     one, two, alone = grid("второй опыт", 1, cut, "none1"), grid("второй опыт", 1, cut, "none2"), grid("второй опыт", 1, *H)
     print(name, "| два председателя, записки одни", *meet([(one, two)]), "| председатель и одна голова", *meet([(one, alone)]))
 print("--- прикидка голосования: своя реализация, свой датчик случайных чисел")
-rng = np.random.default_rng(20270102); now = grid("сейчас", 44, *G); order = {s: np.argsort(-v[:, 1], kind="stable") for s, v in now.items()}
-fact = np.array([now[s][order[s], 1] for s in sorted(now)]); miss = np.array([np.nan_to_num(now[s][order[s], 0]) for s in sorted(now)]) - fact
-for many in range(1, 7):
-    won = hit = seen = good = 0; rounds = 300
-    for _ in range(rounds):
-        for f in fact:
-            votes = f + miss[rng.permutation(len(miss))[:many]]; final = np.empty(6)
-            for i in range(6):
-                v, c = np.unique(votes[votes[:, i] != 0, i], return_counts=True); top = c.max() if len(c) else 0
-                final[i] = v[c.argmax()] if top >= 2 else np.sort(votes[:, i])[(many - 1) // 2]; seen += top >= 2; good += top >= 2 and final[i] == f[i]
-            won += final.argmax() == 0; hit += (final == f).sum()
-    k = rounds * len(fact); print(many, "решено", round(won / k, 3), "точных", round(hit / k, 2), "подтверждено", round(seen / k, 2), "из них верны", round(good / max(seen, 1), 4))
+rng = np.random.default_rng(20270102)
+facts.update({(s, 44): truth(s, 44) for s in range(5001, 5077)})
+for who, role, runs_most in (("группа", G, 6), ("одна голова", H, 5)):
+    now = grid("сейчас", 44, *role); order = {s: np.argsort([-facts[s, 44][x] for x in sorted(facts[s, 44])], kind="stable") for s in range(5001, 5077)}
+    fact = np.array([np.array([facts[s, 44][x] for x in sorted(facts[s, 44])], float)[order[s]] for s in range(5001, 5077)])
+    miss = np.array([np.nan_to_num(now[s][order[s], 0]) - now[s][order[s], 1] for s in sorted(now)])
+    for many in range(1, runs_most + 1):
+        won = hit = seen = good = 0; rounds = 300
+        for _ in range(rounds):
+            for f in fact:
+                votes = f + miss[rng.permutation(len(miss))[:many]]; final = np.empty(6)
+                for i in range(6):
+                    v, c = np.unique(votes[votes[:, i] != 0, i], return_counts=True); top = c.max() if len(c) else 0
+                    final[i] = v[c.argmax()] if top >= 2 else np.sort(votes[:, i])[(many - 1) // 2]; seen += top >= 2; good += top >= 2 and final[i] == f[i]
+                won += final.argmax() == 0; hit += (final == f).sum()
+        k = rounds * len(fact); print(who, many, "решено", round(won / k, 3), "точных", round(hit / k, 2), "подтверждено", round(seen / k, 2), "из них верны", round(good / max(seen, 1), 4))
+print("--- мелочи второго разбора")
+def won(run, arm, role, seeds):
+    """решена ли папка: названа площадка с наибольшей правдой"""
+    out = {}
+    for s in seeds:
+        d = answer(store[run][f"{s}|44|{arm}|{role}"]["result"]); fact = facts.setdefault((s, 44), truth(s, 44))
+        out[s] = d is not None and str(d.get("site")).strip().lower() == max(fact, key=fact.get).lower()
+    return out
+a, b = won("архив", "order:medium", "chair", range(2001, 2033)), won("архив", *H, range(2001, 2033))
+more, less = sum(a[s] and not b[s] for s in a), sum(b[s] and not a[s] for s in a)
+print("связи разрезаны, прошлый опыт:", sum(a.values()), sum(b.values()), "только группа", more, "только одна", less, "p", round(stats.binomtest(more, more + less).pvalue, 4))
+both = (14 + 4 + 25 + 14) / 108; print("вес счёта 25 против 14 за +0,15 против нуля, бит", round(float(np.log2(stats.multinomial.pmf([25, 14, 37], 76, [(both + .15) / 2, (both - .15) / 2, 1 - both]) / stats.multinomial.pmf([25, 14, 37], 76, [both / 2, both / 2, 1 - both]))), 3))
+print("коротких решено 15 из 43, наугад", round(43 / 6, 1), "p", round(stats.binomtest(15, 43, 1 / 6, alternative="greater").pvalue, 4))
+x, y = won("сейчас", *G, range(5001, 5077)), won("сейчас", *H, range(5001, 5077)); kinds = np.array([sum(x[s] and y[s] for s in x), sum(x[s] and not y[s] for s in x), sum(y[s] and not x[s] for s in x), sum(not x[s] and not y[s] for s in x)])
+draws = rng.multinomial(32, kinds / 76, 200000); ok = np.array([m > l and stats.binomtest(int(m), int(m + l)).pvalue <= .05 for m, l in sorted({(int(m), int(l)) for m, l in draws[:, 1:3]})]); pairs = {k: v for k, v in zip(sorted({(int(m), int(l)) for m, l in draws[:, 1:3]}), ok)}
+passed = np.array([pairs[int(m), int(l)] for m, l in draws[:, 1:3]]); print("прошедшая проверка на 32 папках показала бы у группы", round(float((draws[passed, 0] + draws[passed, 1]).mean() / 32), 3), "на деле", round((kinds[0] + kinds[1]) / 76, 3))
