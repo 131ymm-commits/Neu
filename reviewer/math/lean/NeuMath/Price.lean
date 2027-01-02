@@ -135,6 +135,7 @@ theorem blank_blind {w : Ω → ℝ} (h1 : ∑ ω, w ω = 1) (ε : Ω → ι →
   · unfold selfDeception
     simp only [mul_add, sum_add_distrib, ← sum_mul, h1, one_mul]
 
+omit [Fintype ι] [Nonempty ι] in
 /-- **Разделение.** Выбирают на одних случаях, оценивают на других: самообмана от выбора нет, как бы ни выбирали. -/
 theorem split_zero {Ω' : Type*} [Fintype Ω'] (w : Ω → ℝ) {v : Ω' → ℝ} {ε : Ω' → ι → ℝ}
     (h0 : ∀ i, ∑ ω, v ω * ε ω i = 0) (σ : Ω → ι) :

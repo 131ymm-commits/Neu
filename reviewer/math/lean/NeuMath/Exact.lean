@@ -22,11 +22,11 @@ theorem exact_level {G X : Type*} [Group G] [Fintype G] [MulAction G X] (score :
     simp [mul_smul]
   simp only [same]
   by_contra hk
-  push_neg at hk
+  rw [not_le] at hk
   obtain ⟨h, hA, hmin⟩ := exists_min_image {h : G | #{g : G | score (h • x) ≤ score (g • x)} ≤ k}
     (fun h => score (h • x)) (card_pos.mp (by omega))
   have sub : ({h : G | #{g : G | score (h • x) ≤ score (g • x)} ≤ k} : Finset G) ⊆
-      {g : G | score (h • x) ≤ score (g • x)} := fun g hg => by simpa using hmin g hg
+      ({g : G | score (h • x) ≤ score (g • x)} : Finset G) := fun g hg => by simpa using hmin g hg
   have big := card_le_card sub
   have small := (mem_filter.mp hA).2
   omega
