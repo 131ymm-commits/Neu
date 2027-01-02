@@ -26,7 +26,9 @@ import turn_prompts as T
 
 LEVEL = {"one": "high", "parts": "high", "link": "medium", "turn": "medium"}
 CALLS = {"one": ["1"], "parts": ["1"], "link": ["h1", "h2", "h3", "h4", "chair"], "turn": ["p1", "p2", "p3", "p4", "end"]}
-GAVE_UP = "четыре остановки защитой"
+for some in ("one", "link", "turn"):                        # те же вызовы без справки Claude Code
+    LEVEL[f"bare{some}"], CALLS[f"bare{some}"] = LEVEL[some], CALLS[some]
+NOTED = ("one", "link", "turn")                              # эти ветви в проверке идут со справкой
 bad: list[str] = []
 count = 0
 
@@ -56,6 +58,7 @@ def journal(folders: list[Path]) -> tuple[dict, dict]:
 
 
 def prompt(t: dict, arm: str, role: str, notes: list[str]) -> str:
+    arm = arm.replace("bare", "")
     if arm == "one":
         return P.one(t)
     if arm == "parts":
@@ -73,17 +76,28 @@ def pairs(first: list[int], second: list[int]) -> tuple[float, float]:
     return (up - down) / len(first), float(min(Fraction(1), 2 * tail))
 
 
-def four(rows: dict[int, dict[str, int]], level: float) -> dict[str, tuple[float, float, str]]:
-    """Четыре проверки по словам плана: {имя: (разность, p, слово)}."""
-    one, link, parts = ([row[arm] for row in rows.values()] for arm in ("one", "link", "parts"))
-    gains = [c - (a + b) / 2 for a, b, c in zip(one, link, parts)]
-    size, mean = len(gains), sum(gains) / len(gains)
-    error = math.sqrt(sum((gain - mean) ** 2 for gain in gains) / (size - 1) / size)
-    whose = (mean, 2 * float(students.sf(abs(mean) / error, size - 1)) if error else float(mean == 0))
-    said = {}
-    for name, (gap, p), words in (("повтор", pairs(link, one), ("да", "наоборот")), ("чей выигрыш", whose, ("раскладка", "отдельные чтения")),
-                                  ("добавляют отдельные чтения", pairs(link, parts), ("да", "наоборот")), ("помогает раскладка", pairs(parts, one), ("да", "наоборот"))):
-        said[name] = (gap, p, "не решено" if p >= level else words[0] if gap > 0 else words[1])
+def sign_test(first: list[int], second: list[int], level: float, words: tuple[str, str]) -> tuple[float, float, str]:
+    gap, p = pairs(first, second)
+    return gap, p, "не решено" if p >= level else words[0] if gap > 0 else words[1]
+
+
+def three(two: list[dict[str, int]], six: list[dict[str, int]], level: float) -> dict:
+    """Три проверки по словам плана: {имя: (среднее или разность, p, p по Холму, слово)}. two — папки с обеими ветвями первой ступени, six — со всеми шестью."""
+    gap, p, word = sign_test([row["link"] for row in two], [row["one"] for row in two], level, ("да", "наоборот"))
+    said = {"повтор": (gap, p, p, word)}
+    if len(six) < 3:
+        return said
+    raw = {}
+    for name, gains in (("справка", [(row["link"] - row["one"]) - (row["barelink"] - row["bareone"]) for row in six]),
+                        ("цепочка", [((row["turn"] - row["link"]) + (row["bareturn"] - row["barelink"])) / 2 for row in six])):
+        middle = sum(gains) / len(gains)
+        error = math.sqrt(sum((gain - middle) ** 2 for gain in gains) / (len(gains) - 1) / len(gains))
+        raw[name] = (middle, 2 * float(students.sf(abs(middle) / error, len(gains) - 1)) if error else float(middle == 0))
+    small, large = sorted(raw, key=lambda name: raw[name][1])
+    holm = {small: min(1.0, 2 * raw[small][1])}
+    holm[large] = max(holm[small], raw[large][1])
+    for name, (up, down) in {"справка": ("усиливает", "ослабляет"), "цепочка": ("помогает", "мешает")}.items():
+        said[name] = (*raw[name], holm[name], "не решено" if holm[name] >= level else up if raw[name][0] > 0 else down)
     return said
 
 
@@ -92,10 +106,12 @@ def main() -> None:
     plan, theirs = json.loads((Path(__file__).parent / "plan.json").read_text()), json.loads(place.read_text())
     first, money = journal(folders)
     spans = {arm: W.parse_seeds(span) for arm, span in plan[part].items()}
-    rows, stopped, prints = {}, set(), 0
-    for seed in sorted(set.intersection(*map(set, spans.values()))):
+    rows, prints, real = {}, 0, part in ("повтор", "проверка")
+    note = hashlib.sha256(("You are a Claude agent, built on Anthropic's Claude Agent SDK." + (Path(__file__).parent / "claude_code_note.txt").read_text(encoding="utf-8")).encode()).hexdigest()[:12]
+    for seed in sorted(set().union(*map(set, spans.values()))):
         key = {arm: [f"{seed}|44|{arm}:{LEVEL[arm]}|{role}" for role in CALLS[arm]] for arm in spans}
-        if any(one not in first for keys in key.values() for one in keys):
+        key = {arm: keys for arm, keys in key.items() if seed in spans[arm] and all(one in first for one in keys)}
+        if not key:
             continue
         t = W.make(seed, fill=44, per_site=20, margin=[5, 40])
         truth = Second.truth_of(t)
@@ -106,30 +122,28 @@ def main() -> None:
                 if first[one].get("prompt_sha256"):
                     need(hashlib.sha256(prompt(t, arm, role, notes).encode()).hexdigest(), first[one]["prompt_sha256"], f"поручение {one}")
                     prints += 1
+                    if real:
+                        need(first[one].get("bench"), note if arm in NOTED else None, f"справка в запросе {one}")
             said, row = Second.answer(first[keys[-1]]["result"], t["sites"]), theirs["по папкам"][arm][str(seed)]
             rows[seed][arm] = int(said is not None and said[0] == Second.argmax(truth))
             need(rows[seed][arm], row["y"], f"{arm} {seed}: решено")
             need(said[2] or 0.0 if said else 0.0, row["p"], f"{arm} {seed}: уверенность")
             need(sum(said[1].get(site) == truth[site] for site in t["sites"]) if said else 0, row["exact"], f"{arm} {seed}: точных итогов")
             need(sum(money[one] for one in keys), row["цена"], f"{arm} {seed}: цена")
-            if arm == "parts" and any(first[one].get("reason") == GAVE_UP for one in keys):
-                stopped.add(seed)
-    need(len(rows), theirs["папок"], "число папок")
-    for arm in spans:
-        need(sum(row[arm] for row in rows.values()), theirs["ветви"][arm]["решено"], f"{arm}: решено всего")
-    if part == "проверка":
-        said = four(rows, plan["альфа"])
-        calm = {seed: row for seed, row in rows.items() if seed not in stopped}
-        again = four(calm, plan["альфа"]) if stopped and len(calm) > 2 else {}
-        for name, (gap, p, word) in said.items():
-            against = {"чей выигрыш": "отдельные чтения", "добавляют отдельные чтения": "да", "помогает раскладка": "наоборот"}.get(name)
-            if stopped and word == against and (name not in again or again[name][2] != against):        # соперник проиграл из-за защиты модели, а не потому, что хуже читает
-                word = "не решено"
+    full = [row for row in rows.values() if row.keys() == spans.keys()]
+    need(len(full), theirs["папок"], "папок, законченных всеми ветвями")
+    for arm in theirs["ветви"]:
+        need(sum(row.get(arm, 0) for row in rows.values()), theirs["ветви"][arm]["решено"], f"{arm}: решено всего")
+    if real or part.startswith("сухой"):
+        said = three([row for row in rows.values() if {"one", "link"} <= row.keys()], [row for row in rows.values() if len(row) == 6], plan["альфа"])
+        need(sorted(said), sorted(theirs["проверки"]), "какие проверки посчитаны")
+        for name, (gap, p, holm, word) in said.items():
             mine = theirs["проверки"][name]
             need(gap, mine.get("разность", mine.get("среднее")), f"{name}: разность")
             need(p, mine["p"], f"{name}: p", 1e-5)
+            need(holm, mine.get("p по Холму", mine["p"]), f"{name}: p по Холму", 1e-5)
             need(word, mine["итог"], f"{name}: итог")
-            need(name == "повтор" or said["повтор"][2] == "да", mine["вердикт"], f"{name}: вердикт или описание")
+            need(name == "повтор" or said["повтор"][3] == "да", mine["вердикт"], f"{name}: вердикт или описание")
     print(f"второй код: папок {len(rows)}, сверено чисел {count}, из них поручений {prints}; расхождений {len(bad)}")
     sys.exit(bool(bad))
 

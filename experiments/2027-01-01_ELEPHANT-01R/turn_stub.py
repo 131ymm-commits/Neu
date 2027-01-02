@@ -2,7 +2,8 @@
 
 ideal  — читает без ошибок и применяет связи, которые видит в своём тексте; в конце складывает записки. Верна всегда;
 broken — то же, но каждый пятый вызов сначала не удаётся, каждый седьмой сначала останавливает защита, а голову с первым куском папки,
-         где первая площадка в списке — Alder, она останавливает всегда.
+         где первая площадка в списке — Alder, она останавливает всегда;
+alone  — голова, которой дали всю папку сразу, всегда называет не ту площадку; остальные верны: так проходит повтор.
 Пакеты лежат на диске рядом с итогом: следующее задание может забрать пакет прежнего. Поломки отправки (разорванная связь, отказы) — в test_turn.py.
 """
 from __future__ import annotations
@@ -39,7 +40,7 @@ def reply(prompt: str) -> str:
 
 class Batches:
     def __init__(self, kind: str, out: Path) -> None:
-        assert kind in ("ideal", "broken"), kind
+        assert kind in ("ideal", "broken", "alone"), kind
         self.kind, self.place, self.polls, self.seen = kind, out.parent / "stub_batches", {}, {}
         self.place.mkdir(parents=True, exist_ok=True)
 
@@ -54,8 +55,12 @@ class Batches:
         assert betas == ["output-300k-2026-03-24"] and len(set(marks)) == len(marks) and all(re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", mark) for mark in marks)
         for one in requests:
             assert set(one["params"]) == {"model", "max_tokens", "system", "messages", "thinking", "output_config"}
-            assert [part["text"] for part in one["params"]["system"]] == ["You are a Claude agent, built on Anthropic's Claude Agent SDK.", "You are a careful analyst."]
-            assert [line["role"] for line in one["params"]["messages"]] == ["user", "system"] and one["params"]["messages"][1]["content"].endswith("Today's date is 2026-12-25.")
+            system, lines = one["params"]["system"], one["params"]["messages"]
+            if "_bare" in one["custom_id"]:                                                  # без справки: так шла первая проба
+                assert system == "You are a careful analyst." and [line["role"] for line in lines] == ["user"]
+                continue
+            assert [part["text"] for part in system] == ["You are a Claude agent, built on Anthropic's Claude Agent SDK.", "You are a careful analyst."]
+            assert [line["role"] for line in lines] == ["user", "system"] and lines[1]["content"].endswith("Today's date is 2026-12-25.")
         name = f"msgbatch_{len(list(self.place.iterdir())):04}"
         (self.place / name).write_text(json.dumps({"created": datetime.now(timezone.utc).isoformat(), "requests": requests}))
         return self.about(name)
@@ -77,7 +82,11 @@ class Batches:
                 yield Obj(custom_id=one["custom_id"], result=Obj(type="errored", error="заглушка: сбой"))
                 continue
             refused = broken and (mark % 7 == 0 and times == 1 or "depot: Alder" in prompt and ("this is part 1." in prompt or "you are analyst 1." in prompt))
+            text = "" if refused else reply(prompt)
+            if self.kind == "alone" and re.search(r"_(bare)?one_high_1$", one["custom_id"]):
+                said = json.loads(text[text.index("{"):])
+                text = json.dumps(said | {"site": next(site for site in said["totals"] if site != said["site"])})
             usage = Obj(input_tokens=len(prompt) * 10 // 24, cache_creation_input_tokens=0, cache_read_input_tokens=0, output_tokens=20_000, output_tokens_details=Obj(thinking_tokens=18_000))
-            message = Obj(content=[Obj(type="thinking", thinking=""), Obj(type="text", text="" if refused else reply(prompt))], stop_reason="refusal" if refused else "end_turn",
+            message = Obj(content=[Obj(type="thinking", thinking=""), Obj(type="text", text=text)], stop_reason="refusal" if refused else "end_turn",
                           model=one["params"]["model"], id=f"msg_{mark % 10**9}_{times}", usage=usage)
             yield Obj(custom_id=one["custom_id"], result=Obj(type="succeeded", message=message))

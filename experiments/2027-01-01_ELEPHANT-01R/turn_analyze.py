@@ -1,18 +1,18 @@
 """СЛОН-01R: анализ. Правду считает заново по зерну; суд над ответом, точная проверка пар и интервал — функции ELEPHANT-01.
 
   turn_analyze.py ЧАСТЬ_ПЛАНА ИТОГ.json ПАПКА_ОТВЕТОВ … [--конец]      часть плана — «пилот» или «проверка» из plan.json
+  turn_analyze.py --повтор ПАПКА_ОТВЕТОВ …                              ворота второй ступени: код 0 — повтор прошёл, 10 — нет; чисел не печатает
 
-Итоги проверки показываются один раз: когда готовы все папки или когда кончились деньги и задан --конец. До этого — только сколько папок готово:
+Итоги проверки показываются один раз: когда готовы все папки или когда прогон кончен и задан --конец. До этого — только сколько папок готово:
 тот, кто запускает следующее задание, не должен знать, кто выигрывает.
 
-В счёт идут только папки, законченные всеми ветвями. Четыре проверки, каждая с двух сторон на уровне «альфа»:
-  повтор                       решено: группа минус одна голова, папка вперемешку;
-  чей выигрыш                  за папку: решила ли одна голова, которой папку разложили, минус среднее группы и одной головы. Выше нуля —
-                               больше половины выигрыша даёт раскладка, ниже — больше половины дают отдельные чтения;
-  добавляют отдельные чтения   решено: группа минус одна голова с разложенной папкой;
-  помогает раскладка           решено: одна голова с разложенной папкой минус одна голова, папка вперемешку.
-Последние три — вердикты, только если прошёл повтор. Тогда группа и одна голова и правда разные, и верной из трёх нулевых гипотез может быть
-одна, поэтому все четыре вместе ошибаются не чаще уровня. Итог против соперника должен устоять и без папок, где его остановила защита модели. Голова, читающая куски по очереди, — описание, без вердикта.
+Три проверки, каждая с двух сторон:
+  повтор     решено со справкой Claude Code: группа минус одна голова, на всех папках, где готовы обе;
+  справка    за папку: выигрыш группы у одной головы со справкой минус такой же выигрыш без неё;
+  цепочка    за папку: решено по очереди минус решено группой, среднее по двум обёрткам. Это среднее: рядом печатается, в какой обёртке разница видна
+             и сама по себе (точная проверка пар, тот же уровень). Не видна со справкой — о стенде ELEPHANT-01 сказать «помогает» нельзя.
+Вторая и третья — на папках, законченных всеми шестью ветвями; это вердикты, только если прошёл повтор, и вместе они ошибаются не чаще уровня
+(поправка Холма). Остальное — описание с интервалами.
 В пробе вердиктов нет; там две прежние ветви сверяются с архивом ELEPHANT-01 на тех же папках.
 """
 from __future__ import annotations
@@ -32,7 +32,9 @@ import elephant_world as W
 import turn_prompts as T
 from turn_run import EFFORT, FILL, SHARE, WORLD, read
 
-NAMES = {"one": "одна голова, папка вперемешку", "link": "группа, куски по отделам", "parts": "одна голова, папка разложена по отделам", "turn": "одна голова читает куски по очереди"}
+SIX = ("one", "link", "turn", "bareone", "barelink", "bareturn")
+NAMES = {"one": "одна голова", "link": "группа", "turn": "по очереди", "parts": "одна голова, папка разложена", "bareone": "одна голова, без справки", "barelink": "группа, без справки", "bareturn": "по очереди, без справки"}
+SHOWN = (("link", "one"), ("barelink", "bareone"), ("turn", "link"), ("bareturn", "barelink"), ("turn", "one"), ("bareturn", "bareone"), ("one", "bareone"), ("link", "barelink"), ("turn", "bareturn"), ("parts", "one"), ("parts", "link"))
 
 
 def load(folders: list[Path]) -> tuple[dict[str, dict], dict]:
@@ -71,7 +73,7 @@ def table(part: dict[str, str], rows: dict[str, dict], share: float = SHARE) -> 
             answer, sizes, notes = P.parse_answer(calls[-1]["result"], folder["sites"]), [call["out"] for call in calls], [P.parse_note(call["result"]) for call in calls[:-1]]
             out[arm][seed] = A.judge(folder, answer) | {
                 "назвала": (answer or {}).get("site"), "цена": sum(call["cost"] for call in calls) / share, "выход": sum(sizes), "вход": sum(call["inp"] for call in calls),
-                "путь": max(sizes[:-1]) + sizes[-1] if arm == "link" else sum(sizes),       # сколько токенов пишется друг за другом: от этого зависит ожидание
+                "путь": max(sizes[:-1]) + sizes[-1] if T.base(arm) == "link" else sum(sizes),       # сколько токенов пишется друг за другом: от этого зависит ожидание
                 "оборвано": sum(call["stop"] == "max_tokens" for call in calls), "записки": [len(text) for text, _ in notes], "без метки": sum(how != "метка" for _, how in notes),
                 "нет своих записок": W.PARTS - own if arm == "parts" else 0, "защита": any(call.get("reason") == "четыре остановки защитой" for call in calls)}
     return out, lost
@@ -112,25 +114,25 @@ def mean_test(values: list[float]) -> dict:
     return {"папок": count, "среднее": mean, "интервал": (mean - high * wide, mean + high * wide), "p": student(mean / wide, count - 1) if wide else float(mean == 0)}
 
 
-def checks(group: dict, whole: dict, laid: dict, alpha: float) -> dict:
-    whose = mean_test([laid[seed]["y"] - (group[seed]["y"] + whole[seed]["y"]) / 2 for seed in sorted(group.keys() & whole.keys() & laid.keys())])
-    found = {"повтор": (pair(group, whole), "да", "наоборот"), "чей выигрыш": (whose, "раскладка", "отдельные чтения"),
-             "добавляют отдельные чтения": (pair(group, laid), "да", "наоборот"), "помогает раскладка": (pair(laid, whole), "да", "наоборот")}
-    return {name: row | {"итог": (above if row.get("разность", row.get("среднее")) > 0 else below) if row["p"] < alpha else "не решено"} for name, (row, above, below) in found.items()}
-
-
-def verdicts(out: dict, alpha: float) -> dict:
-    """Четыре проверки. Папку, где соперника остановила защита, он проиграл не потому, что хуже читает: итог против него должен устоять и без таких папок."""
-    group, whole, laid = (out[arm] for arm in ("link", "one", "parts"))
-    done, calm = checks(group, whole, laid, alpha), {seed: one for seed, one in laid.items() if not one.get("защита")}
-    if len(calm) < len(laid):
-        again = checks(group, whole, calm, alpha) if len(calm) > 2 else {}
-        for name, against in (("чей выигрыш", "отдельные чтения"), ("добавляют отдельные чтения", "да"), ("помогает раскладка", "наоборот")):
-            if done[name]["итог"] == against and again.get(name, {}).get("итог") != against:
-                done[name]["итог"] = "не решено"
-    for name, row in done.items():
-        row["вердикт"] = name == "повтор" or done["повтор"]["итог"] == "да"
-    return done
+def checks(out: dict, alpha: float) -> dict:
+    """Три проверки по словам плана. Нет второй ступени — есть только повтор."""
+    found = {"повтор": pair(out["link"], out["one"]) | {"слова": ("да", "наоборот")}}
+    full = sorted(set.intersection(*(set(out.get(arm, ())) for arm in SIX)))
+    if len(full) > 2:
+        y = lambda arm, seed: out[arm][seed]["y"]
+        found["справка"] = mean_test([y("link", seed) - y("one", seed) - y("barelink", seed) + y("bareone", seed) for seed in full]) | {"слова": ("усиливает", "ослабляет")}
+        found["цепочка"] = mean_test([(y("turn", seed) - y("link", seed) + y("bareturn", seed) - y("barelink", seed)) / 2 for seed in full]) | {"слова": ("помогает", "мешает")}
+        low, high = sorted((found["справка"], found["цепочка"]), key=lambda row: row["p"])
+        low["p по Холму"] = min(1.0, 2 * low["p"])
+        high["p по Холму"] = max(low["p по Холму"], high["p"])
+        each = {where: pair({seed: out[turn][seed] for seed in full}, {seed: out[link][seed] for seed in full}) for where, turn, link in (("со справкой", "turn", "link"), ("без справки", "bareturn", "barelink"))}
+        found["цепочка"]["видна отдельно"] = [where for where, row in each.items() if row["p"] < alpha and row["разность"] * found["цепочка"]["среднее"] > 0]
+    for row in found.values():
+        above, below = row.pop("слова")
+        row["итог"] = "не решено" if row.get("p по Холму", row["p"]) >= alpha else above if row.get("разность", row.get("среднее")) > 0 else below
+    for name, row in found.items():
+        row["вердикт"] = name == "повтор" or found["повтор"]["итог"] == "да"
+    return found
 
 
 def agree(group: dict, other: dict) -> dict:
@@ -157,40 +159,46 @@ def agree(group: dict, other: dict) -> dict:
 
 def main() -> None:
     plan = json.loads((Path(__file__).parent / "plan.json").read_text())
-    words, over = [word for word in sys.argv[1:] if word != "--конец"], "--конец" in sys.argv
+    words, over = [word for word in sys.argv[1:] if not word.startswith("--")], "--конец" in sys.argv
+    if "--повтор" in sys.argv:
+        part = next(word.partition("=")[2] for word in [*sys.argv, "--часть=повтор"] if word.startswith("--часть="))
+        out, lost = table(plan[part], load(list(map(Path, words)))[0])
+        good = not lost and checks(out, plan["альфа"])["повтор"]["итог"] == "да"
+        print("ворота: папки первой ступени готовы не все" if lost else "ворота: повтор прошёл" if good else "ворота: повтор не прошёл")
+        sys.exit(0 if good else 10)
     what, place, folders = words[0], Path(words[1]), list(map(Path, words[2:]))
     rows, tries = load(folders)
     out, lost = table(plan[what], rows)
-    whole = sorted(set.intersection(*(set(part) for part in out.values())))
-    out = {arm: {seed: part[seed] for seed in whole} for arm, part in out.items()}
+    full = sorted(set.intersection(*(set(part) for part in out.values())))
     count = len({seed for span in plan[what].values() for seed in W.parse_seeds(span)})
-    print(f"папок закончено всеми ветвями {len(whole)} из {count}" + (f"; НЕ ХВАТАЕТ {len(lost)}: {lost[:10]}" if lost else ""))
-    if what == "проверка" and lost and not over:
+    print(f"папок закончено всеми ветвями {len(full)} из {count}" + (f"; НЕ ХВАТАЕТ {len(lost)}: {lost[:10]}" if lost else ""))
+    if what != "пилот" and lost and not over:
         print("прогон не кончен: итогов не показываю. Остановок защитой по ветвям:", json.dumps(tries["остановлено защитой"], ensure_ascii=False), "сбоев:", tries["сбоев"])
         return
-    if len(whole) < 3:
+    out = {arm: part for arm, part in out.items() if len(part) > 2}
+    if len(out) < 2:
         sys.exit("считать нечего")
-    both = [(a, b) for i, a in enumerate(out) for b in list(out)[i + 1:]]
-    found = {"часть": what, "папок": len(whole), "из": count, "не хватает": lost, "ветви": {arm: brief(part, plan["одно число"][arm]) for arm, part in out.items()}, "попытки": tries,
-             "решила хотя бы одна ветвь": sum(any(part[seed]["y"] for part in out.values()) for seed in whole), "решила одна голова или группа": sum(out["one"][seed]["y"] or out["link"][seed]["y"] for seed in whole),
-             "проверки": verdicts(out, plan["альфа"]) if what == "проверка" else {}, "описание": {f"{b} − {a}": pair(out[b], out[a]) for a, b in both},
-             "второе чтение как судья группы": {arm: agree(out["link"], out[arm]) for arm in out if arm != "link"}, "по папкам": {arm: {str(seed): one for seed, one in part.items()} for arm, part in out.items()}}
+    found = {"часть": what, "папок": len(full), "из": count, "не хватает": lost, "ветви": {arm: brief(part, plan["одно число"][arm]) for arm, part in out.items()}, "попытки": tries,
+             "решила хотя бы одна ветвь": sum(any(part[seed]["y"] for part in out.values()) for seed in full), "проверки": checks(out, plan["альфа"]) if what != "пилот" else {},
+             "описание": {f"{b} − {a}": pair(out[b], out[a]) for b, a in SHOWN if {a, b} <= out.keys()},
+             "второе чтение как судья группы": {f"{group}, судья {arm}": agree(out[group], out[arm]) for group in ("link", "barelink") for arm in out if group in out and arm != group and T.request(arm, "")[1] == T.request(group, "")[1]},
+             "по папкам": {arm: {str(seed): one for seed, one in part.items()} for arm, part in out.items()}}
     if what == "пилот":                                                         # те же папки, прежний стенд: одна голова и группа через Claude Code
         before, _ = A.load(str(old.OLD / "pilot"))
         archive = table({arm: plan[what][arm] for arm in ("one", "link")}, before, share=1.0)[0]
-        found["архив на тех же папках"] = {arm: brief({seed: part[seed] for seed in whole if seed in part}, plan["одно число"][arm]) for arm, part in archive.items()}
+        found["архив на тех же папках"] = {arm: brief(part, plan["одно число"][arm]) for arm, part in archive.items()}
     place.write_text(json.dumps(found, ensure_ascii=False, indent=1))
     for arm, row in [*found["ветви"].items(), *((f"{arm}, архив", row) for arm, row in found.get("архив на тех же папках", {}).items())]:
-        print(f"{NAMES.get(arm, arm):41} решено {row['решено']} из {row['папок']} | уверенность {row['уверенность']:.2f}, самообман {row['самообман']:+.2f} | Брайер {row['Брайер']:.3f}, одного числа {row['Брайер одного числа из прошлого опыта']:.3f} | "
+        print(f"{NAMES.get(arm, arm):28} решено {row['решено']} из {row['папок']} | уверенность {row['уверенность']:.2f}, самообман {row['самообман']:+.2f} | Брайер {row['Брайер']:.3f}, одно число {row['Брайер одного числа из прошлого опыта']:.3f} | "
               f"точных {row['точных итогов из 6']:.1f} | {row['цена']:.3f} $ | вход {row['вход'] / 1000:.0f} тыс., выход {row['выход'] / 1000:.0f}, друг за другом {row['путь'] / 1000:.0f} | негодных {row['негодных ответов']}, "
-              f"не сосчитала {row['не сосчитала (уверенность не выше 0,2)']}, коротких {row['короче 40 тысяч токенов']}, оборвано {row['оборвано']}, без метки {row['записок без метки']}, не все записки {row['написала не все записки']}, остановлена защитой {row['остановлена защитой']}")
-    print(f"решила хотя бы одна ветвь: {found['решила хотя бы одна ветвь']}, одна голова или группа: {found['решила одна голова или группа']}")
+              f"не сосчитала {row['не сосчитала (уверенность не выше 0,2)']}, коротких {row['короче 40 тысяч токенов']}, оборвано {row['оборвано']}, без метки {row['записок без метки']}, защита {row['остановлена защитой']}")
+    print(f"решила хотя бы одна ветвь: {found['решила хотя бы одна ветвь']}")
     for name, row in found["проверки"].items():
-        print(f"{name:27} {row.get('разность', row.get('среднее')):+.3f} [{row['интервал'][0]:+.3f}; {row['интервал'][1]:+.3f}], p {row['p']:.4f} → {row['итог']}{'' if row['вердикт'] else ' (описание: повтор не прошёл)'}")
+        print(f"{name:8} {row.get('разность', row.get('среднее')):+.3f} [{row['интервал'][0]:+.3f}; {row['интервал'][1]:+.3f}], папок {row['папок']}, p {row['p']:.4f}" + (f", по Холму {row['p по Холму']:.4f}" if "p по Холму" in row else "") + f" → {row['итог']}{'' if row['вердикт'] else ' (описание: повтор не прошёл)'}" + (f"; сама по себе видна: {', '.join(row['видна отдельно']) or 'ни в одной обёртке'}" if "видна отдельно" in row else ""))
     for name, row in found["описание"].items():
         print(f"   {name}: {row['разность']:+.3f} [{row['интервал'][0]:+.3f}; {row['интервал'][1]:+.3f}], {row['только первая']} против {row['только вторая']}")
-    for arm, row in found["второе чтение как судья группы"].items():
-        print(f"   судья группы — {NAMES[arm]}:", json.dumps(row, ensure_ascii=False))
+    for name, row in found["второе чтение как судья группы"].items():
+        print(f"   {name}:", json.dumps(row, ensure_ascii=False))
     print("попытки:", json.dumps(tries, ensure_ascii=False))
 
 

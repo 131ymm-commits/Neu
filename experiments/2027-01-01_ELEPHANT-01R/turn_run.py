@@ -1,13 +1,16 @@
 """СЛОН-01R: вызовы голов через API, все пакетами — вдвое дешевле обычных вызовов и для всех ветвей одинаково. Инструментов у голов нет.
 Правда сюда не попадает и нигде не хранится: её считает анализ по зерну.
 
-  turn_run.py ИТОГ --plan пилот --limit USD [--done ПАПКА …] [--hours 5]
+  turn_run.py ИТОГ --plan повтор [--then проверка] --limit USD [--done ПАПКА …] [--hours 5]
 
 ИТОГ — новая папка задания. calls.jsonl — строка на попытку: ключ «зерно|44|ветвь:усилие|роль», полный ответ, расход, цена.
 flying.json — пакеты, за которые ответов ещё нет; пакет записан туда до отправки. purse.json — траты; пока пакет в пути, за ним худшая цена.
 --done — папки всех прежних заданий, порядок не важен. Их ответы не спрашиваются снова, их пакеты в пути забирает это задание, их траты
 входят в --limit. Если кошельки не сходятся с ответами и пакетами в пути, задание не начинается.
 Пакеты погибшего задания, от которого не осталось папки, находятся по списку пакетов ключа: наши узнаём по меткам в ответах.
+
+--then — вторая ступень: идёт, только если по ответам первой прошёл повтор. Решает это отдельный процесс, turn_analyze.py --повтор; сюда доходит
+одно слово, «прошёл» или «не прошёл».
 
 Ответ окончателен, даже негодный. Заново спрашиваем там, где ответа нет: до четырёх остановок защитой модели, как в ELEPHANT-01, — дальше
 пустой ответ, и папка идёт дальше; до четырёх сбоев — дальше задание встаёт.
@@ -20,6 +23,7 @@ import gzip
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
@@ -35,14 +39,14 @@ from purse import FIELDS, Purse, cost, worst
 
 MODEL = "claude-haiku-5-5"
 FILL, WORLD = 44, {"per_site": 20, "margin": [5, 40]}       # очень длинная папка теста ELEPHANT-01
-EFFORT = {"one": "high", "link": "medium", "parts": "high", "turn": "medium"}
-MOST = {"one": 200_000, "parts": 200_000}                   # предел выхода; у остальных ветвей 128 тысяч, в ELEPHANT-01 самый длинный ответ — 132 тысячи
+EFFORT = {"one": "high", "link": "medium", "parts": "high", "turn": "medium", "bareone": "high", "barelink": "medium", "bareturn": "medium"}
+MOST = {"one": 200_000, "bareone": 200_000, "parts": 200_000}                   # предел выхода; у остальных ветвей 128 тысяч, в ELEPHANT-01 самый длинный ответ — 132 тысячи
 LONG = "output-300k-2026-03-24"                             # без этой метки потолок пакета — 128 тысяч
 SHARE = 0.5                                                 # цена пакета — половина обычной
 PACK = 4.0                                                  # худшая цена одного пакета, долларов: больше не повиснет, что бы ни случилось с отправкой
 TRIES = 4
 SINCE = datetime(2027, 1, 1, tzinfo=timezone.utc)           # старше наших пакетов на этом ключе быть не может
-MARK = re.compile(r"(\d+)_(\d+)_(one|link|parts|turn)_(high|medium)_(\w+)")
+MARK = re.compile(r"(\d+)_(\d+)_((?:bare)?(?:one|link|parts|turn))_(high|medium)_(\w+)")
 
 
 class Stop(Exception):
@@ -65,6 +69,7 @@ def tokens(text: str) -> int:
 def ready(t: dict, arm: str, answers: dict[str, str]) -> list[tuple[str, functools.partial]]:
     """Вызовы ветви, для которых уже всё есть: [(роль, чем построить поручение)]. answers — {роль: текст ответа}."""
     *parts, last = T.roles(arm)
+    arm = T.base(arm)
     notes = [P.parse_note(answers[role])[0] for role in parts if role in answers]
     if last in answers:
         return []
@@ -176,9 +181,10 @@ class Run:
         calls, requests, held = {}, [], sum(price for *_, price in rows)
         for key, prompt, most, _ in rows:
             mark = key.replace("|", "_").replace(":", "_")
-            calls[mark] = {"key": key, "sha": P.sha(prompt), "chars": len(prompt)}
-            requests.append({"custom_id": mark, "params": {
-                "model": MODEL, "max_tokens": most, "system": T.SYSTEM, "messages": [{"role": "user", "content": prompt}, T.NOTE],
+            words, bench = T.request(key.split("|")[2].split(":")[0], prompt)
+            calls[mark] = {"key": key, "sha": P.sha(prompt), "chars": len(prompt), "bench": bench}
+            requests.append({"custom_id": mark, "params": words | {
+                "model": MODEL, "max_tokens": most,
                 "thinking": {"type": "adaptive"}, "output_config": {"effort": key.split("|")[2].split(":")[1]}}})
         draft = f"отправляется {now().isoformat()}"
         self.flying[draft] = {"вызовы": calls, "худшая цена": held, "отправлен": now().isoformat()}
@@ -277,7 +283,7 @@ class Run:
             elif all(map(MARK.fullmatch, results)):
                 say(f"пакет {batch.id} остался от погибшего задания: ответов {len(results)}")
                 keys = {mark: "{}|{}|{}:{}|{}".format(*MARK.fullmatch(mark).groups()) for mark in results}
-                self.receive(batch.id, {"вызовы": {mark: {"key": key, "sha": None, "chars": None} for mark, key in keys.items()}, "худшая цена": 0.0}, results)
+                self.receive(batch.id, {"вызовы": {mark: {"key": key, "sha": None, "chars": None, "bench": T.request(key.split("|")[2].split(":")[0], "")[1]} for mark, key in keys.items()}, "худшая цена": 0.0}, results)
         for draft, batch in drafts.items():
             if name := self.look(batch):
                 self.named(draft, name)
@@ -301,7 +307,7 @@ class Run:
         for mark, call in batch["вызовы"].items():
             key, result = call["key"], results[mark]
             row = taken(result.message) if result.type == "succeeded" else {"status": "нет ответа", "reason": f"{result.type} {getattr(result, 'error', '')}"[:300], "cost": 0.0}
-            common = {"key": key, "effort": key.split("|")[2].split(":")[1], "model": MODEL, "batch": name, "bench": T.BENCH, "ts": now().isoformat(timespec="seconds"), "prompt_sha256": call["sha"], "prompt_chars": call["chars"]}
+            common = {"key": key, "effort": key.split("|")[2].split(":")[1], "model": MODEL, "batch": name, "bench": call["bench"], "ts": now().isoformat(timespec="seconds"), "prompt_sha256": call["sha"], "prompt_chars": call["chars"]}
             times = self.tries[key][row["status"]] + 1
             rows.append(common | {"attempt": self.tries[key].total() + 1} | row)
             if row["status"] == "остановлен защитой" and times >= TRIES:
@@ -319,8 +325,8 @@ class Run:
         if dead:
             raise Stop(f"{TRIES} сбоя подряд: {dead[:3]}")
 
-    def go(self, plan: dict[str, list[int]], hours: float) -> None:
-        until, troubles = time.monotonic() + hours * 3600, 0
+    def go(self, plan: dict[str, list[int]], until: float) -> None:
+        troubles = 0
         self.start(until)
         while True:
             try:
@@ -348,8 +354,17 @@ def task(seed: int) -> dict:
     return W.make(seed, fill=FILL, **WORLD)
 
 
-def job(out: Path, plan: dict[str, list[int]], limit: float, done: list[Path], api, sleep=time.sleep, hours: float = 5.0) -> tuple[Run | None, str]:
-    """Одно задание: прогон и почему встало; пустая строка — дошло до конца. Не начато — прогона нет."""
+def passed(part: str, folders: list[Path]) -> bool:
+    """Прошёл ли повтор: отдельный процесс, от которого сюда доходит только код 0 или 10."""
+    done = subprocess.run([sys.executable, "-B", str(Path(__file__).parent / "turn_analyze.py"), "--повтор", f"--часть={part}", *map(str, folders)], capture_output=True, text=True, encoding="utf-8")
+    say(done.stdout.strip())
+    if done.returncode not in (0, 10):
+        raise Stop(f"ворота сломались: {done.stderr[-500:]}")
+    return done.returncode == 0
+
+
+def job(out: Path, plan: dict[str, list[int]], limit: float, done: list[Path], api, sleep=time.sleep, hours: float = 5.0, then: dict[str, list[int]] | None = None, part: str = "") -> tuple[Run | None, str]:
+    """Одно задание: прогон и почему встало; пустая строка — дошло до конца. Не начато — прогона нет. then — вторая ступень, part — имя первой."""
     out.mkdir(parents=True, exist_ok=True)
     if any((out / name).exists() for name in ("calls.jsonl", "flying.json", "purse.json")):
         return None, "не начато: в папке итога уже есть прогон. Новое задание — новая папка, прежнюю назвать в --done"
@@ -361,7 +376,10 @@ def job(out: Path, plan: dict[str, list[int]], limit: float, done: list[Path], a
         return None, f"не начато: {stop}"
     purse.settle(0, 0.0, "начало", "запись")
     try:
-        run.go(plan, hours)
+        until = time.monotonic() + hours * 3600
+        run.go(plan, until)
+        if then and passed(part, [*done, out]):
+            run.go(then, until)
         return run, ""
     except Stop as stop:
         return run, str(stop)
@@ -373,12 +391,14 @@ def main() -> None:
     ask = argparse.ArgumentParser()
     ask.add_argument("out", type=Path)
     ask.add_argument("--plan", required=True)
+    ask.add_argument("--then", default="")
     ask.add_argument("--limit", type=float, required=True)
     ask.add_argument("--hours", type=float, default=5.0)
     ask.add_argument("--done", type=Path, nargs="*", default=[])
     ask.add_argument("--stub", default="")
     opts = ask.parse_args()
-    plan = {arm: W.parse_seeds(span) for arm, span in json.loads((Path(__file__).parent / "plan.json").read_text())[opts.plan].items()}
+    parts = json.loads((Path(__file__).parent / "plan.json").read_text())
+    plan, then = ({arm: W.parse_seeds(span) for arm, span in parts[name].items()} if name else None for name in (opts.plan, opts.then))
     if opts.stub:
         import turn_stub
         api, sleep = turn_stub.Batches(opts.stub, opts.out), lambda seconds: None
@@ -386,7 +406,7 @@ def main() -> None:
         import anthropic
         # повторы самой библиотеки выключены: повтор отправки мог бы заплатить за пакет дважды
         api, sleep = anthropic.Anthropic(api_key=os.environ.pop("ANTHROPIC_API_KEY"), timeout=600.0, max_retries=0).beta.messages.batches, time.sleep
-    run, why = job(opts.out, plan, opts.limit, opts.done, api, sleep, opts.hours)
+    run, why = job(opts.out, plan, opts.limit, opts.done, api, sleep, opts.hours, then, opts.plan)
     if why:
         print("ОСТАНОВКА:", why)
     sys.exit(3 if why else 0)

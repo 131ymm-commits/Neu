@@ -1,0 +1,111 @@
+"""СЛОН-01R: два кода на придуманных исходах. Моделей нет.
+
+  turn_worlds.py [МИРОВ] [ПАПКА_ДЛЯ_РАБОТЫ]
+
+Заглушка проходит весь опыт на двадцати папках, дальше часть её ответов портится наугад, по-своему в каждой ветви; у части миров не хватает
+папок или второй ступени целиком. Каждый мир считают turn_analyze.py и turn_recheck.py, как в настоящем прогоне. Потом в первый код вносится
+по одной порче: второй обязан заметить каждую.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+COUNT = 20
+LAST = {"one": "1", "link": "chair", "turn": "end"}
+SIX = ("one", "link", "turn", "bareone", "barelink", "bareturn")
+# доли верных ответов по ветвям; скольким последним папкам не хватает ветви bareone; 20 — нет всей второй ступени
+KINDS = [((.1, .95, .95, .1, .95, .95), 0), ((.1, .95, .95, .9, .2, .9), 0), ((.5, .95, .9, .05, .95, .9), 0), ((.9, .2, .5, .5, .5, .5), 0), ((.2, .7, .95, .2, .6, .95), 0), ((.5, .6, .6, .9, .3, .9), 0),
+         ((.1, .95, .95, .7, .4, .9), 6), ((.2, .9, .3, .2, .9, .3), 3), ((.2, .9, .9, .5, .5, .5), 20), ((.3, .8, .8, .6, .5, .8), 0)]
+SPOILS = {
+    "разность пар перевёрнута": ('better, worse = (sum(a[seed]["y"] > b[seed]["y"]', 'better, worse = (sum(a[seed]["y"] < b[seed]["y"]'),
+    "в «справке» знак у слагаемых без справки": ('- y("barelink", seed) + y("bareone", seed)', '+ y("barelink", seed) - y("bareone", seed)'),
+    "«цепочка» без деления пополам": ('y("barelink", seed)) / 2 for seed in full', 'y("barelink", seed)) for seed in full'),
+    "«цепочка» только со справкой": ('(y("turn", seed) - y("link", seed) + y("bareturn", seed) - y("barelink", seed)) / 2', 'y("turn", seed) - y("link", seed)'),
+    "без поправки Холма": ('row.get("p по Холму", row["p"]) >= alpha', 'row["p"] >= alpha'),
+    "меньшее p не удвоено": ('low["p по Холму"] = min(1.0, 2 * low["p"])', 'low["p по Холму"] = low["p"]'),
+    "вердикты и без повтора": ('name == "повтор" or found["повтор"]["итог"] == "да"', 'True'),
+    "уровень вдвое": ('row["p"]) >= alpha else above', 'row["p"]) >= 2 * alpha else above'),
+    "повтор только на полных папках": ('pair(out["link"], out["one"]) | {', 'pair({s: v for s, v in out["link"].items() if all(s in out.get(a, ()) for a in SIX)}, out["one"]) | {'),
+    "Стьюдент с лишней степенью": ("student(mean / wide, count - 1)", "student(mean / wide, count)"),
+    "цена без приведения": ('sum(call["cost"] for call in calls) / share', 'sum(call["cost"] for call in calls)'),
+    "судит по первой площадке": ("A.judge(folder, answer)", 'A.judge(folder, answer and answer | {"site": folder["sites"][0]})'),
+}
+
+
+def world(rows: list[dict], rng: random.Random, shares: tuple, gone: int) -> list[dict]:
+    """Последний ответ ветви верен с её долей вероятности, уверенность — наугад."""
+    right, out = dict(zip(SIX, shares)), []
+    for row in rows:
+        seed, _, arm, role = row["key"].split("|")
+        arm = arm.split(":")[0]
+        if gone == COUNT and arm not in ("one", "link") or arm == "bareone" and int(seed) > 5000 + COUNT - gone:
+            continue
+        if role == LAST[arm.removeprefix("bare")]:
+            text = row["result"]
+            said = json.loads(text[text.index("{"):])
+            if rng.random() > right[arm]:
+                said["site"] = rng.choice([name for name in said["totals"] if name != said["site"]])
+            row = row | {"result": text[:text.index("{")] + json.dumps(said | {"p_best": round(rng.random(), 2)})}
+        out.append(row)
+    return out
+
+
+def both(code: Path, script: str, place: Path, part: str) -> tuple[bool, str, dict]:
+    """(сошлось ли, что сказал второй код, итоги первого)."""
+    check = place / f"{script}.json"
+    one = subprocess.run([sys.executable, "-B", str(code / script), part, str(check), str(place), "--конец"], capture_output=True, text=True)
+    if one.returncode:
+        return False, "первый код упал: " + one.stderr[-300:], {}
+    two = subprocess.run([sys.executable, "-B", str(code / "turn_recheck.py"), part, str(check), str(place)], capture_output=True, text=True)
+    return not two.returncode, (two.stdout + two.stderr)[-500:], json.loads(check.read_text())["проверки"]
+
+
+def main() -> None:
+    worlds = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+    root = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(tempfile.mkdtemp())
+    code = root / "experiments" / HERE.name
+    shutil.copytree(HERE, code, ignore=shutil.ignore_patterns("__pycache__", "review"))
+    for name in ("2026-12-25_ELEPHANT-01", "2026-12-25_ONION-01"):
+        (code.parent / name).symlink_to(HERE.parent / name)
+    plan = json.loads((code / "plan.json").read_text())
+    plan["проверка"] = {arm: f"5001-{5000 + COUNT}" for arm in SIX}
+    plan["повтор"] = {arm: plan["проверка"][arm] for arm in ("one", "link")}
+    (code / "plan.json").write_text(json.dumps(plan, ensure_ascii=False))
+    done = subprocess.run([sys.executable, "-B", str(code / "turn_run.py"), str(root / "base" / "a"), "--plan", "проверка", "--limit", "60", "--stub", "ideal"], capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout[-500:] + done.stderr[-500:]
+    rows = [json.loads(line) for line in (root / "base" / "a" / "calls.jsonl").read_text().splitlines()]
+    part = lambda number: "повтор" if KINDS[number % len(KINDS)][1] == COUNT else "проверка"
+    for number in range(worlds):
+        (root / f"w{number}").mkdir()
+        (root / f"w{number}" / "calls.jsonl").write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in world(rows, random.Random(number), *KINDS[number % len(KINDS)])))
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        seen = Counter()
+        for number, (same, said, found) in enumerate(pool.map(lambda number: both(code, "turn_analyze.py", root / f"w{number}", part(number)), range(worlds))):
+            assert same, (number, said)
+            seen.update((name, row["итог"] + ("" if row["вердикт"] else ", описание")) for name, row in found.items())
+        print(f"придуманных миров {worlds}, в каждом {COUNT} папок: два кода сошлись во всех")
+        for (name, word), times in sorted(seen.items()):
+            print(f"   {name}: {word} — {times}")
+        text, tried, missed = (code / "turn_analyze.py").read_text(), range(min(worlds, len(KINDS))), []
+        for count, (name, (was, now)) in enumerate(SPOILS.items()):
+            assert text.count(was) == 1, (name, text.count(was))
+            (code / f"spoiled{count}.py").write_text(text.replace(was, now))
+            caught = [not same for same, *_ in pool.map(lambda number: both(code, f"spoiled{count}.py", root / f"w{number}", part(number)), tried)]
+            print(f"порча «{name}»: " + (f"замечена в мирах: {sum(caught)} из {len(caught)}" if any(caught) else "НЕ ЗАМЕЧЕНА"), flush=True)
+            if not any(caught):
+                missed.append(name)
+    sys.exit(bool(missed))
+
+
+if __name__ == "__main__":
+    main()

@@ -24,7 +24,6 @@ import turn_stub
 
 HERE = Path(__file__).parent
 SEEDS = (1011, 5001, 5002)
-STEPS = ["повтор", "чей выигрыш", "добавляют отдельные чтения", "помогает раскладка"]
 
 
 def archive() -> None:
@@ -66,33 +65,42 @@ def order() -> None:
             rounds.append([role for role, _ in calls])
             answers |= {role: f"<note>{arm} {role}</note>" for role, _ in calls}
         seen[arm] = rounds
-    assert seen == {"one": [["1"]], "parts": [["1"]], "link": [["h1", "h2", "h3", "h4"], ["chair"]], "turn": [[f"p{j}"] for j in range(1, 5)] + [["end"]]}
+    ways = {"one": [["1"]], "parts": [["1"]], "link": [["h1", "h2", "h3", "h4"], ["chair"]], "turn": [[f"p{j}"] for j in range(1, 5)] + [["end"]]}
+    assert seen == ways | {f"bare{arm}": ways[arm] for arm in ("one", "link", "turn")}
     (role, build), = R.ready(t, "turn", {"p1": "<note>first</note>", "p3": "<note>third</note>"})                        # записка о части 3 нашлась раньше, чем о части 2
     assert role == "p2" and "first" in build() and "third" not in build()
 
 
+def bench() -> None:
+    """Ветви со справкой и без неё получают одно и то же поручение; со справкой — строка и справка Claude Code, без неё — ничего сверх поручения."""
+    for arm in ("one", "link", "turn"):
+        (full, mark), (bare, none) = T.request(arm, "поручение"), T.request(f"bare{arm}", "поручение")
+        assert mark == T.BENCH and none is None and R.EFFORT[arm] == R.EFFORT[f"bare{arm}"] and R.MOST.get(arm) == R.MOST.get(f"bare{arm}") and T.roles(arm) == T.roles(f"bare{arm}")
+        assert bare == {"system": P.SYSTEM, "messages": [{"role": "user", "content": "поручение"}]}
+        assert full["messages"] == [*bare["messages"], T.NOTE] and [part["text"] for part in full["system"]] == ["You are a Claude agent, built on Anthropic's Claude Agent SDK.", P.SYSTEM]
+    assert not re.search("neu|ной|131ymm", T.NOTE["content"], re.I)                # справка уходит чужому сервису: имени проекта в ней нет
+
+
 def verdicts() -> None:
     """Каждый итог каждой проверки достижим, и ни один не выносится на пустом месте."""
-    def worlds(one: str, link: str, parts: str) -> list[str]:
-        out = {arm: {seed: {"y": int(y)} for seed, y in enumerate(line * 10)} for arm, line in zip(("one", "link", "parts"), (one, link, parts))}
-        found = X.verdicts(out, 0.05)
-        return [found[name]["итог"] + ("" if found[name]["вердикт"] else "?") for name in STEPS]
-    low, high, half, odd = "000000011", "111111110", "111110000", "101010101"
-    assert worlds(low, high, high) == ["да", "раскладка", "не решено", "да"]
-    assert worlds(low, high, low) == ["да", "отдельные чтения", "да", "не решено"]
-    assert worlds(low, high, half) == ["да", "не решено", "да", "да"]
-    assert worlds("000011111", "111111111", "000000000") == ["да", "отдельные чтения", "да", "наоборот"]
-    assert worlds("000000000", "111110000", "111111111") == ["да", "раскладка", "наоборот", "да"]
-    assert worlds(odd, odd, high) == ["не решено", "раскладка?", "наоборот?", "да?"]
-    assert worlds(high, low, high)[0] == "наоборот"
-    # соперника остановила защита: итог против него должен устоять и без этих папок; итог в его пользу от них не зависит
-    def stopped(share: int, parts: str) -> list[str]:
-        out = {arm: {seed: {"y": int(y)} for seed, y in enumerate(line * 10)} for arm, line in zip(("one", "link", "parts"), (low, high, parts))}
-        for seed in range(share):
-            out["parts"][seed] = {"y": 0, "защита": True}
-        return [X.verdicts(out, 0.05)[name]["итог"] for name in STEPS]
-    assert stopped(0, high)[1:] == ["раскладка", "не решено", "да"] and stopped(60, high)[1:] == ["не решено"] * 3                        # без остановок он решал бы как группа
-    assert stopped(20, low)[1:] == ["отдельные чтения", "да", "не решено"] and stopped(89, high)[1:] == ["не решено"] * 3
+    def worlds(*lines: str) -> list[str]:                        # по порядку X.SIX: со справкой — одна голова, группа, по очереди; потом без неё
+        out = {arm: {seed: {"y": int(y)} for seed, y in enumerate(line * 10)} for arm, line in zip(X.SIX, lines)}
+        return [row["итог"] + ("" if row["вердикт"] else "?") for row in X.checks(out, 0.05).values()]
+    none, low, some, high, full = "0000000000", "0000000011", "0000111111", "1111111110", "1111111111"
+    assert worlds(low, high) == ["да"] and worlds(high, low) == ["наоборот"] and worlds(some, some) == ["не решено"]                            # первая ступень: остальных ветвей ещё нет
+    assert worlds(low, high, high, low, high, high) == ["да", "не решено", "не решено"]
+    assert worlds(low, high, high, high, low, low) == ["да", "усиливает", "не решено"]
+    assert worlds(some, high, high, none, full, full) == ["да", "ослабляет", "не решено"]
+    assert worlds(low, some, high, low, some, high) == ["да", "не решено", "помогает"] and worlds(low, high, some, low, high, some) == ["да", "не решено", "мешает"]
+    assert worlds(some, some, high, high, low, high) == ["не решено", "усиливает?", "помогает?"] and worlds(high, low, high, low, high, high) == ["наоборот", "ослабляет?", "помогает?"]
+
+    def seen(*lines: str) -> list[str]:
+        return X.checks({arm: {seed: {"y": int(y)} for seed, y in enumerate(line * 10)} for arm, line in zip(X.SIX, lines)}, 0.05)["цепочка"]["видна отдельно"]
+    assert seen(low, high, high, high, low, high) == ["без справки"] and seen(low, some, high, low, some, high) == ["со справкой", "без справки"] and seen(low, some, high, low, high, some) == []
+    # поправка Холма: меньшее p удваивается, большее не меньше удвоенного меньшего; из двух равных слабых не проходит ни одно
+    out = {arm: {seed: {"y": 0} for seed in range(60)} for arm in X.SIX} | {"link": {seed: {"y": int(seed < 40)} for seed in range(60)}, "barelink": {seed: {"y": int(seed < 31)} for seed in range(60)}}
+    found = X.checks(out | {"turn": out["link"], "bareturn": out["barelink"]}, 0.05)
+    assert found["справка"]["p"] < 0.05 and found["цепочка"]["p"] == found["цепочка"]["p по Холму"] == 1.0 and found["справка"]["p по Холму"] == 2 * found["справка"]["p"]
 
 
 def judge() -> None:
@@ -122,8 +130,9 @@ def prices() -> None:
 
 # ---------- деньги ----------
 
-SMALL = {arm: [1011] for arm in R.EFFORT}                       # одна папка, все ветви: 12 вызовов
-CALLS = 12
+SMALL = {arm: [1011] for arm in R.EFFORT}                       # одна папка, все ветви
+CALLS = sum(len(T.roles(arm)) for arm in R.EFFORT)
+assert CALLS == 23
 
 
 class Api(turn_stub.Batches):
@@ -288,9 +297,9 @@ def packs() -> None:
             assert all(worst <= spent + 1e-5 and spent <= limit and worst <= R.PACK and len(most) == 1 for spent, worst, most in seen), seen     # худшая цена уже в кошельке, когда пакет уходит
             done = {(key.split("|")[0], key.split("|")[2].split(":")[0]) for key in run.answers if key.split("|")[3] in ("1", "chair", "end")}
             if enough:
-                assert not why and len(done) == 40 and max(worst for _, worst, _ in seen) > R.PACK - 0.5, (why, len(done))
+                assert not why and len(done) == 70 and max(worst for _, worst, _ in seen) > R.PACK - 0.5, (why, len(done))
             else:
-                assert "деньги" in why and {("1011", arm) for arm in R.EFFORT} <= done and len(done) < 40, (why, sorted(done))
+                assert "деньги" in why and {("1011", arm) for arm in R.EFFORT} <= done and len(done) < 70, (why, sorted(done))
 
 
 def chain() -> None:
@@ -302,7 +311,7 @@ def chain() -> None:
         assert done.returncode in (0, 3), done.stderr[-2000:]
         return done.returncode, done.stdout
     with tempfile.TemporaryDirectory() as folder:
-        place, calls = Path(folder), CALLS * 10
+        place, calls = Path(folder), 12 * 10
         rows = lambda *names: [row for name in names for row in R.read(place / name)]
         assert run(place / "one/whole", "--limit", 20, "--stub", "ideal")[0] == 0 and len(rows("one/whole")) == calls
         code, said = run(place / "two/first", "--limit", 20, "--stub", "ideal", "--hours", 0)
@@ -342,8 +351,38 @@ def shown() -> None:
     assert not made and "не показываю" in said and not any(word in said for word in ("решен", "повтор", "выигр", "судья")), said
 
 
+def stages() -> None:
+    """Две ступени одним заданием: вторая идёт, только если по первой прошёл повтор; обрыв на любой ступени продолжает следующее задание; ворота чисел не печатают."""
+    parts = json.loads((HERE / "plan.json").read_text())
+    assert parts["повтор"] == {arm: parts["проверка"][arm] for arm in ("one", "link")} and set(parts["проверка"]) == set(X.SIX) and len(set(parts["проверка"].values())) == 1
+
+    def run(place: Path, kind: str, *words) -> tuple[int, str, set]:
+        done = subprocess.run([sys.executable, "-B", str(HERE / "turn_run.py"), str(place), "--plan", "сухой повтор", "--then", "сухой прогон", "--limit", "30", "--stub", kind, *map(str, words)], capture_output=True, text=True)
+        assert done.returncode in (0, 3), done.stderr[-2000:]
+        return done.returncode, done.stdout, {row["key"] for row in R.read(place) if row["status"] == "ответ"}
+    first, second = 10 * 6, 10 * 22
+    with tempfile.TemporaryDirectory() as folder:
+        place = Path(folder)
+        code, said, keys = run(place / "shut/a", "ideal")                    # группа и одна голова равны: повтор не прошёл, денег на вторую ступень не тратим
+        assert code == 0 and len(keys) == first and "ворота: повтор не прошёл" in said and not any(arm in key for key in keys for arm in ("bare", "turn"))
+        code, said, keys = run(place / "open/a", "alone")
+        gate = next(line for line in said.splitlines() if "ворота" in line)
+        assert code == 0 and len(keys) == second and gate.split(" ", 1)[1] == "ворота: повтор прошёл", gate
+        code, said, keys = run(place / "cut/a", "alone", "--hours", 0)       # время кончилось на первой ступени: ворот нет
+        assert code == 3 and "время" in said and "ворота" not in said
+        code, said, more = run(place / "cut/b", "alone", "--done", place / "cut/a")
+        assert code == 0 and "ворота: повтор прошёл" in said and len(keys | more) == second and not keys & more
+        code, said, again = run(place / "cut/c", "alone", "--done", place / "cut/b", place / "cut/a")                                   # всё готово: платить не за что
+        assert code == 0 and not again and purses(place, "cut/c") == 0
+        for part, folders in (("сухой прогон", ["open/a"]), ("сухой прогон", ["cut/a", "cut/b"])):
+            said = subprocess.run([sys.executable, "-B", str(HERE / "turn_analyze.py"), part, str(place / "check.json"), *(str(place / name) for name in folders)], capture_output=True, text=True)
+            found = json.loads((place / "check.json").read_text())
+            assert said.returncode == 0 and {name: row["итог"] for name, row in found["проверки"].items()} == {"повтор": "да", "справка": "не решено", "цепочка": "не решено"}, said.stderr[-2000:]
+            assert [found["ветви"][arm]["решено"] for arm in X.SIX] == [0, 10, 10, 0, 10, 10]
+
+
 if __name__ == "__main__":
-    for check in (archive, prompts, order, verdicts, judge, shown, prices, sending, ledger, packs, chain):
+    for check in (archive, prompts, bench, order, verdicts, judge, shown, prices, sending, ledger, packs, chain, stages):
         if sys.argv[1:] and check.__name__ not in sys.argv[1:]:
             continue
         check()

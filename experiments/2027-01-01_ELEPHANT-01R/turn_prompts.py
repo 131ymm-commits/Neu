@@ -3,6 +3,7 @@
 Ветви: one — одна голова, вся папка; link — группа: куски по отделам, у каждого свой читатель, записки сводит председатель;
 parts — одна голова, вся папка одним вызовом, но разложена на те же четыре куска, и её просят написать записку по каждому;
 turn — одна голова читает те же куски по очереди, видит свои прежние записки и отвечает по четырём запискам.
+bareone, barelink, bareturn — те же поручения, но без строки и справки Claude Code: так шла первая проба.
 """
 from pathlib import Path
 
@@ -16,6 +17,19 @@ import elephant_world as W
 SYSTEM = [{"type": "text", "text": text} for text in ("You are a Claude agent, built on Anthropic's Claude Agent SDK.", P.SYSTEM)]
 NOTE = {"role": "system", "content": (Path(__file__).parent / "claude_code_note.txt").read_text(encoding="utf-8")}
 BENCH = P.sha(SYSTEM[0]["text"] + NOTE["content"])[:12]
+
+
+def base(arm):
+    """Способ чтения без пометки об обёртке: barelink → link."""
+    return arm.removeprefix("bare")
+
+
+def request(arm, prompt):
+    """Системная часть и сообщения вызова, и метка стенда: со справкой Claude Code или без неё."""
+    user = {"role": "user", "content": prompt}
+    if arm != base(arm):
+        return {"system": P.SYSTEM, "messages": [user]}, None
+    return {"system": SYSTEM, "messages": [user, NOTE]}, BENCH
 
 WARNING = "A memo in another part may change the meaning of these memos, and these memos may change the meaning of others, so think about what you will need."      # та же подсказка, что у головы группы
 
@@ -76,4 +90,4 @@ def end(t, notes):
 def roles(arm):
     """Вызовы ветви по порядку; последний отвечает."""
     some = range(1, W.PARTS + 1)
-    return {"one": ["1"], "parts": ["1"], "link": [f"h{j}" for j in some] + ["chair"], "turn": [f"p{j}" for j in some] + ["end"]}[arm]
+    return {"one": ["1"], "parts": ["1"], "link": [f"h{j}" for j in some] + ["chair"], "turn": [f"p{j}" for j in some] + ["end"]}[base(arm)]
