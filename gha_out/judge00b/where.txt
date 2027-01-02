@@ -1,0 +1,6 @@
+Sat Jan  2 09:20:14 UTC 2027
+5fd401fce887a026df8a5881cefbe01c91ab820b
+355480af371a5a06263cb0a3e0d2f5444d91ebfaf2f0e2fc280d1f49ded2bb39  experiments/2027-01-02_JUDGE-00/judge00b.py
+bfd39fe5fbf8dfa576af6bb04211dce5bb559e88dfb655a4ff4119b7cb257ab3  experiments/2027-01-02_JUDGE-00/judge00.py
+4f9e6231de9ffba4d0d395b54af6f5aa3988367137935e1951d407320eeab138  experiments/2027-01-02_JUDGE-00/POSTHOC.md
+3.14.4 2.6.0
