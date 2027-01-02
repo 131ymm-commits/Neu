@@ -1,0 +1,11 @@
+git-суммы предмета и данных на коммите 7fb05fec
+118c590aa21af89d09fc11ec14afbeb849140c62  docs/2027-01-02_course.md
+c85bdf68b2609b2fa3d806b2d8d6cbd2b7a457f8  docs/EVALUATOR.md
+94cb20c88359b29483b8b69694e55a4eefa7d889  docs/2027-01-02_math_round1.md
+0e1f087592890237ccf91311abdabc8079e0704d  experiments/2027-01-02_JUDGE-00/REPORT.md
+d3d5dc918fb723f8d1088e9b1e361772eb69377d  experiments/2026-12-07_ORBIT-01/REPORT-ORBIT-01.md
+bc195d62217097d80498fcf3f45f367cd5556318  docs/2027-01-02_course/work2.json
+1d1f55eb277ece3e840a3644058e5db3aa550334  gha_out/judge00/curve.json
+3134a6d16f9c5946206e546abce8875dac0e1307  gha_out/judge00b/posthoc.json
+851511314472074cdf267669a89390395b1466cd  gha_out/orbit01_edges2/edges.json
+6cca30801e6d4437249c53b82cea800f5dc21e61  gha_out/orbit01_test_an/test.json

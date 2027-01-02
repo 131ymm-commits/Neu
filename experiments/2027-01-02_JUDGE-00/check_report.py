@@ -2,6 +2,7 @@
 """Числа REPORT.md — из json. Слева место в тексте (как написано), справа — откуда число. Запуск: python3 -I check_report.py"""
 import json
 import os
+import re
 import sys
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -30,21 +31,36 @@ m06 = {r['set']: r['лучшая'] for r in R['m06']}
 m07 = [r for r in R['m07'] if r['set'] == 'others2']
 
 
+OTHER = {H: RH, RH: H, O: RO, RO: O}
+
+
 def ask(g, k):
     a = A[g][k]
-    return f"{n(a['hit'][0])} | {pn(a['self_deception'][0])} | {n(a['brier'])}"
+    h, c = a['hit'][0], A[OTHER[g]][k]['hit'][0]                  # «одно число»: заявка c на все задачи, Брайер = h(1−c)² + (1−h)c²
+    return f"{n(h)} | {pn(a['self_deception'][0])} | {n(a['brier'])} | {n(h * (1 - c) ** 2 + (1 - h) * c * c)}"
+
+
+def far_err(ks):
+    return max(abs(g['k'][k]['self_deception'][0] - g['k'][k]['formula_far']) for g in P['groups'].values() for k in ks)
+
+
+votes = [[float(x) for x in re.findall(r'(?:голосов|половине) (0\.\d+)', l)] for l in
+         open(os.path.join(D, '..', '..', 'reviewer', 'rounds', '2027-01-02_MAIN_1', 'stub_votes_half.txt'), encoding='utf-8') if ' B_blind ' in l]
 
 
 W = [
     (f'от {n(max(sd(g, 1) for g in S))} до {n(min(sd(g, 1) for g in S))}', 'честность при k = 1'),
     (f'завышены на {n(min(sd(g) for g in S))}–{n(max(sd(g) for g in S))}', 'самообман при k = 8'),
     (f"не больше чем на {n(err('24'))} при двух и четырёх кандидатах и на {n(err('8'))} при восьми", 'ошибка формулы со своим наклоном'),
+    (f"С наклоном другой сотни — до {n(far_err('24'))} и до {n(far_err('8'))}", 'ошибка формулы с чужим наклоном'),
+    (f'план большинства хорош в {100 * votes[0][1]:.0f} и {100 * votes[1][1]:.0f} % задач, выбор одного вызова Opus — в '
+     f"{100 * A[O]['1+0']['hit'][0]:.0f} и {100 * A[RO]['1+0']['hit'][0]:.0f} % при заявке {100 * A[O]['1+0']['claim']:.0f} %", 'одна линейка'),
     (f'Промах у Opus — {n(far(O))} и {n(far(RO))}', 'чужой наклон'),
     (f'У Haiku {pct(H)} и {pct(RH)} % самообмана случайны', 'доля случайной части'),
     (f'завышает уже только на {n(sd(H, 8, "ещё раз"))} и {n(sd(RH, 8, "ещё раз"))}', 'повторный вопрос'),
     (f'Opus дал {pct(O)} % и {pct(RO)} %', 'доля случайной части Opus'),
     (f"дают {100 * A[H]['6+0']['hit'][0]:.0f} и {100 * A[RH]['6+0']['hit'][0]:.0f} %", 'шесть вызовов'),
-    (f"план {100 * V['rep|B_blind']['n']['12']['claim']:.0f}–{100 * V['main|B_blind']['n']['12']['claim']:.0f} % голосов, лучший он в {100 * V['rep|B_blind']['n']['12']['hit']:.0f}–{100 * V['main|B_blind']['n']['12']['hit']:.0f} % задач", 'голоса'),
+    (f"голосов {100 * V['rep|B_blind']['n']['12']['claim']:.0f}–{100 * V['main|B_blind']['n']['12']['claim']:.0f} %, лучший он в {100 * V['rep|B_blind']['n']['12']['hit']:.0f}–{100 * V['main|B_blind']['n']['12']['hit']:.0f} % задач", 'голоса'),
     (f"Брайер {n(br(O, 'сама'))} против {n(br(O, 'одно число'))}", 'Б8'),
     (' и '.join(f"{g[0]:+.0f} [{g[1]:+.0f}; {g[2]:+.0f}]".replace('-', '−') for g in (cl('main')['growth_1_to_8'], cl('rep')['growth_1_to_8'])), 'Б14'),
     (f"({n(sd(H, 8, 'стянутая'))} и {n(sd(RH, 8, 'стянутая'))}), у Opus нет ({n(sd(O, 8, 'стянутая'))} и {pn(sd(RO, 8, 'стянутая'))})", 'Б7'),

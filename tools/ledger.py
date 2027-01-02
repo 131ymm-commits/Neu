@@ -648,6 +648,12 @@ def cmd_brief(_=None):
         neighbours.main([])
     except Exception as e:                                       # сводка не должна падать из-за соседних веток
         print(f'  соседние ветки: не посмотреть ({type(e).__name__}) — python3 tools/neighbours.py')
+    try:                                                         # куда ушла работа за две недели (ERRORS № 524)
+        r = subprocess.run([sys.executable, '-I', os.path.join('docs', '2027-01-02_course', 'count_work.py'), '--brief'],
+                           capture_output=True, text=True, timeout=60)
+        print(r.stdout.rstrip() or '  курс: не посчитать — python3 docs/2027-01-02_course/count_work.py --brief')
+    except Exception as e:
+        print(f'  курс: не посчитать ({type(e).__name__}) — python3 docs/2027-01-02_course/count_work.py --brief')
 
 
 # ---------- выгрузка чата ----------
