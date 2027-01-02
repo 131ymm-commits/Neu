@@ -155,6 +155,11 @@ G, H = ("link:medium", "chair"), ("one:high", "1")
 for name, run, fill in (("сейчас, длинная", "сейчас", 44), ("архив, длинная", "архив", 44), ("архив, вчетверо короче", "архив", 12), ("архив, короткая", "архив", 1)): print("группа и одна голова,", name, *meet([(grid(run, fill, *G), grid(run, fill, *H))]))
 print("группа дважды, со справкой", *meet([(grid("архив", 44, *G), grid("стенд", 44, *G))])); print("группа дважды, второй раз без справки", *meet([(grid("архив", 44, *G), grid("проба", 44, *G))])); print("одна голова дважды", *meet([(grid("архив", 44, *H), grid("проба", 44, *H))]))
 four = [grid("архив", 12, "one:low", c) for c in "1234"]; print("четыре копии на низком усилии", *meet([(four[i], four[j]) for i in range(4) for j in range(i + 1, 4)]))
+print("--- ELEPHANT-02, короткая папка: записки общие и чтение порознь")
+store["второй опыт"] = raw(REPO / "experiments/2026-12-25_ELEPHANT-02/test")[0]
+for cut, name in (("order:medium", "связи разрезаны"), ("link:medium", "связи целы")):
+    one, two, alone = grid("второй опыт", 1, cut, "none1"), grid("второй опыт", 1, cut, "none2"), grid("второй опыт", 1, *H)
+    print(name, "| два председателя, записки одни", *meet([(one, two)]), "| председатель и одна голова", *meet([(one, alone)]))
 print("--- прикидка голосования: своя реализация, свой датчик случайных чисел")
 rng = np.random.default_rng(20270102); now = grid("сейчас", 44, *G); order = {s: np.argsort(-v[:, 1], kind="stable") for s, v in now.items()}
 fact = np.array([now[s][order[s], 1] for s in sorted(now)]); miss = np.array([np.nan_to_num(now[s][order[s], 0]) for s in sorted(now)]) - fact
