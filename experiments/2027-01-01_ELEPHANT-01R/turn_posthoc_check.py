@@ -128,3 +128,43 @@ for name in ("прежние", "сейчас"):
     print(name, a, (m / len(one)).round(4), "признаний коротких/длинных", sum((one[s]["p"] or 0) <= .2 or one[s]["site"] is None for s in short), sum(((one[s]["p"] or 0) <= .2 or one[s]["site"] is None) for s in one if s not in short)); tot += a; money += m
     lo = [s for s in short if (one[s]["p"] or 0) <= .2]; print("   решено среди признавшихся", sum(one[s]["y"] for s in lo), "из", len(lo), "| коротких без признания", sum(one[s]["y"] for s in short if s not in lo), "из", len(short) - len(lo))
 print("вместе", tot, (money / 118).round(4))
+
+print("--- два счёта одной папки: площадок, верен первый, второй, оба, ждали, совпали, из них верны, неверны ноль, неверны другое")
+store = {"архив": raw(OLD / "pilot")[0] | raw(OLD / "test")[0], "сейчас": raw(REPO / "gha_out/elephant01r_main")[0], "проба": raw(REPO / "gha_out/elephant01r_pilot")[0], "стенд": raw(REPO / "gha_out/elephant01r_stand")[0]}
+facts = {}
+def grid(run, fill, arm, role):
+    """{зерно: шесть (названо, правда) по порядку площадок}; ответ с площадкой не из списка — негодный, как велит план"""
+    out = {}
+    for key, r in store[run].items():
+        seed, f, a, c = key.split("|")
+        if (f, a, c) != (str(fill), arm, role): continue
+        s = int(seed); facts.setdefault((s, fill), truth(s, fill)); fact = facts[s, fill]; d = answer(r["result"]); low = {x.lower(): x for x in fact}
+        if d is None or str(d.get("site")).strip().lower() not in low: continue
+        said = {low[k.strip().lower()]: v for k, v in (d.get("totals") or {}).items() if k.strip().lower() in low}
+        out[s] = np.array([[said.get(x, np.nan), fact[x]] for x in sorted(fact)], float)
+    return out
+def meet(pairs):
+    n = np.zeros(9); who = set()
+    for a, b in pairs:
+        both = sorted(a.keys() & b.keys()); who |= set(both)
+        x = np.concatenate([a[s] for s in both]); y = np.concatenate([b[s] for s in both]); ok = ~np.isnan(x[:, 0]) & ~np.isnan(y[:, 0]); x, y = x[ok], y[ok]
+        r1, r2, same = x[:, 0] == x[:, 1], y[:, 0] == y[:, 1], x[:, 0] == y[:, 0]
+        n += [len(x), r1.sum(), r2.sum(), (r1 & r2).sum(), r1.sum() * r2.sum() / len(x), same.sum(), (same & r1).sum(), (same & ~r1 & (x[:, 0] == 0)).sum(), (same & ~r1 & (x[:, 0] != 0)).sum()]
+    return len(who), [round(float(v), 1) for v in n]
+G, H = ("link:medium", "chair"), ("one:high", "1")
+for name, run, fill in (("сейчас, длинная", "сейчас", 44), ("архив, длинная", "архив", 44), ("архив, вчетверо короче", "архив", 12), ("архив, короткая", "архив", 1)): print("группа и одна голова,", name, *meet([(grid(run, fill, *G), grid(run, fill, *H))]))
+print("группа дважды, со справкой", *meet([(grid("архив", 44, *G), grid("стенд", 44, *G))])); print("группа дважды, второй раз без справки", *meet([(grid("архив", 44, *G), grid("проба", 44, *G))])); print("одна голова дважды", *meet([(grid("архив", 44, *H), grid("проба", 44, *H))]))
+four = [grid("архив", 12, "one:low", c) for c in "1234"]; print("четыре копии на низком усилии", *meet([(four[i], four[j]) for i in range(4) for j in range(i + 1, 4)]))
+print("--- прикидка голосования: своя реализация, свой датчик случайных чисел")
+rng = np.random.default_rng(20270102); now = grid("сейчас", 44, *G); order = {s: np.argsort(-v[:, 1], kind="stable") for s, v in now.items()}
+fact = np.array([now[s][order[s], 1] for s in sorted(now)]); miss = np.array([np.nan_to_num(now[s][order[s], 0]) for s in sorted(now)]) - fact
+for many in range(1, 7):
+    won = hit = seen = good = 0; rounds = 300
+    for _ in range(rounds):
+        for f in fact:
+            votes = f + miss[rng.permutation(len(miss))[:many]]; final = np.empty(6)
+            for i in range(6):
+                v, c = np.unique(votes[votes[:, i] != 0, i], return_counts=True); top = c.max() if len(c) else 0
+                final[i] = v[c.argmax()] if top >= 2 else np.sort(votes[:, i])[(many - 1) // 2]; seen += top >= 2; good += top >= 2 and final[i] == f[i]
+            won += final.argmax() == 0; hit += (final == f).sum()
+    k = rounds * len(fact); print(many, "решено", round(won / k, 3), "точных", round(hit / k, 2), "подтверждено", round(seen / k, 2), "из них верны", round(good / max(seen, 1), 4))

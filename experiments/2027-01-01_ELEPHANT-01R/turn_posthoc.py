@@ -12,13 +12,20 @@
    у группы. Рядом — архив и первая проба, где справки не было. Длина ответа как судья одной головы — тем же счётом, что и судья группы.
 7. Когда одна голова бросает считать: те же задачи ELEPHANT-01 в папке вчетверо короче и разные усилия. На низком усилии у десяти задач по четыре ответа.
 8. Связка: папку читает одна голова, а если её ответ короткий — группа. Что дала бы на готовых ответах и сколько стоит.
+9. Два счёта одной папки: когда оба назвали площадке одно число, верно ли оно. Пары разные: группа и одна голова, группа дважды, одна голова дважды,
+   четыре копии на низком усилии. Ноль отдельно: так голова пишет, когда не считала.
+10. Прикидка, не опыт: что дало бы голосование нескольких прогонов группы. Отклонения от правды берутся у настоящих прогонов целиком, все шесть разом,
+    и переносятся на другие папки: лучшей площадке — отклонение лучшей, второй — второй. Ошибки разных прогонов считаются независимыми; пункт 9 это проверяет.
 """
 from __future__ import annotations
 
 import json
+import random
 import statistics as st
 import sys
+from collections import Counter
 from functools import cache
+from itertools import combinations
 from math import comb, exp, lgamma, log
 from pathlib import Path
 
@@ -78,6 +85,51 @@ def likely(tests: list[tuple[int, int, int]], chosen: bool) -> dict:
     top = max(grid, key=grid.get)
     inside = [gain for gain, fit in grid.items() if fit > grid[top] - 1.9207]
     return {"выигрыш": top, "интервал": [min(inside), max(inside)]}
+
+
+@cache
+def case(seed: int, fill: int) -> dict:
+    return W.make(seed, fill=fill, **WORLD)
+
+
+def numbers(rows: dict, name: str) -> dict[int, dict]:
+    """Итоги, которые назвала ветвь: {зерно: {площадка: число}}. name — «посторонних|ветвь|роль»; негодный ответ пропускается."""
+    told = {}
+    for key, row in rows.items():
+        seed, rest = key.split("|", 1)
+        if rest == name:
+            answer = P.parse_answer(row["result"], case(int(seed), int(name.split("|")[0]))["sites"])
+            if answer:
+                told[int(seed)] = answer["totals"]
+    return told
+
+
+def twice(pairs: list[tuple[dict, dict]], fill: int) -> dict:
+    """Два счёта одной папки, площадка за площадкой. «Ждали» — сколько раз оба были бы верны, будь ошибки независимы."""
+    sums, folders = Counter(), set()
+    for first, second in pairs:
+        part = Counter()
+        for seed in first.keys() & second.keys():
+            folders.add(seed)
+            for site, truth in case(seed, fill)["truth"].items():
+                one, two = first[seed].get(site), second[seed].get(site)
+                if one is None or two is None:
+                    continue
+                part.update({"площадок": 1, "верен первый": one == truth, "верен второй": two == truth, "оба верны": one == two == truth, "совпали": one == two,
+                             "совпали на нуле неверно": one == two == 0 != truth, "совпали на другом неверном": one == two != truth and one != 0})
+        sums.update(part)
+        sums["ждали"] += part["верен первый"] * part["верен второй"] / max(part["площадок"], 1)
+    return {"папок": len(folders)} | dict(sums)
+
+
+def ballot(runs: list[list[float]]) -> tuple[list[float], list[bool]]:
+    """Голосование: у площадки берётся ненулевое число, названное хотя бы двумя прогонами (чаще других); нет такого — медиана."""
+    final, sure = [], []
+    for told in zip(*runs):
+        top = Counter(number for number in told if number).most_common(1)
+        sure.append(bool(top) and top[0][1] >= 2)
+        final.append(top[0][0] if sure[-1] else st.median_low(told))
+    return final, sure
 
 
 def main() -> None:
@@ -153,6 +205,42 @@ def main() -> None:
                                      "цена": {"одна голова": st.mean(one[seed]["цена"] for seed in one) / 2, "группа": st.mean(group[seed]["цена"] for seed in one) / 2, "связка": st.mean(one[seed]["цена"] + (group[seed]["цена"] if seed in short else 0) for seed in one) / 2}}
         rows.append([name, str(len(one)), *(str(row[who]) for who in ("одна голова", "группа", "связка")), *(num(row["цена"][who], 3) for who in ("одна голова", "группа", "связка"))])
     show("связка: короткий ответ — папку читает группа|папок|решила одна голова|группа|связка|цена папки пакетом, $: одна голова|группа|связка", rows)
+    archive = A.load(str(old.OLD / "pilot"))[0] | A.load(str(old.OLD / "test"))[0]
+    now, bare, stand = (load([old.REPO / "gha_out" / f"elephant01r_{name}"])[0] for name in ("main", "pilot", "stand"))
+    group, alone = "link:medium|chair", "one:high|1"
+    low = [numbers(archive, f"12|one:low|{copy}") for copy in (1, 2, 3, 4)]
+    out["два счёта"] = {
+        "длинная папка, сейчас: группа и одна голова": twice([(numbers(now, f"44|{group}"), numbers(now, f"44|{alone}"))], 44),
+        "длинная папка, прошлый опыт: группа и одна голова": twice([(numbers(archive, f"44|{group}"), numbers(archive, f"44|{alone}"))], 44),
+        "вчетверо короче: группа и одна голова": twice([(numbers(archive, f"12|{group}"), numbers(archive, f"12|{alone}"))], 12),
+        "короткая: группа и одна голова": twice([(numbers(archive, f"1|{group}"), numbers(archive, f"1|{alone}"))], 1),
+        "длинная: группа дважды": twice([(numbers(archive, f"44|{group}"), numbers(stand, f"44|{group}"))], 44),
+        "длинная: группа дважды, второй раз без справки": twice([(numbers(archive, f"44|{group}"), numbers(bare, f"44|{group}"))], 44),
+        "длинная: одна голова дважды, второй раз без справки": twice([(numbers(archive, f"44|{alone}"), numbers(bare, f"44|{alone}"))], 44),
+        "вчетверо короче: одна голова на низком усилии, четыре копии, шесть пар": twice(list(combinations(low, 2)), 12)}
+    show("два счёта одной папки|папок|сверено чисел|верны: первый|второй|верны оба|ждали при независимых ошибках|числа совпали|из них верны|неверны: ноль|другое число", [[name, *(str(row.get(what, 0)) for what in ("папок", "площадок", "верен первый", "верен второй", "оба верны")),
+         num(row["ждали"], 1), *(str(row.get(what, 0)) for what in ("совпали", "оба верны", "совпали на нуле неверно", "совпали на другом неверном"))] for name, row in out["два счёта"].items()])
+    again = {name: [[sum(told[seed].get(site) == truth for site, truth in case(seed, 44)["truth"].items()) for told in (first, second)] for seed in sorted(first.keys() & second.keys())]
+             for name, first, second in (("со справкой", numbers(archive, f"44|{group}"), numbers(stand, f"44|{group}")), ("второй раз без справки", numbers(archive, f"44|{group}"), numbers(bare, f"44|{group}")))}
+    out["группа дважды, верных итогов по папкам"] = again
+    print("Группа дважды на одной папке, верных итогов из шести: " + "; ".join(f"{name} — " + ", ".join(f"{one} и {two}" for one, two in rows) for name, rows in again.items()) + ".\n")
+
+    ranked = {seed: sorted(case(seed, 44)["truth"], key=case(seed, 44)["truth"].get, reverse=True) for seed in range(5001, 5077)}
+    real = {seed: [told.get(site, 0.0) - case(seed, 44)["truth"][site] for site in ranked[seed]] for seed, told in numbers(now, f"44|{group}").items()}
+    chance, rounds, rows = random.Random("СЛОН-01R, голосование"), 400, []
+    out["голосование, прикидка"] = {}
+    for many in range(1, 7):
+        sums = Counter()
+        for _ in range(rounds):
+            for seed, sites in ranked.items():
+                truth = [case(seed, 44)["truth"][site] for site in sites]
+                final, sure = ballot([[value + shift for value, shift in zip(truth, real[run])] for run in chance.sample(sorted(real), many)])
+                sums.update({"решено": final.index(max(final)) == 0, "точных": sum(one == two for one, two in zip(final, truth)), "подтверждено": sum(sure), "подтверждено верно": sum(yes and one == two for yes, one, two in zip(sure, final, truth))})
+        every = rounds * len(ranked)
+        out["голосование, прикидка"][str(many)] = row = {"решено": sums["решено"] / every, "точных": sums["точных"] / every, "подтверждено": sums["подтверждено"] / every, "из них верны": sums["подтверждено верно"] / sums["подтверждено"] if sums["подтверждено"] else None, "цена": many * each["link"]}
+        rows.append([str(many), num(row["решено"]), num(row["точных"], 1), num(row["подтверждено"], 1), num(row["из них верны"], 3) if row["из них верны"] else "—", num(row["цена"], 3)])
+    show("прикидка: прогонов группы|решено|точных итогов из шести|чисел, названных дважды|из них верны|цена папки, $", rows)
+    print(f"Один прогон группы на деле: {num(st.mean(row['y'] for row in runs['сейчас']['link'].values()))}; одна голова: {num(st.mean(row['y'] for row in runs['сейчас']['one'].values()))} за {num(each['one'], 3)} $.")
     Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 
