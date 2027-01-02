@@ -1,0 +1,2078 @@
+{
+"verdicts": {
+"72/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"77": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"82": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"84": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"86": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"87": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"88": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"90": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"94": {
+"strict": 0,
+"generous": 1,
+"why": "текст"
+},
+"97": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"99": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"100": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"101": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"103": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"104": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"109": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"110": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"111": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"114": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"117": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"123": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"124": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"128": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"129": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"132": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"135": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"136": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"137/3": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"138/1": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"138/3": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"139/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"140/2": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"141/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"145": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"146/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"147/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"150": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"155/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"160/1": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"162/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"163/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"163/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"163/4": {
+"strict": 0,
+"generous": 1,
+"why": "мелочь"
+},
+"164/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"164/2": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"165/1": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"165/2": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"165/4": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"165/6": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"166/3": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"166/4": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"167/2": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"169/1": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"169/6": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"171/2": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"175/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"175/3": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"182": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"189": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"196": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"200": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"201": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"203": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"206": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"210": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"213": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"217": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"225": {
+"strict": 0,
+"generous": 1,
+"why": "текст"
+},
+"226": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"231": {
+"strict": 0,
+"generous": 1,
+"why": "текст"
+},
+"236": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"243": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"244/1": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"244/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"244/5": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"245": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"246": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"253": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"255": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"256": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"257": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"258": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"259": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"265": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"267/1": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"267/2": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"267/3": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"267/5": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"267/7": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"267/8": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"268/2": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"268/5": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"268/9": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"269/4": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"270/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"270/4": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"270/5": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"270/7": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"270/9": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"270/10": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"270/11": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"270/12": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"270/13": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"270/14": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"270/15": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"271/3": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"271/4": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"271/8": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"272/3": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"273/5": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"280/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"280/6": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"284/2": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"284/4": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"286": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"288/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"294/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"294/5": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"300": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"303": {
+"strict": 0,
+"generous": 1,
+"why": "текст"
+},
+"304": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"306": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"310": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"317/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"318": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"320": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"324": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"325/4": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"327": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"328": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"336": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"341": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"343": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"346": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"349/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"350": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"353": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"355": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"356/2": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"356/3": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"356/8": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"356/10": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"356/16": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"356/17": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"356/20": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"356/21": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"356/23": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"357/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"358/1": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"358/5": {
+"strict": 0,
+"generous": 1,
+"why": "мелочь"
+},
+"359/9": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"359/10": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"360/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"361/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"361/6": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"362/5": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"365/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"365/7": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"365/8": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"365/9": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"366/2": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"367/2": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"367/6": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"368/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"369/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"370": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"371": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"375": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"376": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"377": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"381/3": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"381/4": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"385/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"385/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"386/1": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"387/4": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"390/3": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"391/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"392/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"393/1": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"394/2": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"394/3": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"395/5": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"397/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"398/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"399/1": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"399/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"402/1": {
+"strict": 0,
+"generous": 1,
+"why": "текст"
+},
+"402/2": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"409/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"409/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"410/1": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"413/3": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"418/1": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"418/4": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"419/1": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"425/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"426/1": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"428/4": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"428/5": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"429/6": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"436/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"439/6": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"444/1": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"445/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"445/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"447/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"449/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"451/5": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"452/1": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"452/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"452/4": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"455/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"459/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"459/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"459/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"459/4": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"460/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"460/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"460/4": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"461/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"461/4": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"463/5": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"464/1": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"464/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"464/4": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"469/3": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"469/7": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"469/8": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"469/9": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"469/10": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"469/11": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"469/13": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"469/20": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"469/21": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"470/9": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"470/12": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"470/13": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"470/14": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"470/15": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"470/17": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"470/19": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"470/23": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"470/24": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"470/25": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"470/26": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"470/27": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"470/28": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"471/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"471/3": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"471/17": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"471/18": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"471/19": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"471/20": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"471/21": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"472/4": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"472/10": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"472/18": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"472/21": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"472/22": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"472/23": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"472/24": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"473": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"475/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"475/5": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"480/3": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"481/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"481/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"483/3": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"483/4": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"484/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"485/5": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"485/9": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"485/10": {
+"strict": 0,
+"generous": 1,
+"why": "текст"
+},
+"485/11": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"487/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"487/8": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"487/10": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"487/14": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"487/15": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"487/16": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"487/18": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"487/20": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"488/7": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"488/11": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"488/13": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"488/15": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"488/16": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"488/19": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"488/20": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"488/21": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"488/33": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"489/16": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"489/20": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"489/22": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"489/29": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"489/31": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"491/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"491/10": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"492/5": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"492/6": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"493/1": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"493/5": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"493/8": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"494/3": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"495/1": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"495/4": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"495/7": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"495/9": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"495/11": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"495/17": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"496/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"496/2": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"496/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"496/4": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"498/8": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"498/9": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"498/11": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"498/12": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"499/1": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"499/2": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"499/3": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"499/4": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"499/5": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"499/6": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"499/7": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"499/9": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"499/13": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"499/15": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"499/22": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"499/28": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"499/37": {
+"strict": 0,
+"generous": 1,
+"why": "git"
+},
+"499/43": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"499/46": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"499/47": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"500/3": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"500/4": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"500/5": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"500/7": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"500/8": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"500/9": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"500/19": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"500/23": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"500/24": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"501/2": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"501/3": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"501/4": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"501/5": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"501/6": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"501/9": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"501/14": {
+"strict": 0,
+"generous": 1,
+"why": "кто"
+},
+"501/24": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"502/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"502/7": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"503/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"503/3": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"504/1": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"504/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"504/3": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"504/5": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"504/7": {
+"strict": 0,
+"generous": 0,
+"why": "git"
+},
+"505/2": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"505/5": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"505/6": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"506/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"508/6": {
+"strict": 0,
+"generous": 0,
+"why": "мелочь"
+},
+"510/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"511/10": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"513/5": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"514/1": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"515/3": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"515/4": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"516/5": {
+"strict": 0,
+"generous": 0,
+"why": "текст"
+},
+"517/8": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"520/3": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+},
+"520/4": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"523/1": {
+"strict": 0,
+"generous": 1,
+"why": "сразу"
+},
+"523/2": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"523/7": {
+"strict": 0,
+"generous": 0,
+"why": "кто"
+},
+"523/8": {
+"strict": 1,
+"generous": 1,
+"why": ""
+},
+"524/8": {
+"strict": 0,
+"generous": 0,
+"why": "сразу"
+}
+},
+"layers": {
+"A": 39,
+"B": 410,
+"C": 182,
+"D": 353
+},
+"layer_read": {
+"A": [
+"86",
+"138/1",
+"166/4",
+"169/6",
+"196",
+"201",
+"265",
+"271/3",
+"294/5",
+"318",
+"327",
+"346",
+"358/1",
+"365/7",
+"410/1",
+"436/1",
+"469/20",
+"480/3",
+"483/3",
+"483/4",
+"484/1",
+"487/20",
+"495/1",
+"496/1",
+"499/6",
+"499/7",
+"499/9",
+"500/5",
+"500/7",
+"501/2",
+"503/3",
+"504/3",
+"505/5",
+"513/5",
+"520/3",
+"523/1",
+"523/8",
+"524/8",
+"358/5"
+],
+"B": [
+"109",
+"117",
+"129",
+"139/2",
+"146/2",
+"160/1",
+"169/1",
+"236",
+"244/1",
+"244/2",
+"244/5",
+"246",
+"269/4",
+"271/8",
+"350",
+"359/9",
+"359/10",
+"377",
+"391/2",
+"469/3",
+"469/13",
+"470/17",
+"471/3",
+"472/4",
+"472/18",
+"487/8",
+"487/10",
+"488/11",
+"489/31",
+"494/3",
+"498/12",
+"499/46",
+"511/10",
+"514/1",
+"523/2",
+"103",
+"141/2",
+"268/5",
+"268/9",
+"355",
+"365/2",
+"470/9",
+"470/12",
+"470/19",
+"470/23",
+"472/10",
+"487/2",
+"489/29",
+"495/11",
+"523/7"
+],
+"C": [
+"72/1",
+"77",
+"88",
+"94",
+"123",
+"150",
+"203",
+"225",
+"255",
+"286",
+"288/1",
+"294/2",
+"320",
+"328",
+"349/2",
+"357/3",
+"362/5",
+"381/4",
+"385/3",
+"402/1",
+"445/2",
+"455/1",
+"460/4",
+"461/3",
+"471/21",
+"485/5",
+"485/11",
+"488/21",
+"493/1",
+"495/7",
+"499/13",
+"499/22",
+"499/28",
+"504/2",
+"516/5",
+"101",
+"128",
+"270/7",
+"392/1"
+],
+"D": [
+"306",
+"336",
+"365/9",
+"385/2",
+"393/1",
+"413/3",
+"418/4",
+"428/5",
+"429/6",
+"444/1",
+"451/5",
+"463/5",
+"495/9",
+"499/47",
+"501/9",
+"270/1",
+"317/2",
+"325/4",
+"341",
+"367/6",
+"425/1",
+"428/4",
+"439/6",
+"473",
+"475/5"
+]
+}
+}
