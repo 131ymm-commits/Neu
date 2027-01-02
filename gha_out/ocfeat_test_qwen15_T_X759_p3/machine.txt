@@ -1,0 +1,10 @@
+начало: 09:06:21
+GITHUB_SHA: 0c2fee04ada8bac836f7017d39f4caa6df18f40c
+GITHUB_RUN_ID: 46816971035
+процессоров: 4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+Mem:           15982        1046       11428          43        3895       14935
+sha256 кода: 4bde4c91e43ac880 2492b916f6d0a648 
+torch потоков: 4 (закреплено 4; os.cpu_count() = 4)
+torch потоков после прогона: 4
+конец: 09:19:57

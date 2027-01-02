@@ -1,0 +1,1539 @@
+{
+ "window": [
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09"
+ ],
+ "series": {
+  "github:agent:claude": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 117824,
+     "point": 128320.9,
+     "in80": false,
+     "in95": false,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 121724,
+     "point": 124295.9,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 116137,
+     "point": 117099.4,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 122339,
+     "point": 119071.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 138739,
+     "point": 132192.4,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 147541,
+     "point": 136156.3,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 150658,
+     "point": 136728.0,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    }
+   ],
+   "mae_log": {
+    "model": 0.052461915135913424,
+    "B1": 0.15887315559135498,
+    "B2": 0.08006678825829942,
+    "B3": 0.09181452529737122
+   },
+   "trend": {
+    "diff": 0.059805609541198734,
+    "z": 0.8849856503475909,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.05337150696586057,
+    "ss_r_minus_profile": 0.023989234262679102,
+    "holds": true
+   }
+  },
+  "github:agent:codex": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 49093,
+     "point": 41291.1,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 44395,
+     "point": 40099.5,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 37201,
+     "point": 37131.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 35187,
+     "point": 37396.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 35132,
+     "point": 40234.9,
+     "in80": false,
+     "in95": false,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 34742,
+     "point": 40986.8,
+     "in80": false,
+     "in95": false,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 32359,
+     "point": 40033.5,
+     "in80": false,
+     "in95": false,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.12161798057660482,
+    "B1": 0.12318906930934682,
+    "B2": 0.13397032112264565,
+    "B3": 0.2115636140686039
+   },
+   "trend": {
+    "diff": -0.052439262829013344,
+    "z": -0.8884364102597935,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.12914113247422987,
+    "ss_r_minus_profile": 0.12234544350189158,
+    "holds": true
+   }
+  },
+  "github:agent:copilot": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 1886,
+     "point": 1138.0,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 1691,
+     "point": 1074.5,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 1275,
+     "point": 934.8,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 1418,
+     "point": 932.3,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 1740,
+     "point": 1162.7,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 1723,
+     "point": 1188.8,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 1701,
+     "point": 1139.2,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    }
+   ],
+   "mae_log": {
+    "model": 0.40876360158579167,
+    "B1": 0.19986102324820468,
+    "B2": 0.40669405107572815,
+    "B3": 0.12513115094329524
+   },
+   "trend": {
+    "diff": 0.34608478368799833,
+    "z": 5.931209658352929,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.11654916828231222,
+    "ss_r_minus_profile": 0.02258558632548258,
+    "holds": true
+   }
+  },
+  "github:agent:cursor": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 13555,
+     "point": 14781.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 13439,
+     "point": 13835.0,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 13372,
+     "point": 13280.7,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 13301,
+     "point": 12949.5,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 14652,
+     "point": 15245.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 14023,
+     "point": 15415.7,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 13981,
+     "point": 15045.9,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.05100446436539231,
+    "B1": 0.060413851261616615,
+    "B2": 0.04849178137910367,
+    "B3": 0.10885975346372666
+   },
+   "trend": {
+    "diff": -0.041111376699758395,
+    "z": -0.37699644258074166,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.007276021332217539,
+    "ss_r_minus_profile": 0.013038333239921446,
+    "holds": false
+   }
+  },
+  "github:agent:devin": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 4158,
+     "point": 4594.8,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 3834,
+     "point": 3913.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 4597,
+     "point": 3037.9,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 4872,
+     "point": 4226.3,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 4717,
+     "point": 4871.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 4231,
+     "point": 4234.3,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 3462,
+     "point": 4865.3,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.14995348993943455,
+    "B1": 0.39860270012544546,
+    "B2": 0.107591618601162,
+    "B3": 0.10662905403293214
+   },
+   "trend": {
+    "diff": 0.11462293960364178,
+    "z": 0.2790436357609768,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.11507717422330999,
+    "ss_r_minus_profile": 0.3183056983057478,
+    "holds": false
+   }
+  },
+  "github:agent:jules": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 13,
+     "point": 9.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 7,
+     "point": 3.4,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 0,
+     "point": 4.8,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 1,
+     "point": 5.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 5,
+     "point": 4.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 55,
+     "point": 5.3,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 23,
+     "point": 3.9,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 1.1043343516824058,
+    "B1": 1.515112853947816,
+    "B2": 1.1249747952933524,
+    "B3": 1.2659476568123753
+   },
+   "trend": {
+    "diff": -0.26538110206633414,
+    "z": -0.20181512703610832,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 13.555934339460395,
+    "ss_r_minus_profile": 11.629782969452027,
+    "holds": true
+   }
+  },
+  "github:bot:dependabot": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 116711,
+     "point": 89464.3,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 107759,
+     "point": 95178.0,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 100025,
+     "point": 75711.1,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 111120,
+     "point": 83462.0,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 223117,
+     "point": 184592.2,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 108062,
+     "point": 114912.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 108445,
+     "point": 98560.0,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.18589997673851957,
+    "B1": 0.26323805285008717,
+    "B2": 0.1501576542161668,
+    "B3": 0.6869165297561014
+   },
+   "trend": {
+    "diff": 0.17011234757699967,
+    "z": 1.17406072675486,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.4568194397235762,
+    "ss_r_minus_profile": 0.09604490671171237,
+    "holds": true
+   }
+  },
+  "github:bot:renovate": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 24036,
+     "point": 22915.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 23746,
+     "point": 24567.6,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 22325,
+     "point": 24921.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 26771,
+     "point": 22911.4,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 32210,
+     "point": 32717.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 26177,
+     "point": 26546.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 28726,
+     "point": 25820.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.0691020973153871,
+    "B1": 0.12933456885370528,
+    "B2": 0.0955593420798103,
+    "B3": 0.1968833181295379
+   },
+   "trend": {
+    "diff": 0.019643493589768468,
+    "z": 0.2386438379145395,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.09414096553376602,
+    "ss_r_minus_profile": 0.048927504036995806,
+    "holds": true
+   }
+  },
+  "github:pr_total": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 1434077,
+     "point": 1447322.8,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 1407050,
+     "point": 1415629.8,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 1232192,
+     "point": 1262759.9,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 1285844,
+     "point": 1295981.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 1567583,
+     "point": 1604777.8,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 1465624,
+     "point": 1545362.0,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 1480956,
+     "point": 1533006.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.022657310100647216,
+    "B1": 0.09347714961883215,
+    "B2": 0.05418087098567449,
+    "B3": 0.12235534719421816
+   },
+   "trend": {
+    "diff": 0.0093271015625227,
+    "z": 0.28520023825778124,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.03782810964957833,
+    "ss_r_minus_profile": 0.0017398642885500927,
+    "holds": true
+   }
+  },
+  "github:issues_total": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 346920,
+     "point": 368156.1,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 344801,
+     "point": 352578.6,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 302780,
+     "point": 321664.5,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 313066,
+     "point": 321101.5,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 352342,
+     "point": 371925.2,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 358401,
+     "point": 375096.3,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 354415,
+     "point": 380112.9,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.04816920025807292,
+    "B1": 0.03944770923156301,
+    "B2": 0.04610244197792187,
+    "B3": 0.04506871432009899
+   },
+   "trend": {
+    "diff": -0.02257537183382219,
+    "z": -0.36820614373402505,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.024193297406765988,
+    "ss_r_minus_profile": 0.0019870433803645116,
+    "holds": true
+   }
+  },
+  "go:versions_per_day": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 102037,
+     "point": 84257.9,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 68573,
+     "point": 79021.5,
+     "in80": false,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 80426,
+     "point": 58523.2,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 60383,
+     "point": 55218.6,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 58793,
+     "point": 78608.6,
+     "in80": false,
+     "in95": false,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 69122,
+     "point": 89983.1,
+     "in80": false,
+     "in95": false,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 120630,
+     "point": 82130.6,
+     "in80": false,
+     "in95": false,
+     "above95": true
+    }
+   ],
+   "mae_log": {
+    "model": 0.23988557216453518,
+    "B1": 0.24590553504962262,
+    "B2": 0.2122735169729165,
+    "B3": 0.20059377323554375
+   },
+   "trend": {
+    "diff": 0.07287688028257122,
+    "z": 0.4088941853526351,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.4379663983880889,
+    "ss_r_minus_profile": 0.45574470952282237,
+    "holds": false
+   }
+  },
+  "gharchive:bytes_per_day": {
+   "cells": [
+    {
+     "date": "2026-12-03",
+     "actual": 99240757,
+     "point": 76821444.1,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-04",
+     "actual": 98521027,
+     "point": 73781043.7,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-05",
+     "actual": 100997930,
+     "point": 88153174.4,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-06",
+     "actual": 97386743,
+     "point": 108852456.5,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-07",
+     "actual": 81127701,
+     "point": 87333790.0,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-08",
+     "actual": 93094856,
+     "point": 70272506.3,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    },
+    {
+     "date": "2026-12-09",
+     "actual": 87366845,
+     "point": 76194668.7,
+     "in80": true,
+     "in95": true,
+     "above95": false
+    }
+   ],
+   "mae_log": {
+    "model": 0.18347658802176728,
+    "B1": 0.2309340319707707,
+    "B2": 0.12310649423890345,
+    "B3": 0.09010307875172176
+   },
+   "trend": {
+    "diff": 0.045831737601282896,
+    "z": 0.14268800418428187,
+    "holds": false
+   },
+   "weekly": {
+    "ss_r": 0.02244283193054578,
+    "ss_r_minus_profile": 0.1639063541509761,
+    "holds": false
+   }
+  }
+ },
+ "patterns": [
+  {
+   "id": "T:github:agent:claude",
+   "kind": "T",
+   "series": "github:agent:claude",
+   "claimed": true,
+   "testable": false,
+   "power": 0.1463824643002712,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": 0.059805609541198734,
+   "z": 0.8849856503475909,
+   "holds": false
+  },
+  {
+   "id": "W:github:agent:claude",
+   "kind": "W",
+   "series": "github:agent:claude",
+   "claimed": true,
+   "testable": true,
+   "power": 0.971544347798964,
+   "false_pass_if_null": 0.028455652201035964,
+   "ss_r": 0.05337150696586057,
+   "ss_r_minus_profile": 0.023989234262679102,
+   "holds": true
+  },
+  {
+   "id": "T:github:agent:codex",
+   "kind": "T",
+   "series": "github:agent:codex",
+   "claimed": true,
+   "testable": false,
+   "power": 0.06977548895445534,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": -1,
+   "diff": -0.052439262829013344,
+   "z": -0.8884364102597935,
+   "holds": false
+  },
+  {
+   "id": "W:github:agent:codex",
+   "kind": "W",
+   "series": "github:agent:codex",
+   "claimed": true,
+   "testable": true,
+   "power": 0.8379548253737495,
+   "false_pass_if_null": 0.16204517462625045,
+   "ss_r": 0.12914113247422987,
+   "ss_r_minus_profile": 0.12234544350189158,
+   "holds": true
+  },
+  {
+   "id": "T:github:agent:copilot",
+   "kind": "T",
+   "series": "github:agent:copilot",
+   "claimed": true,
+   "testable": false,
+   "power": 0.28414382777564023,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": -1,
+   "diff": 0.34608478368799833,
+   "z": 5.931209658352929,
+   "holds": false
+  },
+  {
+   "id": "W:github:agent:copilot",
+   "kind": "W",
+   "series": "github:agent:copilot",
+   "claimed": true,
+   "testable": true,
+   "power": 0.8963015694044747,
+   "false_pass_if_null": 0.1036984305955253,
+   "ss_r": 0.11654916828231222,
+   "ss_r_minus_profile": 0.02258558632548258,
+   "holds": true
+  },
+  {
+   "id": "T:github:agent:cursor",
+   "kind": "T",
+   "series": "github:agent:cursor",
+   "claimed": false,
+   "testable": false,
+   "power": 0.050268348833777565,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": -0.041111376699758395,
+   "z": -0.37699644258074166,
+   "holds": false
+  },
+  {
+   "id": "W:github:agent:cursor",
+   "kind": "W",
+   "series": "github:agent:cursor",
+   "claimed": true,
+   "testable": true,
+   "power": 0.8040490449871844,
+   "false_pass_if_null": 0.19595095501281556,
+   "ss_r": 0.007276021332217539,
+   "ss_r_minus_profile": 0.013038333239921446,
+   "holds": false
+  },
+  {
+   "id": "T:github:agent:devin",
+   "kind": "T",
+   "series": "github:agent:devin",
+   "claimed": true,
+   "testable": false,
+   "power": 0.0826196416134039,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": 0.11462293960364178,
+   "z": 0.2790436357609768,
+   "holds": false
+  },
+  {
+   "id": "W:github:agent:devin",
+   "kind": "W",
+   "series": "github:agent:devin",
+   "claimed": false,
+   "testable": false,
+   "power": 0.7675624293363741,
+   "false_pass_if_null": 0.23243757066362591,
+   "ss_r": 0.11507717422330999,
+   "ss_r_minus_profile": 0.3183056983057478,
+   "holds": false
+  },
+  {
+   "id": "T:github:agent:jules",
+   "kind": "T",
+   "series": "github:agent:jules",
+   "claimed": true,
+   "testable": false,
+   "power": 0.10926036689471513,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": -1,
+   "diff": -0.26538110206633414,
+   "z": -0.20181512703610832,
+   "holds": false
+  },
+  {
+   "id": "W:github:agent:jules",
+   "kind": "W",
+   "series": "github:agent:jules",
+   "claimed": false,
+   "testable": false,
+   "power": 0.6435349060822365,
+   "false_pass_if_null": 0.3564650939177635,
+   "ss_r": 13.555934339460395,
+   "ss_r_minus_profile": 11.629782969452027,
+   "holds": true
+  },
+  {
+   "id": "T:github:bot:dependabot",
+   "kind": "T",
+   "series": "github:bot:dependabot",
+   "claimed": false,
+   "testable": false,
+   "power": 0.051274861745759404,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": 0.17011234757699967,
+   "z": 1.17406072675486,
+   "holds": false
+  },
+  {
+   "id": "W:github:bot:dependabot",
+   "kind": "W",
+   "series": "github:bot:dependabot",
+   "claimed": true,
+   "testable": true,
+   "power": 0.9359573064447122,
+   "false_pass_if_null": 0.0640426935552878,
+   "ss_r": 0.4568194397235762,
+   "ss_r_minus_profile": 0.09604490671171237,
+   "holds": true
+  },
+  {
+   "id": "T:github:bot:renovate",
+   "kind": "T",
+   "series": "github:bot:renovate",
+   "claimed": false,
+   "testable": false,
+   "power": 0.05019257451031456,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": 0.019643493589768468,
+   "z": 0.2386438379145395,
+   "holds": false
+  },
+  {
+   "id": "W:github:bot:renovate",
+   "kind": "W",
+   "series": "github:bot:renovate",
+   "claimed": true,
+   "testable": true,
+   "power": 0.841629705047906,
+   "false_pass_if_null": 0.15837029495209398,
+   "ss_r": 0.09414096553376602,
+   "ss_r_minus_profile": 0.048927504036995806,
+   "holds": true
+  },
+  {
+   "id": "T:github:pr_total",
+   "kind": "T",
+   "series": "github:pr_total",
+   "claimed": true,
+   "testable": false,
+   "power": 0.25243480202011304,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": 0.0093271015625227,
+   "z": 0.28520023825778124,
+   "holds": false
+  },
+  {
+   "id": "W:github:pr_total",
+   "kind": "W",
+   "series": "github:pr_total",
+   "claimed": true,
+   "testable": true,
+   "power": 0.997671541473875,
+   "false_pass_if_null": 0.0023284585261249546,
+   "ss_r": 0.03782810964957833,
+   "ss_r_minus_profile": 0.0017398642885500927,
+   "holds": true
+  },
+  {
+   "id": "T:github:issues_total",
+   "kind": "T",
+   "series": "github:issues_total",
+   "claimed": true,
+   "testable": false,
+   "power": 0.10983287783017037,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": -0.02257537183382219,
+   "z": -0.36820614373402505,
+   "holds": false
+  },
+  {
+   "id": "W:github:issues_total",
+   "kind": "W",
+   "series": "github:issues_total",
+   "claimed": true,
+   "testable": true,
+   "power": 0.9778195942353102,
+   "false_pass_if_null": 0.022180405764689826,
+   "ss_r": 0.024193297406765988,
+   "ss_r_minus_profile": 0.0019870433803645116,
+   "holds": true
+  },
+  {
+   "id": "T:go:versions_per_day",
+   "kind": "T",
+   "series": "go:versions_per_day",
+   "claimed": true,
+   "testable": false,
+   "power": 0.07130650606792022,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": 1,
+   "diff": 0.07287688028257122,
+   "z": 0.4088941853526351,
+   "holds": false
+  },
+  {
+   "id": "W:go:versions_per_day",
+   "kind": "W",
+   "series": "go:versions_per_day",
+   "claimed": true,
+   "testable": true,
+   "power": 0.9215658186286029,
+   "false_pass_if_null": 0.07843418137139713,
+   "ss_r": 0.4379663983880889,
+   "ss_r_minus_profile": 0.45574470952282237,
+   "holds": false
+  },
+  {
+   "id": "T:gharchive:bytes_per_day",
+   "kind": "T",
+   "series": "gharchive:bytes_per_day",
+   "claimed": true,
+   "testable": false,
+   "power": 0.08365510157639383,
+   "false_pass_if_null": 0.050000000000000044,
+   "direction": -1,
+   "diff": 0.045831737601282896,
+   "z": 0.14268800418428187,
+   "holds": false
+  },
+  {
+   "id": "W:gharchive:bytes_per_day",
+   "kind": "W",
+   "series": "gharchive:bytes_per_day",
+   "claimed": false,
+   "testable": false,
+   "power": 0.7708484475457876,
+   "false_pass_if_null": 0.22915155245421237,
+   "ss_r": 0.02244283193054578,
+   "ss_r_minus_profile": 0.1639063541509761,
+   "holds": false
+  },
+  {
+   "id": "O:osm_slope",
+   "kind": "O",
+   "series": "osm",
+   "claimed": false,
+   "testable": false,
+   "power": 0.3721515512912524,
+   "false_pass_if_null": 0.025000000000000022,
+   "direction": -1,
+   "slope": -0.8804673185795162,
+   "se": 0.15128810238302626,
+   "bands": 21,
+   "holds": false
+  },
+  {
+   "id": "U:usgs_b_gt_1",
+   "kind": "U",
+   "series": "usgs",
+   "claimed": true,
+   "testable": true,
+   "power": 0.983455169250506,
+   "false_pass_if_null": 0.016839776050337263,
+   "direction": 1,
+   "holds": null,
+   "why": "оценивается позже: режим score_u после 04.01.2027"
+  }
+ ],
+ "usgs_week": {
+  "m45": 100,
+  "in80": false,
+  "in95": true,
+  "b_week": 1.1023
+ },
+ "drift": {
+  "github:agent:claude": {
+   "29-56": {
+    "n": 28,
+    "median": -0.016519713215951803,
+    "min": -0.01868797434226188,
+    "max": -0.009209799078059078
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.02213929272984494,
+    "min": -0.02762051826434586,
+    "max": -0.01609320623263777
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.028973633405032118,
+    "min": -0.03319870743208497,
+    "max": -0.02327316108404176
+   }
+  },
+  "github:agent:codex": {
+   "29-56": {
+    "n": 28,
+    "median": -0.011604856827217347,
+    "min": -0.01768343040795095,
+    "max": -0.006738017752962122
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.01057398128675402,
+    "min": -0.028184859218802316,
+    "max": -0.0055285412818602
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.012676000735302395,
+    "min": -0.02132431086066333,
+    "max": -0.0051256393624843355
+   }
+  },
+  "github:agent:copilot": {
+   "29-56": {
+    "n": 28,
+    "median": -0.009952992628456059,
+    "min": -0.026323385516027642,
+    "max": 0.013739175883304533
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.006532921041622508,
+    "min": -0.0861589346909728,
+    "max": 0.01786901406078556
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.003223209881569211,
+    "min": -0.030136209150724902,
+    "max": 0.0013157896635194177
+   }
+  },
+  "github:agent:cursor": {
+   "29-56": {
+    "n": 28,
+    "median": -0.00980197759651169,
+    "min": -0.027819539855126862,
+    "max": 0.0
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.015484092315221076,
+    "min": -0.033693845786473275,
+    "max": 0.013737032409913752
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.013644943319960134,
+    "min": -0.055089304887397716,
+    "max": 0.008413608405652084
+   }
+  },
+  "github:agent:devin": {
+   "29-56": {
+    "n": 28,
+    "median": -0.006522467732154702,
+    "min": -0.04588917732694142,
+    "max": 0.014778594096118702
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.006947918768798189,
+    "min": -0.028118066108771878,
+    "max": 0.008860307662400757
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.0020464851463408706,
+    "min": -0.008881929504022779,
+    "max": 0.0112823934908306
+   }
+  },
+  "github:agent:jules": {
+   "29-56": {
+    "n": 28,
+    "median": -0.010705341821569903,
+    "min": -0.12604072089536533,
+    "max": 0.0032626456348161526
+   },
+   "8-28": {
+    "n": 21,
+    "median": 0.0,
+    "min": -0.04512043528047016,
+    "max": 0.0
+   },
+   "1-7": {
+    "n": 7,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.18232155679395468
+   }
+  },
+  "github:bot:dependabot": {
+   "29-56": {
+    "n": 28,
+    "median": -0.0056583563168910445,
+    "min": -0.008603940440544022,
+    "max": -0.004278960735581094
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.005630949379535011,
+    "min": -0.010012849636629184,
+    "max": -0.0019137611235517937
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.0052973110104552745,
+    "min": -0.009648227090119477,
+    "max": -0.004583604086393578
+   }
+  },
+  "github:bot:renovate": {
+   "29-56": {
+    "n": 28,
+    "median": -0.0013634530818764645,
+    "min": -0.0033007315721924613,
+    "max": -0.00033927057153171347
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.002231804121912262,
+    "min": -0.004431924146983235,
+    "max": -0.0009644876425216609
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.0020299276196755756,
+    "min": -0.0033226301472666364,
+    "max": -0.0011201868149193217
+   }
+  },
+  "github:pr_total": {
+   "29-56": {
+    "n": 28,
+    "median": -0.00771900227722444,
+    "min": -0.008749831709140565,
+    "max": -0.0056204607851508825
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.008794977770408607,
+    "min": -0.012402988049993624,
+    "max": -0.00710468379875806
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.009470756905651356,
+    "min": -0.012116434093316641,
+    "max": -0.007074440896616352
+   }
+  },
+  "github:issues_total": {
+   "29-56": {
+    "n": 28,
+    "median": -0.004333403283684589,
+    "min": -0.007138503586075373,
+    "max": -0.0014958806718254891
+   },
+   "8-28": {
+    "n": 21,
+    "median": -0.0016660368905458967,
+    "min": -0.00513926997928138,
+    "max": 0.00409153606371504
+   },
+   "1-7": {
+    "n": 7,
+    "median": -0.0004385593912505925,
+    "min": -0.0015764550401513588,
+    "max": 0.005144296835876361
+   }
+  }
+ },
+ "summary": {
+  "cells": 84,
+  "missing": 0,
+  "in80": 53,
+  "in95": 66,
+  "cov80": 0.6309523809523809,
+  "cov95": 0.7857142857142857,
+  "by_kind": {
+   "T": {
+    "claimed": 9,
+    "testable": 0,
+    "expected_fail_share_if_all_true": null,
+    "expected_pass_share_if_all_null": null,
+    "scored": 0,
+    "failed": 0,
+    "failed_ids": [],
+    "fail_share": null,
+    "wilson95": [
+     null,
+     null
+    ],
+    "not_scored": [],
+    "expected_fail_share_if_all_true_scored": null
+   },
+   "W": {
+    "claimed": 9,
+    "testable": 9,
+    "expected_fail_share_if_all_true": 0.09061180517835789,
+    "expected_pass_share_if_all_null": 0.09061180517835789,
+    "scored": 9,
+    "failed": 2,
+    "failed_ids": [
+     "W:github:agent:cursor",
+     "W:go:versions_per_day"
+    ],
+    "fail_share": 0.2222222222222222,
+    "wilson95": [
+     0.06322510711784671,
+     0.5474110308930111
+    ],
+    "not_scored": [],
+    "expected_fail_share_if_all_true_scored": 0.09061180517835789
+   },
+   "окно (T + W)": {
+    "claimed": 18,
+    "testable": 9,
+    "expected_fail_share_if_all_true": 0.09061180517835789,
+    "expected_pass_share_if_all_null": 0.09061180517835789,
+    "scored": 9,
+    "failed": 2,
+    "failed_ids": [
+     "W:github:agent:cursor",
+     "W:go:versions_per_day"
+    ],
+    "fail_share": 0.2222222222222222,
+    "wilson95": [
+     0.06322510711784671,
+     0.5474110308930111
+    ],
+    "not_scored": [],
+    "expected_fail_share_if_all_true_scored": 0.09061180517835789
+   }
+  },
+  "meta": {
+   "started": "2026-12-12T22:39:57+00:00",
+   "today": "2026-12-10",
+   "run_id": "49035540105",
+   "sha": "af3dc491e82f70a152082bd5adc11d0a3a53de1e"
+  },
+  "refsim_rule": {
+   "observed": 0.2222222222222222,
+   "q": 0.3333333333333333,
+   "share_worlds_ge": 0.27,
+   "verdict": "не отличить от шума"
+  },
+  "e2_defined": true,
+  "e2_outcome": 1
+ }
+}

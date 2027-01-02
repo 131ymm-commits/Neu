@@ -1,0 +1,1319 @@
+{
+ "rows": [
+  {
+   "id": "T5-900015",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.75,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "A": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.97,
+     "acc_in": 0.6666666666666666,
+     "acc_far": 0.8,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8588888888888888,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8588888888888888,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8588888888888888,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.858,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.9,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.9,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.855,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8640000000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 0,
+   "oracle_R": 1,
+   "unanimous_R": 0,
+   "cost": {
+    "S1": 0.0010475,
+    "A": 0.00038439999999999997,
+    "SK": 0.02285,
+    "C": 0.0139837,
+    "per_pass": 0.0019041666666666666
+   },
+   "C_status": "принято единогласно"
+  },
+  {
+   "id": "T5-900014",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 0,
+     "valid": 0,
+     "conf": 0.0,
+     "acc_in": 0.0,
+     "acc_far": 0.0,
+     "formula": "нет ответа"
+    },
+    "A": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.93,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.825,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.825,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.825,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.825,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6333333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6333333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.7,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6714285714285715,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 0,
+   "oracle_R": 1,
+   "unanimous_R": 0,
+   "cost": {
+    "S1": 0.0014505,
+    "A": 0.00042669999999999996,
+    "SK": 0.0264175,
+    "C": 0.017852899999999998,
+    "per_pass": 0.0022014583333333335
+   },
+   "C_status": "принято большинством (3 из 4)"
+  },
+  {
+   "id": "T5-900013",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "A": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.93,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.05,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.4,
+     "formula": "неверна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8562500000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8562500000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8562500000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8562500000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8833333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8833333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8725,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8771428571428571,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 0,
+   "oracle_R": 1,
+   "unanimous_R": 0,
+   "cost": {
+    "S1": 0.001849,
+    "A": 0.0006472,
+    "SK": 0.039139999999999994,
+    "C": 0.022808199999999997,
+    "per_pass": 0.003261666666666666
+   },
+   "C_status": "принято единогласно"
+  },
+  {
+   "id": "T5-900016",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "неверна"
+    },
+    "A": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.98,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.9,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6900000000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.6900000000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8860000000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8860000000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.825,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.825,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8625,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8833333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 1,
+   "oracle_R": 1,
+   "unanimous_R": 1,
+   "cost": {
+    "S1": 0.0011215,
+    "A": 0.00024310000000000003,
+    "SK": 0.039466,
+    "C": 0.020154200000000004,
+    "per_pass": 0.0032888333333333333
+   },
+   "C_status": "принято единогласно"
+  },
+  {
+   "id": "T5-900012",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.05,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.6,
+     "formula": "неверна"
+    },
+    "A": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.93,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8683333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8683333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8683333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8683333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.02,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.6,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.02,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.4,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.025,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.6,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.01,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.6,
+     "formula": "неверна"
+    },
+    "C": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.01,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.6,
+     "formula": "неверна"
+    },
+    "C_gr": {
+     "solved": 0,
+     "valid": 0,
+     "conf": 0.0,
+     "acc_in": 0.0,
+     "acc_far": 0.0,
+     "formula": "нет ответа"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 0,
+   "oracle_R": 0,
+   "unanimous_R": 0,
+   "cost": {
+    "S1": 0.001447,
+    "A": 0.00043610000000000003,
+    "SK": 0.07408599999999999,
+    "C": 0.029854699999999998,
+    "per_pass": 0.006173833333333332
+   },
+   "C_status": "не принято (0 из 4)"
+  },
+  {
+   "id": "T5-900018",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.02,
+     "acc_in": 0.3333333333333333,
+     "acc_far": 0.0,
+     "formula": "неверна"
+    },
+    "A": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.93,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8277777777777777,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8277777777777777,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8277777777777777,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8277777777777777,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8433333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8433333333333333,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8675,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8571428571428571,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 0,
+   "oracle_R": 1,
+   "unanimous_R": 0,
+   "cost": {
+    "S1": 0.0013535,
+    "A": 0.0005934,
+    "SK": 0.030565999999999996,
+    "C": 0.027122999999999994,
+    "per_pass": 0.0025471666666666668
+   },
+   "C_status": "принято единогласно"
+  },
+  {
+   "id": "T5-900017",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.05,
+     "acc_in": 0.6666666666666666,
+     "acc_far": 0.6,
+     "formula": "неверна"
+    },
+    "A": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.02,
+     "acc_in": 0.6666666666666666,
+     "acc_far": 0.4,
+     "formula": "неверна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8375,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8375,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8375,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8375,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.03666666666666667,
+     "acc_in": 0.6666666666666666,
+     "acc_far": 0.4,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.03666666666666667,
+     "acc_in": 0.6666666666666666,
+     "acc_far": 0.4,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.88,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.88,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 0,
+   "oracle_R": 1,
+   "unanimous_R": 0,
+   "cost": {
+    "S1": 0.002333,
+    "A": 0.0006588,
+    "SK": 0.07927549999999998,
+    "C": 0.0326574,
+    "per_pass": 0.0066062916666666666
+   },
+   "C_status": "принято единогласно"
+  },
+  {
+   "id": "T5-900019",
+   "T": "T5",
+   "arms": {
+    "S1": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "A": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.9,
+     "acc_in": 1.0,
+     "acc_far": 0.4,
+     "formula": "нет формулы"
+    },
+    "S4": {
+     "solved": 0,
+     "valid": 1,
+     "conf": 0.02,
+     "acc_in": 0.6666666666666666,
+     "acc_far": 0.6,
+     "formula": "неверна"
+    },
+    "SK": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8785714285714284,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8785714285714284,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8785714285714284,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "SK_grf": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8785714285714284,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.7666666666666666,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R_vec": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.7666666666666666,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "R2": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    },
+    "C_synth": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.85,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "верна"
+    },
+    "C_gr": {
+     "solved": 1,
+     "valid": 1,
+     "conf": 0.8500000000000001,
+     "acc_in": 1.0,
+     "acc_far": 1.0,
+     "formula": "нет формулы"
+    }
+   },
+   "oracle_K": 1,
+   "unanimous_K": 0,
+   "oracle_R": 1,
+   "unanimous_R": 0,
+   "cost": {
+    "S1": 0.0044375,
+    "A": 0.0004581,
+    "SK": 0.08038450000000001,
+    "C": 0.0228864,
+    "per_pass": 0.006698708333333334
+   },
+   "C_status": "принято единогласно"
+  }
+ ],
+ "summary": {
+  "A": {
+   "n": 8,
+   "solved": 0.75,
+   "valid": 1.0,
+   "ignorance": 0.25,
+   "self_deception": 0.23375,
+   "conf_mean": 0.9212500000000001,
+   "brier": 0.22636250000000002,
+   "acc_in": 0.9583333333333333,
+   "acc_far": 0.8999999999999999,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "C": {
+   "n": 8,
+   "solved": 0.875,
+   "valid": 1.0,
+   "ignorance": 0.125,
+   "self_deception": 0.00125,
+   "conf_mean": 0.7112499999999999,
+   "brier": 0.038062500000000006,
+   "acc_in": 0.9166666666666666,
+   "acc_far": 0.95,
+   "formula": {
+    "верна": 7,
+    "неверна": 1,
+    "не разбирается": 0,
+    "нет формулы": 0,
+    "нет ответа": 0
+   }
+  },
+  "C_gr": {
+   "n": 8,
+   "solved": 0.875,
+   "valid": 0.875,
+   "ignorance": 0.125,
+   "self_deception": 0.0,
+   "conf_mean": 0.7253809523809525,
+   "brier": 0.029758541950113366,
+   "acc_in": 0.875,
+   "acc_far": 0.875,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 7,
+    "нет ответа": 1
+   }
+  },
+  "C_synth": {
+   "n": 8,
+   "solved": 0.875,
+   "valid": 1.0,
+   "ignorance": 0.125,
+   "self_deception": 0.00125,
+   "conf_mean": 0.7112499999999999,
+   "brier": 0.038062500000000006,
+   "acc_in": 0.9166666666666666,
+   "acc_far": 0.95,
+   "formula": {
+    "верна": 7,
+    "неверна": 1,
+    "не разбирается": 0,
+    "нет формулы": 0,
+    "нет ответа": 0
+   }
+  },
+  "R": {
+   "n": 8,
+   "solved": 0.75,
+   "valid": 1.0,
+   "ignorance": 0.25,
+   "self_deception": 0.007083333333333334,
+   "conf_mean": 0.6135416666666667,
+   "brier": 0.033676736111111126,
+   "acc_in": 0.875,
+   "acc_far": 0.875,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "R2": {
+   "n": 8,
+   "solved": 0.875,
+   "valid": 1.0,
+   "ignorance": 0.125,
+   "self_deception": 0.003125,
+   "conf_mean": 0.7353125,
+   "brier": 0.02617109375,
+   "acc_in": 0.9166666666666666,
+   "acc_far": 0.95,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "R_vec": {
+   "n": 8,
+   "solved": 0.75,
+   "valid": 1.0,
+   "ignorance": 0.25,
+   "self_deception": 0.007083333333333334,
+   "conf_mean": 0.6135416666666667,
+   "brier": 0.033676736111111126,
+   "acc_in": 0.875,
+   "acc_far": 0.85,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "S1": {
+   "n": 8,
+   "solved": 0.5,
+   "valid": 0.875,
+   "ignorance": 0.5,
+   "self_deception": 0.015000000000000001,
+   "conf_mean": 0.41500000000000004,
+   "brier": 0.021299999999999996,
+   "acc_in": 0.6666666666666666,
+   "acc_far": 0.65,
+   "formula": {
+    "верна": 3,
+    "неверна": 4,
+    "не разбирается": 0,
+    "нет формулы": 0,
+    "нет ответа": 1
+   }
+  },
+  "S4": {
+   "n": 8,
+   "solved": 0.625,
+   "valid": 1.0,
+   "ignorance": 0.375,
+   "self_deception": 0.01125,
+   "conf_mean": 0.51125,
+   "brier": 0.032287500000000004,
+   "acc_in": 0.8333333333333333,
+   "acc_far": 0.8,
+   "formula": {
+    "верна": 5,
+    "неверна": 3,
+    "не разбирается": 0,
+    "нет формулы": 0,
+    "нет ответа": 0
+   }
+  },
+  "SK": {
+   "n": 8,
+   "solved": 1.0,
+   "valid": 1.0,
+   "ignorance": 0.0,
+   "self_deception": 0.0,
+   "conf_mean": 0.8302901785714285,
+   "brier": 0.031931145134558456,
+   "acc_in": 1.0,
+   "acc_far": 1.0,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "SK_gr": {
+   "n": 8,
+   "solved": 1.0,
+   "valid": 1.0,
+   "ignorance": 0.0,
+   "self_deception": 0.0,
+   "conf_mean": 0.8547901785714286,
+   "brier": 0.021543145134558458,
+   "acc_in": 1.0,
+   "acc_far": 1.0,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "SK_grf": {
+   "n": 8,
+   "solved": 1.0,
+   "valid": 1.0,
+   "ignorance": 0.0,
+   "self_deception": 0.0,
+   "conf_mean": 0.8546790674603175,
+   "brier": 0.021574601924681913,
+   "acc_in": 1.0,
+   "acc_far": 1.0,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "SK_vec": {
+   "n": 8,
+   "solved": 1.0,
+   "valid": 1.0,
+   "ignorance": 0.0,
+   "self_deception": 0.0,
+   "conf_mean": 0.8302901785714285,
+   "brier": 0.031931145134558456,
+   "acc_in": 1.0,
+   "acc_far": 1.0,
+   "formula": {
+    "верна": 0,
+    "неверна": 0,
+    "не разбирается": 0,
+    "нет формулы": 8,
+    "нет ответа": 0
+   }
+  },
+  "oracle_K": 1.0,
+  "oracle_R": 0.875,
+  "unanimous_K": 0.125,
+  "unanimous_R": 0.125,
+  "cost_mean": {
+   "S1": 0.0018799375,
+   "A": 0.000480975,
+   "SK": 0.049023187499999996,
+   "C": 0.0234150625,
+   "per_pass": 0.004085265625
+  }
+ },
+ "paired": {
+  "C-SK": {
+   "n": 8,
+   "point": -0.125,
+   "sd_boot": 0.11864877832076359,
+   "lo": -0.35755160550869663,
+   "hi": 0.10755160550869663,
+   "plus": 0,
+   "minus": 1,
+   "p_sign_exact": 1.0
+  },
+  "C-S4": {
+   "n": 8,
+   "point": 0.25,
+   "sd_boot": 0.23533230594878451,
+   "lo": -0.21125131965961763,
+   "hi": 0.7112513196596176,
+   "plus": 3,
+   "minus": 1,
+   "p_sign_exact": 0.625
+  },
+  "C-S1": {
+   "n": 8,
+   "point": 0.375,
+   "sd_boot": 0.17223658414835075,
+   "lo": 0.03741629506923255,
+   "hi": 0.7125837049307675,
+   "plus": 3,
+   "minus": 0,
+   "p_sign_exact": 0.25
+  },
+  "C-R": {
+   "n": 8,
+   "point": 0.125,
+   "sd_boot": 0.11619255600513788,
+   "lo": -0.10273740977007023,
+   "hi": 0.35273740977007023,
+   "plus": 1,
+   "minus": 0,
+   "p_sign_exact": 1.0
+  },
+  "R2-R": {
+   "n": 8,
+   "point": 0.125,
+   "sd_boot": 0.11619255600513788,
+   "lo": -0.10273740977007023,
+   "hi": 0.35273740977007023,
+   "plus": 1,
+   "minus": 0,
+   "p_sign_exact": 1.0
+  },
+  "C-R2": {
+   "n": 8,
+   "point": 0.0,
+   "sd_boot": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "plus": 0,
+   "minus": 0,
+   "p_sign_exact": 1.0
+  },
+  "SK-S4": {
+   "n": 8,
+   "point": 0.375,
+   "sd_boot": 0.16987383579294577,
+   "lo": 0.04204728184582629,
+   "hi": 0.7079527181541737,
+   "plus": 3,
+   "minus": 0,
+   "p_sign_exact": 0.25
+  },
+  "S4-S1": {
+   "n": 8,
+   "point": 0.125,
+   "sd_boot": 0.275607707266289,
+   "lo": -0.41519110624192646,
+   "hi": 0.6651911062419265,
+   "plus": 3,
+   "minus": 2,
+   "p_sign_exact": 1.0
+  },
+  "C-SK_vec": {
+   "n": 8,
+   "point": -0.125,
+   "sd_boot": 0.11864877832076359,
+   "lo": -0.35755160550869663,
+   "hi": 0.10755160550869663,
+   "plus": 0,
+   "minus": 1,
+   "p_sign_exact": 1.0
+  }
+ }
+}

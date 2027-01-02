@@ -1,0 +1,7 @@
+начало: 04:17:34
+GITHUB_SHA: e3852a6fdc075e8f19987fa8da6e6ecf1fcf6f63
+GITHUB_RUN_ID: 46808719190
+процессоров: 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+python 3.13.18 numpy 2.5.3
+sha256 кода: 90970e27d02557ea

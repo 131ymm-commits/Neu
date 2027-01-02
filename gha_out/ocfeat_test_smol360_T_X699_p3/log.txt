@@ -1,0 +1,18 @@
+копия задания = шаблон: код 0, 0 с
+сверка хешей: совпало (620 файлов)
+сверка хешей: код 0, 1 с
+версии: python 3.13.18 torch 2.11.0+cpu transformers 5.20.2 numpy 2.5.3
+начало: 07:40:56
+GITHUB_SHA: ba8b91fb390716751742f80ab02b9413069508df
+GITHUB_RUN_ID: 46817023827
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Mem:           15983        1050       11402          44        3918       14932
+sha256 кода: 4bde4c91e43ac880 2492b916f6d0a648 
+[    0.1 с] фаза testF | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[    7.4 с] HuggingFaceTB/SmolLM2-360M-Instruct a10cc1512eabd3dde888204e902eca88bddb4951 загружена за 4.0 с; ревизия a10cc1512eabd3dde888204e902eca88bddb4951
+[  447.7 с] T_X699_p3 | задач 1100 | время 440.3 с, 0.4 с на задачу
+[  448.1 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_smol360_T_X699_p3/answers_SmolLM2-360M-Instruct.json
+извлечение: код 0, 449 с
+конец: 07:48:25

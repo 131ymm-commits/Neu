@@ -1,0 +1,4 @@
+gha_out/cvo01_pilot1d/answers_n12.json: {"commit": "e9d4086b5faba6f9796226ded10eb31d901428be", "error": null, "model": "claude-haiku-5-5", "seconds": 464.1, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+файлов: 1; с полем error: 0; без вывода: 0; другого вида: 0; с меткой сбоя задания: 0
+gha_out/cvo01_pilot1d/answers_n8.json: {"commit": "e9d4086b5faba6f9796226ded10eb31d901428be", "error": null, "model": "claude-haiku-5-5", "seconds": 617.3, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+файлов: 1; с полем error: 0; без вывода: 0; другого вида: 0; с меткой сбоя задания: 0

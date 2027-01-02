@@ -1,0 +1,32 @@
+search…
+  agent:claude: последние сутки {'date': '2026-12-09', 'count': 150658, 'flag': False}
+  agent:codex: последние сутки {'date': '2026-12-09', 'count': 32359, 'flag': False}
+  agent:copilot: последние сутки {'date': '2026-12-09', 'count': 1701, 'flag': False}
+  agent:cursor: последние сутки {'date': '2026-12-09', 'count': 13981, 'flag': False}
+  agent:devin: последние сутки {'date': '2026-12-09', 'count': 3462, 'flag': False}
+  agent:jules: последние сутки {'date': '2026-12-09', 'count': 23, 'flag': False}
+  bot:dependabot: последние сутки {'date': '2026-12-09', 'count': 108445, 'flag': False}
+  bot:renovate: последние сутки {'date': '2026-12-09', 'count': 28726, 'flag': False}
+  search: 379.2 с
+search_total…
+  search_total: 94.2 с
+go…
+  go: 519.6 с
+gharchive…
+  gharchive: 15.6 с
+usgs…
+  usgs: 0.9 с
+osm…
+  osm: 502.4 с
+drift_search…
+  agent:claude: последние сутки {'date': '2026-12-01', 'count': 121548, 'flag': False}
+  agent:codex: последние сутки {'date': '2026-12-01', 'count': 45508, 'flag': False}
+  agent:copilot: последние сутки {'date': '2026-12-01', 'count': 1764, 'flag': False}
+  agent:cursor: последние сутки {'date': '2026-12-01', 'count': 14513, 'flag': False}
+  agent:devin: последние сутки {'date': '2026-12-01', 'count': 4589, 'flag': False}
+  agent:jules: последние сутки {'date': '2026-12-01', 'count': 3, 'flag': False}
+  bot:dependabot: последние сутки {'date': '2026-12-01', 'count': 238078, 'flag': False}
+  bot:renovate: последние сутки {'date': '2026-12-01', 'count': 31578, 'flag': False}
+  drift_search: 3189.0 с
+drift_total…
+  drift_total: 764.3 с

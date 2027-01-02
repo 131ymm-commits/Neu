@@ -1,0 +1,18 @@
+копия задания = шаблон: код 0, 0 с
+сверка хешей: совпало (620 файлов)
+сверка хешей: код 0, 0 с
+версии: python 3.13.18 torch 2.11.0+cpu transformers 5.20.2 numpy 2.5.3
+начало: 06:39:04
+GITHUB_SHA: ba8b91fb390716751742f80ab02b9413069508df
+GITHUB_RUN_ID: 46817023827
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Mem:           15983        1007       11449          43        3914       14975
+sha256 кода: 4bde4c91e43ac880 2492b916f6d0a648 
+[    0.1 с] фаза testF | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   27.7 с] HuggingFaceTB/SmolLM2-1.7B-Instruct 31b70e2e869a7173562077fd711b654946d38674 загружена за 25.1 с; ревизия 31b70e2e869a7173562077fd711b654946d38674
+[ 1729.3 с] T_X749_p3 | задач 1100 | время 1701.6 с, 1.547 с на задачу
+[ 1730.0 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_smol17_T_X749_p3/answers_SmolLM2-1.7B-Instruct.json
+извлечение: код 0, 1731 с
+конец: 07:07:55

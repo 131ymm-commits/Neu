@@ -1,0 +1,4 @@
+[    0.1 с] фаза testF | сред 1 | задач 1100
+[    9.6 с] HuggingFaceTB/SmolLM2-360M-Instruct a10cc1512eabd3dde888204e902eca88bddb4951 загружена за 6.8 с; ревизия a10cc1512eabd3dde888204e902eca88bddb4951
+[  395.8 с] T_X649_p3 | задач 1100 | время 386.2 с, 0.351 с на задачу
+[  396.1 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_smol360_T_X649_p3/answers_SmolLM2-360M-Instruct.json

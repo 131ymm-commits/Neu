@@ -1,0 +1,9 @@
+начало: 04:43:40
+GITHUB_SHA: 52f21b27d08e914375dc32de32d39dc3a1585804
+GITHUB_RUN_ID: 46811832700
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Mem:           15983        1136       12423          44        2797       14847
+заданий «длины» (обучение FEAT-L): 35
+sha256 кода: c8f984ef743bd4d1 4bde4c91e43ac880 8332c379cedfbd1d 
+конец: 05:02:02

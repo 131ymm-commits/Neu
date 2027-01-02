@@ -1,0 +1,10 @@
+начало: 11:07:30
+GITHUB_SHA: d331fe3105700f587dcfb6b6f72c4f82a43c0d15
+GITHUB_RUN_ID: 46867915708
+процессоров: 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+python 3.13.18 numpy 2.5.3
+sha256 explore.py: efc469d2653a3e16
+sha256 score.py: 4af9185f9764fe19
+sha256 test_score.py: f933a9f36e451785
+конец: 11:08:37

@@ -1,0 +1,1 @@
+версии: python 3.13.18 torch 2.11.0+cpu transformers 5.20.2 numpy 2.5.3

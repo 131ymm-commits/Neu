@@ -1,0 +1,10 @@
+GITHUB_SHA: 4fb428424a38f82bc316fc3f5445e054ed66a626
+GITHUB_RUN_ID: 48403893154
+sha256 cvo.py: 3adba9bc281dd88c
+sha256 test_cvo.py: 4c0ea9b919bc93ad
+sha256 pilot_report.py: 6fe728c0ee8f5375
+sha256 gha_out/cvo01_pilot1/items_pilot1.json: 0ebb52500b168ea9
+sha256 gha_out/cvo01_pilot1/answers_pilot1.json: bc859f3461eaccd2
+проверки кода на заглушках: код 0, 4 с
+остаток на этап 2 и тест (10 − 0,3 − траты пилота 1): 8.3168 $
+разбор: код 0, 2 с

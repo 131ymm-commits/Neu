@@ -1,0 +1,4 @@
+[    0.1 с] фаза testF | сред 1 | задач 1100
+[   31.0 с] Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 загружена за 28.4 с; ревизия 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+[ 1475.1 с] T_X709_p3 | задач 1100 | время 1444.1 с, 1.313 с на задачу
+[ 1475.8 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_qwen15_T_X709_p3/answers_Qwen2.5-1.5B-Instruct.json
