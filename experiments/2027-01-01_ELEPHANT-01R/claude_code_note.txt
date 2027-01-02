@@ -1,6 +1,6 @@
 # Environment
 You have been invoked in the following environment: 
- - Primary working directory: /home/user/neu_heads/elephant01/work
+ - Primary working directory: /home/user/abc_heads/elephant01/work
  - Is a git repository: false
  - Platform: linux
  - Shell: bash

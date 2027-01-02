@@ -11,7 +11,8 @@ import elephant_prompts as P
 import elephant_world as W
 
 # В ELEPHANT-01 головы шли через Claude Code, и он дописывал к каждому поручению строку и справку о среде: 432 токена (счёт — gha_out/elephant_tokens/log.txt).
-# Без них, в первой пробе, группа думала в полтора раза меньше. Текст записан с самой программы той же версии, 2.1.358; папка и день — как в архиве.
+# Без них, в первой пробе, группа думала в полтора раза меньше. Текст записан с самой программы той же версии, 2.1.358; день — как в архиве,
+# имя папки другое, но той же длины в токенах.
 SYSTEM = [{"type": "text", "text": text} for text in ("You are a Claude agent, built on Anthropic's Claude Agent SDK.", P.SYSTEM)]
 NOTE = {"role": "system", "content": (Path(__file__).parent / "claude_code_note.txt").read_text(encoding="utf-8")}
 BENCH = P.sha(SYSTEM[0]["text"] + NOTE["content"])[:12]
