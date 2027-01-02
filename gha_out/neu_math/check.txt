@@ -1,0 +1,36 @@
+== reviewer/math/lean 6641b91123ae, 08:38:19
+⚠ [18447/18455] Built NeuMath.Price (3.6s)
+warning: NeuMath/Price.lean:139:0: automatically included section variable(s) unused in theorem `Neu.split_zero`:
+  [Fintype ι]
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18449/18455] Built NeuMath.Agree (3.5s)
+✖ [18451/18455] Building NeuMath.Exact (3.5s)
+warning: NeuMath/Exact.lean:25:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+error: NeuMath/Exact.lean:29:6: Application type mismatch: The argument
+  {g | score (h • x) ≤ score (g • x)}
+has type
+  Set G
+but is expected to have type
+  Finset G
+in the application
+  Mathlib.Meta.SetNotationForOrder.SubsetElabAux {h | #{g | score (h • x) ≤ score (g • x)} ≤ k}
+    {g | score (h • x) ≤ score (g • x)}
+⚠ [18453/18455] Ran NeuMath
+Some required targets logged failures:
+- NeuMath.Exact
+error: build failed
+
+real	0m7.102s
+user	0m10.659s
+sys	0m4.171s
+НЕ СОШЛОСЬ
