@@ -15,13 +15,23 @@ import statistics as st
 import sys
 from pathlib import Path
 
-import old  # noqa: F401
-from turn_analyze import NAMES, pair
+import old
+import elephant_analyze as A
+from turn_analyze import NAMES, pair, table
 from turn_tables import num, show
 
 ORDER = ("link", "turn", "one", "barelink", "bareturn", "bareone")
 SETS = {"три ветви со справкой": ORDER[:3], "три ветви без справки": ORDER[3:], "все шесть ветвей": ORDER}
 SIZES = (("короче 40 тысяч", 0, 40_000), ("от 40 до 128 тысяч", 40_000, 128_000), ("128 тысяч и длиннее", 128_000, 10**9))
+
+
+def archive() -> dict[str, dict]:
+    """Те же две ветви на 42 папках ELEPHANT-01: 32 папки проверки и 10 папок пробы."""
+    before = {"one": {}, "link": {}}
+    for place, span in (("test", "2001-2032"), ("pilot", "1011-1020")):
+        for arm, part in table({"one": span, "link": span}, A.load(str(old.OLD / place))[0], share=1.0)[0].items():
+            before[arm] |= part
+    return before
 
 
 def length(one: dict, group: dict) -> list[dict]:
@@ -72,6 +82,8 @@ def main() -> None:
     found = json.loads(Path(sys.argv[1]).read_text())
     arms, out = found["по папкам"], {}
     out["длина"] = {where: length(arms[one], arms[group]) for where, one, group in (("со справкой", "one", "link"), ("без справки", "bareone", "barelink")) if {one, group} <= arms.keys()}
+    before = archive()
+    out["длина"] = {"архив, со справкой": length(before["one"], before["link"]), **out["длина"]}
     show("обёртка|ответ одной головы|папок|решила одна голова|решила группа|перевес группы|точных итогов из 6: одна голова|группа", [[where, row["ответ одной головы"], str(row["папок"]), str(row["решено, одна голова"]), str(row["решено, группа"]),
           num(row["решено, группа"] - row["решено, одна голова"], 0, True), *(num(row[f"точных итогов, {who}"] / row["папок"], 1) if row["папок"] else "—" for who in ("одна голова", "группа"))] for where, rows in out["длина"].items() for row in rows])
     if set(ORDER) <= arms.keys():
