@@ -1,0 +1,40 @@
+Ветки Claude и коммиты сверх main:
+  origin/claude/nice-heisenberg-gh62kj              3 
+  origin/claude/nice-mayer-hnhuq8                  24 
+  origin/claude/pensive-albattani-hzfvhj           68 
+  origin/claude/pensive-franklin-1y9fv5          1581 
+  origin/claude/practical-pasteur-86vf4h          894 
+  origin/claude/rattle-translate                   14 
+  origin/claude/upbeat-dirac-0t7vu0                30 
+  origin/claude/zealous-carson-87we1s             464 
+
+Файлы, где хотя бы одна пара веток сталкивается: 18
+  .claude/agents/reviewer.md                                 пар 1
+  CLAIMS.md                                                  пар 14
+  CLAUDE.md                                                  пар 5
+  claims.jsonl                                               пар 14
+  docs/PRIORITY.md                                           пар 20
+  docs/PROGRAM.md                                            пар 2
+  docs/PROJECT_MAP.md                                        пар 14
+  docs/PROPOSALS_INVENTORY.md                                пар 14
+  journal/DECISIONS.md                                       пар 14
+  journal/ERRORS.md                                          пар 27
+  journal/SELF_CALIBRATION.md                                пар 14
+  journal/support_bits.json                                  пар 5
+  journal/support_track.jsonl                                пар 1
+  reviewer/track.jsonl                                       пар 1
+  tools/ledger.py                                            пар 1
+  tools/reviewer_track.py                                    пар 1
+  tools/self_calibration.py                                  пар 9
+  tools/test_reviewer_track.py                               пар 1
+Меняли в двух ветках, но сливается без столкновения: 0 []
+
+Номера утверждений с разным текстом в разных ветках:
+   C-130 practical-pasteur-86vf4h: KIDLAB-01, MODLAB-6 (одна задача — счётчик mod 8, чтение от …; zealous-carson-87we1s: OCSHUF-01 (9 голов Pythia, сложение; тест на ответах OCMIX-0…; nice-mayer-hnhuq8: NUMERO-01: формулы из π, e, φ, γ, δ (до 4 констант, без целы…
+   C-131 practical-pasteur-86vf4h: KIDLAB-01, MODLAB-6: weight decay 0,05 (p *= 1 − lr·wd после…; zealous-carson-87we1s: OCFEAT-01 (семь малых открытых голов ocdiv.CROWD; «тысячи»: …; nice-mayer-hnhuq8: NUMERO-02: формулы из π, e, φ, γ, δ (до 4 констант), подобра…
+   C-132 practical-pasteur-86vf4h: KIDLAB-01, MODLAB-6, описательно (вне решений предрегистраци…; zealous-carson-87we1s: OCFEAT-01 (те же условия, PREREG 99b60e64): пара FEAT-L (выб…
+   C-133 practical-pasteur-86vf4h: SOCIAL-01 (мир SOCIAL, kid/social.py: пара GRU-малышей, A ви…; zealous-carson-87we1s: OCFEAT-01 (те же условия, PREREG 99b60e64): заявка POST-CV, …
+   C-134 practical-pasteur-86vf4h: SOCIAL-2 (разведка, мир SOCIAL, сиды 0–11, 300 000 шагов; бю…; zealous-carson-87we1s: CVO-01 (Haiku 5.5, effort low; T5, n0 12, 101 задача; PREREG…
+   C-135 practical-pasteur-86vf4h: SOCIAL-2 (разведка, сиды 0–11): рой из 8 малых мозгов с язык…; zealous-carson-87we1s: CVO-01 (Haiku 5.5, effort low; T5, n0 12, 101 задача; PREREG…
+
+Номера ERRORS с разным заголовком в разных ветках: 0

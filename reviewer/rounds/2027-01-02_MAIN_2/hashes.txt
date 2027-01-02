@@ -1,0 +1,25 @@
+git-суммы предмета и данных на коммите ed840ab7
+a8339c056c4c53a4a97bb16ab2b2f3b6a73ff449  docs/2027-01-02_course.md
+6344662a1f039c544836afd4988d8b85ac5c4704  docs/EVALUATOR.md
+a7f2ac78b4e66a8649d5fe1e77f969b3bbc3d72c  docs/PROGRAM.md
+eae6f7e44fceb9ce9f37f946721b7333d02046ae  docs/PROJECT_MAP.md
+b63f4e7026539865d5d6e2fbe262defac9a3c36e  CLAUDE.md
+67314ade6a9756b4ea93de14cdb131373a44159c  docs/PROPOSALS_INVENTORY.md
+970e5762028c3cf83a23037f8098840a2d4d34a6  journal/DECISIONS.md
+b364c4e108a0b9f4db20465bb1c7530d100a7629  journal/ERRORS.md
+4f5af5ea33a85c7353fb369260b855418c5ddb4a  docs/2027-01-02_math_round1.md
+c9a66d9d4571f59b7def7338a061b1bdfb0ad3bc  docs/2027-01-02_arbiter_8.md
+371b5f14a3fdb51c835291faeb6bb57766588c81  experiments/2027-01-02_JUDGE-00/REPORT.md
+846d2676e72d4cd08f7a86aff49547a6feb1e44b  claims.jsonl
+34a6847c787e2c708c8bd2281a2b1798811cff3d  experiments/2026-12-07_ORBIT-01/REPORT-ORBIT-01.md
+024f28193d74aa7fb52eb446fc123f63573e91c8  experiments/2027-01-02_JUDGE-00/check_report.py
+2fedee1870754d3ab2fe26934557c52f641c5425  docs/2027-01-02_course/count_work.py
+0a9587f784c232d32aee6d94450431aede62464a  docs/2027-01-02_course/test_count_work.py
+fb8e4af626029cbb5dfc26b5c2590ac126c14d81  docs/2027-01-02_course/check_texts.py
+e8c4ff30f55f90e50175aa362edfa0ad865dfdfe  docs/2027-01-02_course/coverage.py
+1b8081ae7228d7592e2e32f56248563da703e45a  docs/2027-01-02_course/work3.json
+3134a6d16f9c5946206e546abce8875dac0e1307  gha_out/judge00b/posthoc.json
+b4eeb0593bb27677391293296662b7dd61c2aebd  experiments/2027-01-01_ELEPHANT-01R/REPORT-ELEPHANT-01R.md
+ветка zealous-carson, коммит 13c1ca57aae13d16af14c06c3c25c27223127a73
+a5cadc6839594ab0782c72675d9630422a4f2e73  reports/Многоагентные системы против одного агента.md
+abd4689327cdc241865fe4ffcbbddc459ab7c01e  gha_out/streams01_score/score.json

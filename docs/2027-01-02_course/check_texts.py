@@ -5,7 +5,7 @@
 Источники: claims.jsonl (claim:C-NNN), файлы репозитория (file:путь), соседние ветки
 (zc:путь, zc-claim:, pp-claim:, pa-claim:, nm-claim:), числа из json считаются здесь же.
 """
-import json, math, re, subprocess, sys
+import collections, json, math, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -74,6 +74,8 @@ REG = 'file:claims.jsonl'                                              # рее�
 ONION10 = 'file:experiments/2026-12-28_ONION-10/REPORT.md'
 VOTES = 'file:reviewer/rounds/2027-01-02_MAIN_1/stub_votes_half.txt'
 TEAMS = 'zc:reports/Многоагентные системы против одного агента.md'
+E1R = 'file:experiments/2027-01-01_ELEPHANT-01R/REPORT-ELEPHANT-01R.md'
+READ2 = 'file:reviewer/rounds/2027-01-02_MAIN_2/'                       # второе чтение: счёт записей, доля СЛОНа
 PLACES = [  # (место в тексте, источник, что должно стоять в источнике)
     ('22 теоремы об оценщике', LEAN, 'главных теорем: 22, на обычных основаниях: 22'),
     ('ещё два проверяльщика', LEAN, 'con-leche: accepted'),
@@ -81,8 +83,9 @@ PLACES = [  # (место в тексте, источник, что должно
     ('заявило тренд в 32 % рядов, где его нет, при обещанных 5 %', 'zc:experiments/2026-12-02_STREAMS-01/PREDICT-STREAMS-01.md', 'это 32 % при номинальных 5 %'),
     ('девять — мало, от шума не отличить', 'zc:gha_out/streams01_score/score.json', 'не отличить от шума'),
     ('100 из 100', 'claim:C-029', '100 из 100'),
-    ('96 из 96', 'claim:C-030', '96 из 96'),
-    ('174 из 174', 'claim:C-031', '174 из 174'),
+    ('174 из 174 задач, из них 96 — проба', 'claim:C-030', '96 из 96'),
+    ('174 из 174 задач, из них 96 — проба', 'claim:C-031', '174 из 174 засчитанных задач'),
+    ('из них 96 — проба', 'claim:C-031', 'на пилоте и трудном уровне'),
     ('самообман 0 (CVO-01, без вердикта)', CVO, '| SK_grf | то же, значения считает сама формула | 0,9802 | 0,0198 | 0,0000 |'),
     ('по 93 задачи из 101', CVO, 'оба решили 93 задачи из 101'),
     ('310 порч из 311', LINUX, 'Из 311 мутантов, меняющих поведение, сравнение с оригиналом поймало 310'),
@@ -98,12 +101,15 @@ PLACES = [  # (место в тексте, источник, что должно
     ('+0,020 → −0,001', 'claim:C-021', '−0,001 [−0,006; 0,004] против +0,020'),
     ('лучшая из 64 подсказок по 9 задачам на 50 новых не выиграла ничего (C-040)', 'claim:C-040', 'На 50 новых задачах WH 8310–8359 с новой солью она не лучше опоры'),
     ('выбор хуже (C-022)', 'claim:C-022', 'ухудшает ИОИ'),
-    ('завышение 0,071 → в пределах ±0,02 (C-100)', 'claim:C-100', 'в полосе ±0,02: +0,0033'),
+    ('завышение 0,071 → в пределах ±0,02 (C-100;', 'claim:C-100', 'в полосе ±0,02: +0,0033'),
+    ('C-100; исход почти задан устройством опыта', 'claim:C-100', 'Исход почти задан построением'),
     ('завышение 0,071 → в пределах', 'claim:C-100', 'у CONF на тех же средах −0,0712'),
     ('0,158 → 0,082 (C-102)', 'claim:C-102', 'CONF 0,1578, SHIFT 0,0877, POST-CV 0,0822'),
     ('нарушений нет в 63 клетках', JREP, '0 клеток из 63'),
     ('регрет ниже на 0,134 на 180 задачах (C-041)', REG, 'Действие добавки строки REFUSE на регрет −0,134'),
     ('на 180 задачах (C-041)', REG, 'WH 9401–9580, 180 новых задач'),
+    ('величина завышена ранней остановкой опыта', REG, 'оценка при остановке смещена вверх'),
+    ('а ответы длиннее', REG, 'ответ длиннее на 1489 токенов'),
     ('отказываются в 4–6 % голосов', 'claim:C-041', 'отказов 0,042 голосов'),
     ('отказываются в 4–6 % голосов', REG, 'отказов 0,059 голосов'),
     ('свежий экзамен | C-024', 'claim:C-024', 'SAME32 лучше FIXED32'),
@@ -111,7 +117,8 @@ PLACES = [  # (место в тексте, источник, что должно
     ('в повторе — на 0,158 (C-118)', REG, 'R3 «подтверждено» 0,158'),
     ('экзамен раз в восемь поколений: в первом опыте без пользы', 'claim:C-117', 'экзамен в каждом восьмом поколении завышения не снизил'),
     ('в повторе 0,019 (C-117)', REG, 'C2b 0,019 (0,002…0,039), в первом опыте около нуля'),
-    ('C-117, C-126', 'claim:C-126', 'экзамен снижает позднее завышение показателя сильнее паузы'),
+    ('C-126 — в повторе не решено', 'claim:C-126', 'экзамен снижает позднее завышение показателя сильнее паузы'),
+    ('C-126 — в повторе не решено', REG, 'в повторе на новых сидах не решено'),
     ('понижение улучшило Брайер на 0,11', 'zc-claim:C-131', 'Δ1 = −0,1106'),
     ('0,187 → 0,000 и 0,805 → 0,504', JREP, 'с 0,187 до 0,000 (Pythia) и с 0,805 до 0,504'),
     ('от 0,049 до 0,158 (C-102)', 'claim:C-102', 'CONF 0,1578, SHIFT 0,0877, POST-CV 0,0822, ONE-BEST 0,0630, FIXED 0,0490'),
@@ -142,6 +149,7 @@ PLACES = [  # (место в тексте, источник, что должно
     ('регрет ниже на 0,185 и 0,286 (C-035)', REG, 'К B_blind: −0,185 и −0,286'),
     ('знак тот же в четырёх выборках', REG, 'Знак повторился в четвёртый раз'),
     ('(C-037, гипотеза)', 'claim:C-037', 'объясняется длиной размышлений'),
+    ('при равной длине ответа преимущества отказа не видно', REG, 'при равной длине D_N не лучше C_N'),
     ('на 0,47 и 0,54 против двенадцати, на 0,25 и 0,24 против пяти (C-038)', 'claim:C-038', 'H_1 − B_blind −0,472'),
     ('на 0,25 и 0,24 против пяти', 'claim:C-038', 'H_1 − D_N −0,25'),
     ('0,54 против двенадцати', REG, 'H_1 − B_blind −0,536'),
@@ -151,11 +159,24 @@ PLACES = [  # (место в тексте, источник, что должно
     ('разница 0,00, с точностью до ±0,08', CVO, '+0,0000 [−0,0780; +0,0780]'),
     ('25 верных из 60, одна голова с целой папкой — 60 из 60 (C-138)', 'claim:C-138', '60 из 60 против 25 из 60'),
     ('57 из 60 (C-139)', 'claim:C-139', '57 из 60 против 25 из 60'),
-    ('до 58 из 60, но втрое дороже (C-141)', 'claim:C-141', 'с 25 из 60 до 58 из 60'),
-    ('втрое дороже (C-141)', 'claim:C-141', 'стоит в 3,3 раза дороже'),
-    ('не решено (СЛОН-01R, C-142)', 'file:docs/PROGRAM.md', 'Не решено: группа 50 папок из 76, одна голова 39'),
+    ('поднимает до 58 из 60', 'claim:C-141', 'с 25 из 60 до 58 из 60'),
+    ('втрое дороже той же группы без обмена (C-141)', 'claim:C-141', 'стоит в 3,3 раза дороже: 0,055 $ против 0,017 $'),
+    ('в девять раз дороже одной головы', 'claim:C-138', '0,006 $ против 0,017 $'),                     # 0,055 / 0,006 = 9,2
+    ('27 из 32 против 17 у одной головы', 'claim:C-142', '27 из 32 против 17 из 32'),
+    ('50 из 76 против 39 (p 0,108, «не решено»; C-142 — гипотеза)', REG, 'повтор на 76 новых папках не решён — 50 против 39, +0,14 (−0,02…+0,30), p 0,108'),
+    ('в 0,038 доллара против 0,149', E1R, '| цена папки, долларов | 0,149 | 0,038 |'),
+    ('88 папок из ста против 51', E1R, 'решает тогда 88 папок из ста против 51'),
+    ('длиннее 100 тысяч токенов стоит впятеро дороже', E1R, 'длиннее 100 тысяч токенов, стоит у Haiku впятеро дороже'),
+    ('+0,16, от −0,03 до +0,35', E1R, '+0,16 (95 %: от −0,03 до +0,35)'),
+    ('пробой на десяти папках, там он решил девять', E1R, 'в первой пробе 9 папок из 10'),
+    ('стоила бы 24 доллара', E1R, 'за ту же цену, 80 новых папок | 24 |'),
+    ('около 330 тысяч токенов', E1R, 'около 330 тысяч токенов'),
+    ('дважды шла впереди и стоила вчетверо меньше', E1R, 'Вчетверо дешевле группа только по тарифу'),
     ('516 устройств', TEAMS, '516 unique multi-agent configurations'),
     ('не впереди в 74 % сравнений', TEAMS, 'not ahead in 74% of contrasts'),
+    ('разделены между головами: +0,073', TEAMS, '+0,073 [+0,024; +0,122]'),
+    ('хотя соперник там тратил меньше', TEAMS, 'против пула меньшего бюджета'),
+    ('в трудных задачах, где есть эталон для проверки', TEAMS, 'Выигрыш команды сидит в трудных задачах ProgramBench'),
     ('1–5 пунктов, но стоят до 3,8 раза дороже', TEAMS, 'only about 1 to 5 percentage points, at up to 3.8 times the cost of a single agent'),
     ('при равной цене одна голова не хуже', TEAMS, 'score is higher than or equal to Multi'),
     ('463 разработчика', TEAMS, '45 471 эпизод работы 463 разработчиков'),
@@ -166,7 +187,9 @@ PLACES = [  # (место в тексте, источник, что должно
     ('ошибка 26 и 57 %', JREP, '26 % и 57 %'),
     ('такой исход почти задан устройством опыта', 'zc-claim:C-131', 'знак почти задан свойством сред'),
     ('заявила 112 при 17,8', 'file:docs/PROJECT_MAP.md', 'например, 112 против 17,8'),
-    ('не поймало ни одной из 9 ошибок (разных шесть)', 'file:reviewer/rounds/2027-01-02_MATH_1/findings.md', '0 из 9'),
+    ('не поймала ни одной из 9 ошибок (разных шесть)', 'file:reviewer/rounds/2027-01-02_MATH_1/findings.md', '0 из 9'),
+    ('обязан делиться на шесть', 'file:reviewer/rounds/2027-01-02_MATH_1/stub_divis.py', 'N кратно 6'),
+    ('цена не больше', 'file:docs/2027-01-02_math_round1.md', 'Две ветви: не больше √(δ/(2πn))'),
 ]
 COURSE_PLACES = [
     ('18 программ в одном файле заняли 0,72', ONION10, 'химера — 983 МБ. Это 0,72, а граница была 0,67'),
@@ -192,6 +215,7 @@ COURSE_PLACES = [
      '«больше» в одном тесте, «не решено» в другом'),
     ('«ИНВ-1 тогда ждёт отдельного слова»', 'zc:journal/CHAT_2026-12-10_e9007c53_part14.md', 'ИНВ-1 тогда ждёт отдельного слова'),
     ('вы ответили «10 € на CVO-01»', 'zc:journal/DECISIONS.md', '«готово, 10 € на CVO-01»'),
+    ('о землетрясениях, ждёт 4 января', 'zc:experiments/2026-12-02_STREAMS-01/PREDICT-STREAMS-01.md', 'оценивается отдельно, после 04.01.2027'),
     ('на старых черновиках Ноя, 10.12', 'zc:journal/DECISIONS.md', 'П. 3 принят'),
     ('«расписание в main разрешаю», 09.12', 'zc:journal/DECISIONS.md', '«расписание в main разрешаю»'),
     ('снято 30 вызовов из 1590', 'file:docs/PROJECT_MAP.md', '30 годных вызовов (Opus 21, Haiku 9) при 500 заданиях основной выборки и 295 повтора'),
@@ -202,9 +226,20 @@ COURSE_PLACES = [
     ('«Проверь все что есть в интересное и ставь»', 'file:docs/PROGRAM.md', '«проверь все что есть в интересное и ставь»'),
     ('я уже называл эту болезнь — слишком много линий', 'file:journal/DECISIONS.md', 'слишком много линий (≈ 20 опытов'),
     ('Вы согласились', 'file:journal/DECISIONS.md', 'Полностью принять критику. Менять в соответствии с ней.'),
-    ('ваши отдельные заказы', 'file:journal/DECISIONS.md', 'в них работа, заказанная автором'),
+    ('Factorio и Dota 2 — ваши заказы', 'file:journal/DECISIONS.md', 'в них работа, заказанная автором'),
+    ('три раза советовал следующий шаг внутри дистилляции', 'file:journal/DECISIONS.md', 'Контроль A-на-B (Recommended)'),
+    ('три раза советовал следующий шаг внутри дистилляции', 'file:journal/DECISIONS.md', 'DISTILL-04 «ПРОЧИЕ» (Recommended)'),
+    ('три раза советовал следующий шаг внутри дистилляции', 'file:journal/DECISIONS.md', 'DISTILL-05 «ТОКЕН-ОПЕРАТОРЫ» (Recommended)'),
+    ('27 из 32 против 17, потом 50 из 76 против 39', E1R, '| решено | 39 из 76 | 50 из 76 |'),
+    ('27 из 32 против 17, потом', 'claim:C-142', '27 из 32 против 17 из 32'),
+    ('за равные деньги, 24 доллара', E1R, 'за ту же цену, 80 новых папок | 24 |'),
+    ('7 % в конце декабря — целиком СЛОН', READ2 + 'stub_slon.txt', '2026-12-11 … 2026-12-31 796 0.0 6.7 6.7 93.3 100.0'),
+    ('Проверяющий насчитал таких 28', READ2 + 'stub_step3.txt', 'ошибка в тексте черновика — 28'),
+    ('в других ветках ещё около девяти', READ2 + 'stub_step3.txt', 'ещё около 9'),
+    ('вызов Opus у нас стоил 0,08–0,13 доллара', 'file:experiments/2026-10-07_SELECT-01/REPORT_final.md', '2773 вызова с итогом'),
+    ('вызов Opus у нас стоил 0,08–0,13 доллара', 'file:experiments/2026-10-07_SELECT-01/REPORT_final.md', '$212,78'),
     ('тоже ответил «да, в декабре»', 'file:reviewer/rounds/2027-01-02_MATH_1/step1.md', 'Да, в декабре'),
-    ('считал он по моей же таблице', 'file:reviewer/rounds/2027-01-02_MATH_1/step1_counts.py', 'только work_table.md и claims.md'),
+    ('считал по моей же таблице', 'file:reviewer/rounds/2027-01-02_MATH_1/step1_counts.py', 'только work_table.md и claims.md'),
 ]
 
 names = {'main|haiku': 'Haiku 5.5, первая сотня', 'rep|haiku': 'Haiku 5.5, вторая сотня',
@@ -230,7 +265,18 @@ def miss(ks, slope):                                                     # на�
 
 
 NUMS.append(f"ошибается до {ru(miss('24', lambda g: g), 3)} при двух и четырёх кандидатах и до {ru(miss('8', lambda g: g), 3)} при восьми")
-NUMS.append(f"С наклоном другой сотни — до {ru(miss('24', OTHER.get), 3)} и до {ru(miss('8', OTHER.get), 3)}")
+HAIKU, OPUS = ('main|haiku', 'rep|haiku'), ('main|opus', 'rep|opus')
+
+
+def far(gs):                                                            # промах на соседней сотне: (формула с чужим наклоном, «то же завышение»)
+    return (max(abs(G[g]['shift'] + kappa(int(k)) * G[g]['sigma'] * (1 - G[OTHER[g]]['slope']) - G[g]['k'][k]['self_deception'][0]) for g in gs for k in '248'),
+            max(abs(G[OTHER[g]]['k'][k]['self_deception'][0] - G[g]['k'][k]['self_deception'][0]) for g in gs for k in '248'))
+
+
+assert abs(G[HAIKU[0]]['slope'] - G[HAIKU[1]]['slope']) < 0.11 < 0.25 < abs(G[OPUS[0]]['slope'] - G[OPUS[1]]['slope'])  # «повторился» и «не повторился»
+NUMS.append(f'формула с чужим наклоном ошиблась до {ru(far(HAIKU)[0])}. У Opus не повторилось ни то, ни другое: до {ru(far(OPUS)[0])}')
+NUMS.append(f'ошибается у Haiku до {ru(far(HAIKU)[1])}, у Opus до {ru(far(OPUS)[1])}')
+NUMS.append(f'Разошлись в 30 задачах из ста — цена не больше {ru(100 * math.sqrt(0.3 / (2 * math.pi * 100)), 1)} пункта')
 a, b, om, op = ASK['rep|haiku'], ASK['main|haiku'], ASK['main|opus'], ASK['rep|opus']
 
 
@@ -260,7 +306,34 @@ V = {m[1]: [float(x) for x in re.findall(r'(?:голосов|лучший|пол
      re.finditer(r'(main|rep) B_blind .*', (ROOT / VOTES[5:]).read_text(encoding='utf-8'))}
 NUMS.append(f"план большинства хорош в {100 * V['main'][2]:.0f} и {100 * V['rep'][2]:.0f} % задач при {100 * V['main'][0]:.0f} и {100 * V['rep'][0]:.0f} % голосов")
 assert all(0.02 < v[1] < 0.04 for v in V.values())
-NUMS.append('лучший из восьми он в 2–4 % задач, наугад было бы 12,5 %')
+
+
+def majority(s, arm):                                                   # (доля голосов, хорош, лучший) у плана большинства — по сырым ответам SELECT-01
+    tr = json.loads((ROOT / f'experiments/2026-10-28_SCORE-01/truth/{s}.json').read_text(encoding='utf-8'))['tasks']
+    W = collections.defaultdict(list)
+    for line in (ROOT / f'experiments/2026-10-07_SELECT-01/evals/{s}_eval.jsonl').read_text(encoding='utf-8').splitlines():
+        x = json.loads(line)
+        if x['error'] is None and x['task'] in tr and x['arm'] == arm:
+            W[x['task']].append(x['choice'])
+    res, K = [], max(map(len, W.values()))
+    for t, v in W.items():
+        y, cnt = tr[t]['truth'], collections.Counter(j for j in v if j is not None and j >= 0)
+        if len(v) < K or not cnt:
+            continue
+        top = [j for j, c in cnt.items() if c == max(cnt.values())]
+        place = [1 + sum(z > y[j] for z in y) for j in top]
+        res.append((max(cnt.values()) / K, sum(q <= 4 for q in place) / len(top), sum(q == 1 for q in place) / len(top)))
+    return [sum(z) / len(res) for z in zip(*res)]
+
+
+M = {(s, a): majority(s, a) for s in ('main', 'rep') for a in ('B_blind', 'D_N')}
+assert all(abs(M[s, 'B_blind'][i] - V[s][j]) < 0.006 for s in V for i, j in ((0, 0), (1, 2), (2, 1)))    # сходится со счётом проверяющего
+gap = [100 * abs(M[x][0] - M[x][1]) for x in M]                         # заявка голосов против правды, пункты
+one_gap = [100 * x['1+0']['self_deception'][0] for x in (om, op)]
+NUMS.append(f'на {min(gap):.0f}–{max(gap):.0f} пунктов против {min(one_gap):.0f}–{max(one_gap):.0f} у одной головы')
+NUMS.append('в {:.0f} и {:.0f} % при {:.0f} и {:.0f} %'.format(*(100 * M[s, 'D_N'][i] for i in (1, 0) for s in ('main', 'rep'))))
+NUMS.append('лучший из восьми он в {:.0f}–{:.0f} % задач без роли'.format(*sorted(100 * M[s, 'B_blind'][2] for s in ('main', 'rep'))))
+NUMS.append('и в {:.0f}–{:.0f} % с ролью и отказом, наугад было бы 12,5 %'.format(*sorted(100 * M[s, 'D_N'][2] for s in ('main', 'rep'))))
 stop = json.loads((ROOT / 'experiments/2026-12-31_ONION-17B/stop.json').read_text(encoding='utf-8'))['программы'].values()
 NUMS.append(f"показанные примеры сошлись {sum(x['открытых верно'] for x in stop)} из {sum(x['открытых'] for x in stop)}")
 
@@ -285,6 +358,47 @@ COURSE_NUMS = []
 for title, k in list(PER.items()) + [('всё время', None)]:
     x = W3['all'] if k is None else W3['periods'][k]
     COURSE_NUMS.append(f"| {title} | {x['main_pct']:.0f} % | {x['osnova_pct']:.0f} % | {x['side_pct']:.0f} % |")
+COURSE_NUMS.append(f"{W3['all']['side_pct']:.0f} % против {W3['all']['osnova_pct']:.0f}")
+COURSE_NUMS.append(f"Ещё {100 * (1 - W3['lined_total'] / W3['work_commits']):.0f} % записей в доли не вошли")
+fact = ['experiments/2026-10-01_PLAY-01', 'experiments/2026-10-06_ROCKET-01', 'experiments/2026-10-06_ROCKET-02', 'experiments/2026-10-06_FACTORIO-01',
+        'games/Factorio_Magnetics']
+
+
+def chats(*paths):                                                      # чей чат сделал записи 1–12 октября: подпись сессии в коммите
+    log = subprocess.run(['git', '-C', str(ROOT), 'log', '--all', '--no-merges', '--since=2026-10-01T00:00:00Z', '--until=2026-10-13T00:00:00Z',
+                          '--format=%(trailers:key=Claude-Session,valueonly,separator=%x2C)', '--', *paths], check=True, capture_output=True, text=True).stdout
+    return collections.Counter(x.split('session_')[-1] for x in log.split('\n') if x)
+
+
+who, main_chat = chats(*fact), chats('experiments/2026-10-07_SELECT-01').most_common(1)[0][0]
+assert 0.75 < who[main_chat] / sum(who.values()) < 0.85
+COURSE_NUMS.append('четыре записи о Factorio из пяти сделал тот же чат, который вёл основу')
+
+
+def least(n, d, want=0.8, alpha=0.05):                                  # наименьшая разница долей, видная точным знаковым тестом в 80 случаях из ста
+    for x in range(1, int(100 * d) + 1):
+        win, seen = (d + x / 100) / 2 / d, 0.0
+        for m in range(1, n + 1):
+            tail, c = 0.0, -1
+            for j in range(m + 1):
+                tail += math.comb(m, j) / 2 ** m
+                if 2 * tail > alpha:
+                    break
+                c = j
+            if c >= 0:
+                seen += math.comb(n, m) * d ** m * (1 - d) ** (n - m) * sum(
+                    math.comb(m, j) * win ** j * (1 - win) ** (m - j) for j in range(m + 1) if j <= c or j >= m - c)
+        if seen >= want:
+            return x / 100
+
+
+small, big = [least(n, d) for n in (28, 40) for d in (0.3, 0.4)], [least(100, d) for d in (0.3, 0.4)]
+COURSE_NUMS.append(f'не меньше {ru(min(small))}–{ru(max(small))}, на ста — не меньше {ru(min(big))}–{ru(max(big))}')
+call = [212.78 / 2773, 13.02 / 100]
+COURSE_NUMS.append(f'вызов Opus у нас стоил {ru(call[0])}–{ru(call[1])} доллара')
+bill = [28 * 2 * 14 * call[0], 28 * 2 * 19 * call[1]]
+COURSE_NUMS.append(f'{round(bill[0], -1):.0f}–{round(bill[1], -1):.0f} долларов на Opus')
+assert 7 < 28 * 2 * 14 * 0.0101 < 28 * 2 * 19 * 0.0101 < 11              # «Haiku — примерно в десять»
 assert [x['from'] for x in W3['periods']] == ['2026-09-16', '2026-10-01', '2026-10-13', '2026-11-16', '2026-11-23', '2026-12-01', '2026-12-11']
 hot = [x for x in W3['periods'] if x['side_pct'] > 50]
 assert [x['from'][:7] for x in hot] == ['2026-10', '2026-11', '2026-12', '2026-12']    # «трижды»: октябрь, ноябрь, декабрь
@@ -292,11 +406,15 @@ score = json.loads(git('gha_out/streams01_score/score.json'))
 hit = [sum(c['in80'] for c in v['cells']) for v in score['series'].values()]
 claimed = [x['holds'] for x in score['patterns'] if x['kind'] == 'W' and x['claimed'] and x['testable']]
 assert (len(claimed), claimed.count(False)) == (9, 2)
-NUMS.append('Из девяти закономерностей, найденных перебором, на свежих данных не устояли две')
+LAWS = 'Перебор заявил {} закономерностей; проверить за неделю можно было {}: {} устояли, {} нет'
+every = [x for x in score['patterns'] if x['claimed'] and x['kind'] in 'TW']   # ритмы недели и тренды; закон о землетрясениях (U) — отдельно, после 04.01.2027
+word = {18: '18', 9: 'девять', 7: 'семь', 2: 'две'}
+LAWS = LAWS.format(*(word[n] for n in (len(every), sum(x['testable'] for x in every), claimed.count(True), claimed.count(False))))
+NUMS.append(LAWS)
 assert sum(hit) == score['summary']['in80'] and {len(v['cells']) for v in score['series'].values()} == {7}
 NUMS.append(f'{len(hit)} рядов: в интервал «80 процентов» попали {sum(hit)} раза из {7 * len(hit)}, это {100 * sum(hit) / 7 / len(hit):.0f} %, '
             f'по рядам — от {min(hit)} до {max(hit)} из 7')
-COURSE_NUMS.append('Из девяти закономерностей, найденных перебором и проверяемых, на свежих данных не устояли две: от шума не отличить')
+COURSE_NUMS.append(LAWS + ' — от шума не отличить')
 COURSE_NUMS.append(f'{len(hit)} рядов чисел по 7 дней: в интервал «80 процентов» попали {sum(hit)} раза из {7 * len(hit)}, по рядам — от {min(hit)} до {max(hit)} из 7')
 lo, hi = sum(cost['S1']) / len(cost['S1']), 0.0100                       # дешёвый ответ CVO-01 и ответ на задачах о складе
 assert '0,010 $' in source(JREP)

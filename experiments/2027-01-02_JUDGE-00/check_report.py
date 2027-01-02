@@ -40,8 +40,15 @@ def ask(g, k):
     return f"{n(h)} | {pn(a['self_deception'][0])} | {n(a['brier'])} | {n(h * (1 - c) ** 2 + (1 - h) * c * c)}"
 
 
-def far_err(ks):
-    return max(abs(g['k'][k]['self_deception'][0] - g['k'][k]['formula_far']) for g in P['groups'].values() for k in ks)
+def far_err(names, ks='248'):                                          # промах формулы с наклоном соседней сотни
+    return max(abs(P['groups'][g]['k'][k]['self_deception'][0] - P['groups'][g]['k'][k]['formula_far']) for g in names for k in ks)
+
+
+def same(names, ks='248'):                                             # соперник: «завышение будет как на соседней сотне»
+    return max(abs(P['groups'][g]['k'][k]['self_deception'][0] - P['groups'][OTHER[g]]['k'][k]['self_deception'][0]) for g in names for k in ks)
+
+
+slope = lambda g: P['groups'][g]['slope']
 
 
 votes = [[float(x) for x in re.findall(r'(?:голосов|половине) (0\.\d+)', l)] for l in
@@ -52,7 +59,10 @@ W = [
     (f'от {n(max(sd(g, 1) for g in S))} до {n(min(sd(g, 1) for g in S))}', 'честность при k = 1'),
     (f'завышены на {n(min(sd(g) for g in S))}–{n(max(sd(g) for g in S))}', 'самообман при k = 8'),
     (f"не больше чем на {n(err('24'))} при двух и четырёх кандидатах и на {n(err('8'))} при восьми", 'ошибка формулы со своим наклоном'),
-    (f"С наклоном другой сотни — до {n(far_err('24'))} и до {n(far_err('8'))}", 'ошибка формулы с чужим наклоном'),
+    (f"С наклоном другой сотни — до {n(far_err((H, RH)))} у Haiku и до {n(far_err((O, RO)))} у Opus", 'ошибка формулы с чужим наклоном'),
+    (f"У Haiku наклоны {n(slope(H), 2)} и {n(slope(RH), 2)}, разность {n(abs(P['pair']['haiku']['slope_diff']))} ± {n(P['pair']['haiku']['se'])}", 'наклон Haiku'),
+    (f"у Opus {n(slope(O), 2)} и {n(slope(RO), 2)}, разность {n(abs(P['pair']['opus']['slope_diff']))} ± {n(P['pair']['opus']['se'])}", 'наклон Opus'),
+    (f"ошибается там до {n(same((H, RH)))}, у Opus — до {n(same((O, RO)))}", 'соперник «как на соседней сотне»'),
     (f'план большинства хорош в {100 * votes[0][1]:.0f} и {100 * votes[1][1]:.0f} % задач, выбор одного вызова Opus — в '
      f"{100 * A[O]['1+0']['hit'][0]:.0f} и {100 * A[RO]['1+0']['hit'][0]:.0f} % при заявке {100 * A[O]['1+0']['claim']:.0f} %", 'одна линейка'),
     (f'Промах у Opus — {n(far(O))} и {n(far(RO))}', 'чужой наклон'),
