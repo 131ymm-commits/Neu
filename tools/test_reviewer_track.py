@@ -195,6 +195,25 @@ def main():
             chk('44 после последнего покрытого раунда (A 2) — три раунда; последний заход — 3', m.arbiter_gap(rr, dd) == (3, 3))
             chk('44а без заходов — все раунды', m.arbiter_gap(rr, os.path.join(dd, 'нет')) == (None, 6))
             chk('44б history не считается', m.arbiter_gap(rr + [dict(op='history', experiment='E', round=1)], dd) == (3, 3))
+        # 45. вторая функция проверяющего: раунды математика не смешиваются с его раундами (слова автора 02.01.2027)
+        base = [dict(op='round', experiment='Q', round=1, stage='обход', kind='обход', findings=[dict(id='1', p=0.9, short='к')]),
+                dict(op='verdict', experiment='Q', round=1, id='1', verdict='верно', harm='малый')]
+        math = [dict(op='round', experiment='Q', round=2, stage='обход', kind='математика', findings=[dict(id='М-01', p=0.5, short='п'), dict(id='М-02', p=0.5, short='без вердикта')]),
+                dict(op='verdict', experiment='Q', round=2, id='М-01', verdict='неверно', harm='малый')]
+        a, b = m.split(base + math)
+        chk('45 строки математика отделены, порядок сохранён', a == base and b == math)
+        write(T, base + math)
+        code, out = run(T, '--brief')
+        chk('45а brief: у проверяющего Брайер 0.01 на 1, у математика 0.25', 'Брайер 0.01 на 1' in out and 'математик: раундов 1, параллелей и находок 2' in out and 'неверно 1, без вердикта 1, Брайер 0.25' in out)
+        code, out = run(T, '--open')
+        chk('45б open: находка математика без вердикта видна', 'Q раунд 2 № М-02' in out and 'М-01' not in out)
+        code, out = run(T)
+        chk('45в сводка: находок проверяющего 1, блок «математик» отдельно', json.loads(out)['находок'] == 1 and json.loads(out)['математик']['находок'] == 2)
+        write(T, base)
+        code, out = run(T)
+        chk('45г без раундов математика блока нет', code == 0 and 'математик' not in json.loads(out))
+        ok, lines = m.stage_check(base + math, 'Q', 'обход')
+        chk('45д замок этапа видит и раунд математика: находка без вердикта — не закрыт', not ok)
     n_ok = sum(c for _, c in res)
     print(f'{n_ok} из {len(res)}' + (f'; пропущено: {", ".join(skipped)}' if skipped else ''))
     return 0 if n_ok == len(res) else 1

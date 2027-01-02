@@ -12,6 +12,7 @@
                раунды до правила (коммит 8b9007f9) поля `stage` не имеют, и замок их не проверяет;
   op=verdict — пишет автор кода после проверки находки: верно | частично | неверно | не проверено;
   op=outcome — пишет автор кода после итогов: исход предсказания проверяющего (1 — критерий выполнен, 0 — нет);
+  раунд с полем kind="математика" — вторая функция (с 02.01.2027): находки — его параллели и леммы; сводка считает их отдельно;
   op=history — раунды до 15.12.2026, собранные из отчётов; уверенности p там нет, вердикт — как записан в отчёте.
 Брайер находок: верно = 1, частично = 0,5, неверно = 0; «не проверено» и находки без вердикта не считаются.
 Брайер предсказаний — отдельно, только по предсказаниям с исходом. Предсказания без исхода не печатаются:
@@ -35,6 +36,7 @@ TRACK = os.path.join(ROOT, 'reviewer', 'track.jsonl')
 DOCS = os.path.join(ROOT, 'docs')  # записки арбитров docs/*_arbiter_N.json (поле population)
 SCORE = {'верно': 1.0, 'частично': 0.5, 'неверно': 0.0}
 VERDICTS = ('верно', 'частично', 'неверно', 'не проверено')
+MATH = 'математика'  # поле kind: вторая функция проверяющего (слова автора 02.01.2027); его калибровка — отдельно
 STAGES = ('замысел', 'пилот', 'регистрация', 'итог', 'отчёт', 'разбор', 'обход')
 
 
@@ -65,6 +67,13 @@ def build(rows):
                               p=f.get('p'), short=f.get('short', ''), verdict=verdict,
                               harm=(v or {}).get('harm', f.get('harm'))))
     return rounds, finds
+
+
+def split(rows):
+    """(строки проверяющего, строки математика). Раунд математика — kind="математика"; вердикты и исходы идут за раундом."""
+    k = lambda r: (str(r.get('experiment')), str(r.get('round')))
+    mine = {k(r) for r in rows if r.get('op') in ('round', 'history') and r.get('kind') == MATH}
+    return [r for r in rows if k(r) not in mine], [r for r in rows if k(r) in mine]
 
 
 def read_predictions(r):
@@ -303,7 +312,9 @@ def main(argv):
         ok, lines = stage_check(rows, argv[i + 1], argv[i + 2], acc)
         print('\n'.join(lines))
         sys.exit(0 if ok else 1)
+    rows, math = split(rows)
     s, finds = summary(rows)
+    sm, fm = summary(math) if math else (None, [])
     if '--brief' in argv:
         if not rows:
             print('  проверяющий: послужной список пуст (reviewer/track.jsonl)')
@@ -317,12 +328,18 @@ def main(argv):
         g = s['раундов после последнего арбитра']
         print(f"  арбитр: последний заход {s['последний арбитр']}, раундов после него {g} (каденция — 3)"
               + (" — АРБИТР ПРОСРОЧЕН (ERRORS № 459)" if g >= 3 else ""))
+        if sm:
+            v = sm['вердикты']
+            print(f"  математик: раундов {sm['раундов']}, параллелей и находок {sm['находок']}, верно {v['верно']}, частично {v['частично']}, "
+                  f"неверно {v['неверно']}, без вердикта {sm['без вердикта']}" + (f", Брайер {sm['Брайер уверенности']}" if 'Брайер уверенности' in sm else ''))
         return
     if '--open' in argv:
-        for f in finds:
+        for f in finds + fm:
             if f['verdict'] is None:
                 print(f"{f['experiment']} раунд {f['round']} № {f['id']}: {f['short']} (p {f['p']})")
         return
+    if sm:
+        s['математик'] = {k: v for k, v in sm.items() if 'арбитр' not in k and 'мутант' not in k}
     if '--json' in argv:
         json.dump(s, open(argv[argv.index('--json') + 1], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(s, ensure_ascii=False, indent=1))

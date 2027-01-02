@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Числа REPORT.md — из json. Слева место в тексте (как написано), справа — откуда число. Запуск: python3 -I check_report.py"""
+import json
+import os
+import sys
+
+D = os.path.dirname(os.path.abspath(__file__))
+G = os.path.join(D, '..', '..', 'gha_out')
+C, R, P = (json.load(open(os.path.join(G, f))) for f in ('judge00/curve.json', 'judge00/rows.json', 'judge00b/posthoc.json'))
+T = open(os.path.join(D, 'REPORT.md'), encoding='utf-8').read()
+H, O, RH, RO = 'main|haiku', 'main|opus', 'rep|haiku', 'rep|opus'
+S = C['score']
+n = lambda x, d=3: f'{x:.{d}f}'.replace('.', ',').replace('-', '−')
+pn = lambda x, d=3: ('+' if x > 0 else '') + n(x, d)
+sd = lambda g, k=8, w='сама': S[g]['k'][str(k)]['self_deception'][w][0]
+br = lambda g, w: S[g]['k']['8']['brier'][w]
+rnd, com = (lambda g, f=f: S[g]['k']['8'][f][0] for f in ('random_part', 'common_part'))
+pct = lambda g: f'{100 * rnd(g) / sd(g):.0f}'
+err = lambda ks: max(abs(g['k'][k]['self_deception'][0] - g['k'][k]['formula_own']) for g in P['groups'].values() for k in ks)
+far = lambda g: abs(P['groups'][g]['k']['8']['self_deception'][0] - P['groups'][g]['k']['8']['formula_far'])
+A = P['ask']
+V = C['votes']
+cl = lambda s: C['claims'][s]
+ab = [x['boot_over_half'] for x in R['m05']['new'].values()]
+q = lambda w: R['m05'][w]['R2 wc CONF']['quarter_over_half']
+by = {}
+for r in R['rows']:
+    by.setdefault(r['set'], []).append(r)
+m06 = {r['set']: r['лучшая'] for r in R['m06']}
+m07 = [r for r in R['m07'] if r['set'] == 'others2']
+
+
+def ask(g, k):
+    a = A[g][k]
+    return f"{n(a['hit'][0])} | {pn(a['self_deception'][0])} | {n(a['brier'])}"
+
+
+W = [
+    (f'от {n(max(sd(g, 1) for g in S))} до {n(min(sd(g, 1) for g in S))}', 'честность при k = 1'),
+    (f'завышены на {n(min(sd(g) for g in S))}–{n(max(sd(g) for g in S))}', 'самообман при k = 8'),
+    (f"не больше чем на {n(err('24'))} при двух и четырёх кандидатах и на {n(err('8'))} при восьми", 'ошибка формулы со своим наклоном'),
+    (f'Промах у Opus — {n(far(O))} и {n(far(RO))}', 'чужой наклон'),
+    (f'У Haiku {pct(H)} и {pct(RH)} % самообмана случайны', 'доля случайной части'),
+    (f'завышает уже только на {n(sd(H, 8, "ещё раз"))} и {n(sd(RH, 8, "ещё раз"))}', 'повторный вопрос'),
+    (f'Opus дал {pct(O)} % и {pct(RO)} %', 'доля случайной части Opus'),
+    (f"дают {100 * A[H]['6+0']['hit'][0]:.0f} и {100 * A[RH]['6+0']['hit'][0]:.0f} %", 'шесть вызовов'),
+    (f"план {100 * V['rep|B_blind']['n']['12']['claim']:.0f}–{100 * V['main|B_blind']['n']['12']['claim']:.0f} % голосов, лучший он в {100 * V['rep|B_blind']['n']['12']['hit']:.0f}–{100 * V['main|B_blind']['n']['12']['hit']:.0f} % задач", 'голоса'),
+    (f"Брайер {n(br(O, 'сама'))} против {n(br(O, 'одно число'))}", 'Б8'),
+    (' и '.join(f"{g[0]:+.0f} [{g[1]:+.0f}; {g[2]:+.0f}]".replace('-', '−') for g in (cl('main')['growth_1_to_8'], cl('rep')['growth_1_to_8'])), 'Б14'),
+    (f"({n(sd(H, 8, 'стянутая'))} и {n(sd(RH, 8, 'стянутая'))}), у Opus нет ({n(sd(O, 8, 'стянутая'))} и {pn(sd(RO, 8, 'стянутая'))})", 'Б7'),
+    (f"{n(sd(O, 8, 'другая голова'))} против {pn(sd(O))}", 'Б10б'),
+    (f'({n(rnd(O))} против {n(com(O))}), во второй наоборот ({n(rnd(RO))} против {n(com(RO))})', 'Б4'),
+    (' и '.join(f"{100 * (cl(s)['k']['8']['formula'] / cl(s)['k']['8']['self_deception']['сама'][0] - 1):.0f} %" for s in ('main', 'rep')), 'Б15'),
+    (f'у {sum(.9 <= x <= 1.1 for x in ab)} из 8', 'А5'),
+    (f"{n(q('new'), 2)} на трёх новых средах, {n(q('seen'), 2)} на тринадцати прежних", 'А5б'),
+    (f"({n(A[RH]['6+0']['hit'][0])} против {n(A[RO]['1+0']['hit'][0])}), в основной нет ({n(A[H]['6+0']['hit'][0])} против {n(A[O]['1+0']['hit'][0])})", 'В8'),
+    (f"с {n(m06['pythia_new']['self0'])} до {n(m06['pythia_new']['self1'])} (Pythia) и с {n(m06['others2']['self0'])} до {n(m06['others2']['self1'])} (семь", 'М-06'),
+    (f"расхождение до {n(max(abs(r['z']) for r in m07), 2)} ошибки", 'М-07'),
+    (f"({n(R['m03']['ratio'])} против 0,34)", 'М-03'),
+    (f"| один вызов | {ask(H, '1+0')} | {ask(RH, '1+0')} |", 'таблица, 1'),
+    (f"| два: выбор + заявка | {ask(H, '1+1')} | {ask(RH, '1+1')} |", 'таблица, 1 + 1'),
+    (f"| три, среднее | {ask(H, '3+0')} | {ask(RH, '3+0')} |", 'таблица, 3'),
+    (f"| шесть, среднее | {ask(H, '6+0')} | {ask(RH, '6+0')} |", 'таблица, 6'),
+    (f"| шесть, среднее, заявка стянута | {ask(H, '6+0 стянутая')} | {ask(RH, '6+0 стянутая')} |", 'таблица, 6 стянутая'),
+    (f"| шесть: 5 + 1 | {ask(H, '5+1')} | {ask(RH, '5+1')} |", 'таблица, 5 + 1'),
+    (f"на {n(P['pair']['opus']['slope_diff'])} ± {n(P['pair']['opus']['se'])}", 'разность наклонов Opus'),
+    (f"вызов Opus — {n(P['cost'][O])} и {n(P['cost'][RO])} $", 'цена'),
+    (f"нужно {min(g['tasks_needed'] for g in P['groups'].values())}–{max(g['tasks_needed'] for g in P['groups'].values())} задач", 'сколько задач'),
+    (f"{100 * P['votes']['rep|D_N']['best'][0]:.0f}–{100 * P['votes']['main|D_N']['best'][0]:.0f} %", 'D_N'),
+    (f"слепые {100 * P['votes']['rep|B_blind']['best'][0]:.0f}–{100 * P['votes']['main|B_blind']['best'][0]:.0f} %", 'слепые голоса'),
+]
+bad = [(w, v) for v, w in W if v not in T]
+for w, v in bad:
+    print('НЕТ В ОТЧЁТЕ:', w, '→', v)
+print(f'мест {len(W)}, не сошлось {len(bad)}')
+sys.exit(bool(bad))
