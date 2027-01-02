@@ -157,6 +157,7 @@ PLACES = [  # (место в тексте, источник, что должно
     ('Большую часть прибавки дал промпт, меньшую — повтор', CVO, '| S4 − S1 | +0,3564 |'),
     ('меньшую — повтор', CVO, '| SK − S4 | +0,1881 |'),
     ('разница 0,00, с точностью до ±0,08', CVO, '+0,0000 [−0,0780; +0,0780]'),
+    ('На арифметике разница не больше ±0,08 (CVO-01)', CVO, '+0,0000 [−0,0780; +0,0780]'),
     ('25 верных из 60, одна голова с целой папкой — 60 из 60 (C-138)', 'claim:C-138', '60 из 60 против 25 из 60'),
     ('57 из 60 (C-139)', 'claim:C-139', '57 из 60 против 25 из 60'),
     ('поднимает до 58 из 60', 'claim:C-141', 'с 25 из 60 до 58 из 60'),
@@ -192,7 +193,7 @@ PLACES = [  # (место в тексте, источник, что должно
     ('цена не больше', 'file:docs/2027-01-02_math_round1.md', 'Две ветви: не больше √(δ/(2πn))'),
 ]
 COURSE_PLACES = [
-    ('18 программ в одном файле заняли 0,72', ONION10, 'химера — 983 МБ. Это 0,72, а граница была 0,67'),
+    ('18 программ в одном файле заняли 0,72 прежнего места, нужно было не больше 0,67', ONION10, 'химера — 983 МБ. Это 0,72, а граница была 0,67'),
     ('18 программ в одном файле', ONION10, 'В одном файле все 18 консольных программ'),
     ('одной программе из четырёх', 'file:experiments/2026-12-31_ONION-17B/REPORT-ONION-17B.md', 'В hexyl кусок скопирован целиком'),
     ('оставлял решение о линии вам', 'file:experiments/2026-12-31_ONION-17B/REPORT-ONION-17B.md', 'решает автор'),
@@ -210,6 +211,7 @@ COURSE_PLACES = [
     ('мощность мала', 'nm-claim:C-130', 'Мощность 0,23'),
     ('по 93 задачи из 101; разница не больше ±0,08', CVO, 'оба решили 93 задачи из 101'),
     ('разница не больше ±0,08', CVO, '+0,0000 [−0,0780; +0,0780]'),
+    ('А в CVO-01 она была не больше 0,08', CVO, '+0,0000 [−0,0780; +0,0780]'),
     ('ошибка уверенности меньше на 0,11', 'zc-claim:C-131', 'Δ1 = −0,1106'),
     ('подтвердилось в одном тесте из двух', 'zc:experiments/2026-11-30_OCSHUF-01/REPORT-OCSHUF-01.md',
      '«больше» в одном тесте, «не решено» в другом'),
@@ -330,6 +332,10 @@ M = {(s, a): majority(s, a) for s in ('main', 'rep') for a in ('B_blind', 'D_N')
 assert all(abs(M[s, 'B_blind'][i] - V[s][j]) < 0.006 for s in V for i, j in ((0, 0), (1, 2), (2, 1)))    # сходится со счётом проверяющего
 gap = [100 * abs(M[x][0] - M[x][1]) for x in M]                         # заявка голосов против правды, пункты
 one_gap = [100 * x['1+0']['self_deception'][0] for x in (om, op)]
+NUMS.append(f'«пятьдесят на пятьдесят» — это {ru(0.5 ** 2)}')
+ask3 = [int(x) for x in re.search(r'Спросили (\d+) \+ 48, потом (\d+) \+ 48, потом (\d+) \+ 48', norm(DOC)).groups()]
+assert ask3[1] - ask3[0] == ask3[2] - ask3[1]
+NUMS.append(f'вырасти ровно на {ask3[1] - ask3[0]}. Вычли эти десятки')
 NUMS.append(f'на {min(gap):.0f}–{max(gap):.0f} пунктов против {min(one_gap):.0f}–{max(one_gap):.0f} у одной головы')
 NUMS.append('в {:.0f} и {:.0f} % при {:.0f} и {:.0f} %'.format(*(100 * M[s, 'D_N'][i] for i in (1, 0) for s in ('main', 'rep'))))
 NUMS.append('лучший из восьми он в {:.0f}–{:.0f} % задач без роли'.format(*sorted(100 * M[s, 'B_blind'][2] for s in ('main', 'rep'))))
@@ -393,11 +399,23 @@ def least(n, d, want=0.8, alpha=0.05):                                  # наи
 
 
 small, big = [least(n, d) for n in (28, 40) for d in (0.3, 0.4)], [least(100, d) for d in (0.3, 0.4)]
-COURSE_NUMS.append(f'не меньше {ru(min(small))}–{ru(max(small))}, на ста — не меньше {ru(min(big))}–{ru(max(big))}')
+COURSE_NUMS.append(f'На 28–40 записях опыт увидит разницу не меньше {ru(min(small))}–{ru(max(small))}, на ста — не меньше {ru(min(big))}–{ru(max(big))} '
+                   '(если ветви разойдутся на 30–40 % записей)')
 call = [212.78 / 2773, 13.02 / 100]
 COURSE_NUMS.append(f'вызов Opus у нас стоил {ru(call[0])}–{ru(call[1])} доллара')
-bill = [28 * 2 * 14 * call[0], 28 * 2 * 19 * call[1]]
+council = [4 + 5 * rounds + 1 + 4 for rounds in (1, 2)]                   # council.js: четыре головы, раунд диалога (сводка и четыре ответа), итог, четыре голоса
+assert source('file:.claude/workflows/council.js').count('agent(') >= 6
+COURSE_NUMS.append(f'28 черновиков, две ветви равной цены, в заседании совета {council[0]}–{council[1]} вызовов')
+bill = [28 * 2 * council[0] * call[0], 28 * 2 * council[1] * call[1]]
 COURSE_NUMS.append(f'{round(bill[0], -1):.0f}–{round(bill[1], -1):.0f} долларов на Opus')
+# один и тот же счёт денег во всех четырёх текстах: других вилок в долларах быть не должно
+MONEY = {f'{round(bill[0], -1):.0f}–{round(bill[1], -1):.0f}', '10–40', '0,08–0,13', '0,002–0,010'}
+merge = source(READ2 + 'stub_merge.txt')
+files = re.findall(r'(\S+) пар \d+', merge)
+tools = [f for f in files if f.startswith(('tools/', '.claude/'))]
+COURSE_NUMS.append(f'Сталкиваются {len(files)} файлов: {len(files) - len(tools)} общих журналов, реестров и правил и {len(tools)} служебных')
+clash = re.findall(r'(C-\d{3}) (\w[^C]*?): ', merge)
+COURSE_NUMS.append(f'Номера утверждений {min(c for c, _ in clash)}…{max(c for c, _ in clash)} заняты в двух или трёх ветках')
 assert 7 < 28 * 2 * 14 * 0.0101 < 28 * 2 * 19 * 0.0101 < 11              # «Haiku — примерно в десять»
 assert [x['from'] for x in W3['periods']] == ['2026-09-16', '2026-10-01', '2026-10-13', '2026-11-16', '2026-11-23', '2026-12-01', '2026-12-11']
 hot = [x for x in W3['periods'] if x['side_pct'] > 50]
@@ -430,6 +448,9 @@ def check(doc_text, course_text):
     bad += [f'ЧИСЛО НЕ СОШЛОСЬ: {n}' for n in NUMS if norm(n) not in doc]
     bad += [f'НЕТ В ТЕКСТЕ О КУРСЕ: {p}' for p, _, _ in COURSE_PLACES if norm(p) not in course]
     bad += [f'ЧИСЛО О КУРСЕ НЕ СОШЛОСЬ: {n}' for n in COURSE_NUMS if norm(n) not in course]
+    queue = norm(source('file:docs/PROGRAM.md')).split('## 9. Курс с 02.01.2027')[1]
+    for name, text in (('курс', course), ('программа, §9', queue)):
+        bad += [f'ДРУГАЯ ВИЛКА В ДОЛЛАРАХ ({name}): {m}' for m in re.findall(r'(\d[\d,]*–\d[\d,]*) доллар', text) if m not in MONEY]
     return bad + [f'нет в реестре: {i}' for i in sorted(set(re.findall(r'C-\d{3}', doc_text))) if i not in MINE]
 
 
