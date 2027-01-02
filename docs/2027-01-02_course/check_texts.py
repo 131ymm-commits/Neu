@@ -169,7 +169,12 @@ PLACES = [  # (место в тексте, источник, что должно
     ('88 папок из ста против 51', E1R, 'решает тогда 88 папок из ста против 51'),
     ('длиннее 100 тысяч токенов стоит впятеро дороже', E1R, 'длиннее 100 тысяч токенов, стоит у Haiku впятеро дороже'),
     ('+0,16, от −0,03 до +0,35', E1R, '+0,16 (95 %: от −0,03 до +0,35)'),
-    ('пробой на десяти папках, там он решил девять', E1R, 'в первой пробе 9 папок из 10'),
+    ('в повторе 3,6 верного итога из шести против 1,7, разница 1,9 (от 1,1 до 2,7', E1R, '| точных итогов из шести | 1,7 | 3,6 |'),
+    ('разница 1,9 (от 1,1 до 2,7; найдено после итогов)', E1R, 'на 1,9 из шести (95 %: от 1,1 до 2,7), в прошлом опыте было 2,0'),
+    ('точность почти одна — 3,5 и 3,2', E1R, 'разницы не видно: 3,5 и 3,2'),
+    ('решила девять; группа — четыре, со справкой — восемь', E1R, 'в первой пробе 9 папок из 10, у группы там 4'),
+    ('группа — четыре, со справкой — восемь', E1R, 'со справкой группа на тех же папках решила 8'),
+    ('две сотни не показывают: 0,18 ± 0,12', READ2 + 'stub_recheck.txt', 'разность моделей +0.184 ± 0.115'),
     ('стоила бы 24 доллара', E1R, 'за ту же цену, 80 новых папок | 24 |'),
     ('около 330 тысяч токенов', E1R, 'около 330 тысяч токенов'),
     ('дважды шла впереди и стоила вчетверо меньше', E1R, 'Вчетверо дешевле группа только по тарифу'),
@@ -217,7 +222,7 @@ COURSE_PLACES = [
      '«больше» в одном тесте, «не решено» в другом'),
     ('«ИНВ-1 тогда ждёт отдельного слова»', 'zc:journal/CHAT_2026-12-10_e9007c53_part14.md', 'ИНВ-1 тогда ждёт отдельного слова'),
     ('вы ответили «10 € на CVO-01»', 'zc:journal/DECISIONS.md', '«готово, 10 € на CVO-01»'),
-    ('о землетрясениях, ждёт 4 января', 'zc:experiments/2026-12-02_STREAMS-01/PREDICT-STREAMS-01.md', 'оценивается отдельно, после 04.01.2027'),
+    ('Закон о землетрясениях ждёт 4 января', 'zc:experiments/2026-12-02_STREAMS-01/PREDICT-STREAMS-01.md', 'оценивается отдельно, после 04.01.2027'),
     ('на старых черновиках Ноя, 10.12', 'zc:journal/DECISIONS.md', 'П. 3 принят'),
     ('«расписание в main разрешаю», 09.12', 'zc:journal/DECISIONS.md', '«расписание в main разрешаю»'),
     ('снято 30 вызовов из 1590', 'file:docs/PROJECT_MAP.md', '30 годных вызовов (Opus 21, Haiku 9) при 500 заданиях основной выборки и 295 повтора'),
@@ -236,6 +241,7 @@ COURSE_PLACES = [
     ('27 из 32 против 17, потом', 'claim:C-142', '27 из 32 против 17 из 32'),
     ('за равные деньги, 24 доллара', E1R, 'за ту же цену, 80 новых папок | 24 |'),
     ('7 % в конце декабря — целиком СЛОН', READ2 + 'stub_slon.txt', '2026-12-11 … 2026-12-31 796 0.0 6.7 6.7 93.3 100.0'),
+    ('CVO-01, он целиком стоил 8,5 доллара на Haiku', CVO, 'Остаток на CVO-01 — 1,5259 $ из 10 $'),
     ('Проверяющий насчитал таких 28', READ2 + 'stub_step3.txt', 'ошибка в тексте черновика — 28'),
     ('в других ветках ещё около девяти', READ2 + 'stub_step3.txt', 'ещё около 9'),
     ('вызов Opus у нас стоил 0,08–0,13 доллара', 'file:experiments/2026-10-07_SELECT-01/REPORT_final.md', '2773 вызова с итогом'),
@@ -336,7 +342,8 @@ NUMS.append(f'«пятьдесят на пятьдесят» — это {ru(0.5 
 ask3 = [int(x) for x in re.search(r'Спросили (\d+) \+ 48, потом (\d+) \+ 48, потом (\d+) \+ 48', norm(DOC)).groups()]
 assert ask3[1] - ask3[0] == ask3[2] - ask3[1]
 NUMS.append(f'вырасти ровно на {ask3[1] - ask3[0]}. Вычли эти десятки')
-NUMS.append(f'на {min(gap):.0f}–{max(gap):.0f} пунктов против {min(one_gap):.0f}–{max(one_gap):.0f} у одной головы')
+assert sum(M[x][0] < M[x][1] for x in M) == 3 and min(one_gap) > 0        # «чаще в скромную сторону»: три раза из четырёх; одна голова завышает
+NUMS.append(f'на {min(gap):.0f}–{max(gap):.0f} пунктов, чаще в скромную сторону; одна голова завышает на {min(one_gap):.0f}–{max(one_gap):.0f}')
 NUMS.append('в {:.0f} и {:.0f} % при {:.0f} и {:.0f} %'.format(*(100 * M[s, 'D_N'][i] for i in (1, 0) for s in ('main', 'rep'))))
 NUMS.append('лучший из восьми он в {:.0f}–{:.0f} % задач без роли'.format(*sorted(100 * M[s, 'B_blind'][2] for s in ('main', 'rep'))))
 NUMS.append('и в {:.0f}–{:.0f} % с ролью и отказом, наугад было бы 12,5 %'.format(*sorted(100 * M[s, 'D_N'][2] for s in ('main', 'rep'))))
@@ -344,13 +351,14 @@ stop = json.loads((ROOT / 'experiments/2026-12-31_ONION-17B/stop.json').read_tex
 NUMS.append(f"показанные примеры сошлись {sum(x['открытых верно'] for x in stop)} из {sum(x['открытых'] for x in stop)}")
 
 # CVO-01 — по сырым ответам соседней ветки
-s1, s4, n, cost = 0, [0] * 6, 0, {'S1': [], 'SK': []}
+s1, s4, n, cost, said = 0, [0] * 6, 0, {'S1': [], 'SK': []}, []
 for i in (1, 2, 3, 4):
     secret = {x['id']: x['secret']['truth'] for x in json.loads(git(f'gha_out/cvo01_test_{i}/items.json'))['items']}
     for x in json.loads(git(f'gha_out/cvo01_test_{i}/answers.json'))['answers']:
         t, n = secret[x['id']], n + 1
         s1 += (x['S1'].get('data') or {}).get('values') == t
         cost['S1'].append(x['S1']['cost'])
+        own = [q['data']['confidence'] for q in x['SK'] if q.get('data')]; said.append(sum(own) / len(own))      # как в отчёте: среднее по задачам
         for k, q in enumerate(x['SK']):
             s4[k] += (q.get('data') or {}).get('values') == t
             cost['SK'].append(q['cost'])
@@ -361,6 +369,10 @@ W3 = json.loads((ROOT / 'docs/2027-01-02_course/work3.json').read_text(encoding=
 PER = {'16–30 сентября': 0, '1–12 октября': 1, '13 октября – 15 ноября': 2, '16–22 ноября': 3, '23–30 ноября': 4, '1–10 декабря': 5,
        '11–31 декабря': 6}
 COURSE_NUMS = []
+# сдвиг CVO-01 — только по двум средним, напечатанным в отчёте: наклон и завышение выбранного до экзамена не считаем
+assert round(sum(said) / len(said), 4) == 0.6364 and 'SK по всем проходам 0,6364' in source(CVO)
+home = [G[g]['shift'] for g in ('main|haiku', 'rep|haiku')]
+COURSE_NUMS.append(f'{ru(sum(said) / len(said) - sum(s4) / 6 / n)} против {ru(sum(home) / 2, 3)} на складе')
 for title, k in list(PER.items()) + [('всё время', None)]:
     x = W3['all'] if k is None else W3['periods'][k]
     COURSE_NUMS.append(f"| {title} | {x['main_pct']:.0f} % | {x['osnova_pct']:.0f} % | {x['side_pct']:.0f} % |")
@@ -399,24 +411,34 @@ def least(n, d, want=0.8, alpha=0.05):                                  # наи
 
 
 small, big = [least(n, d) for n in (28, 40) for d in (0.3, 0.4)], [least(100, d) for d in (0.3, 0.4)]
-COURSE_NUMS.append(f'На 28–40 записях опыт увидит разницу не меньше {ru(min(small))}–{ru(max(small))}, на ста — не меньше {ru(min(big))}–{ru(max(big))} '
-                   '(если ветви разойдутся на 30–40 % записей)')
+COURSE_NUMS.append(f'На 28–40 ошибках опыт увидит разницу не меньше {ru(min(small))}–{ru(max(small))}, на ста — не меньше {ru(min(big))}–{ru(max(big))} '
+                   '(если ветви разойдутся на 30–40 % ошибок)')
 call = [212.78 / 2773, 13.02 / 100]
 COURSE_NUMS.append(f'вызов Opus у нас стоил {ru(call[0])}–{ru(call[1])} доллара')
 council = [4 + 5 * rounds + 1 + 4 for rounds in (1, 2)]                   # council.js: четыре головы, раунд диалога (сводка и четыре ответа), итог, четыре голоса
 assert source('file:.claude/workflows/council.js').count('agent(') >= 6
-COURSE_NUMS.append(f'28 черновиков, две ветви равной цены, в заседании совета {council[0]}–{council[1]} вызовов')
-bill = [28 * 2 * council[0] * call[0], 28 * 2 * council[1] * call[1]]
-COURSE_NUMS.append(f'{round(bill[0], -1):.0f}–{round(bill[1], -1):.0f} долларов на Opus')
-# один и тот же счёт денег во всех четырёх текстах: других вилок в долларах быть не должно
-MONEY = {f'{round(bill[0], -1):.0f}–{round(bill[1], -1):.0f}', '10–40', '0,08–0,13', '0,002–0,010'}
+assert 'лежат примерно в 24 черновиках' in source(READ2 + 'recheck.md')
+drafts = [round(100 * 24 / 28), 100]                                     # сто старых ошибок: столько же на черновик, как у проверяющего, или по одной
+COURSE_NUMS.append(f'Сто старых ошибок — это {drafts[0]}–{drafts[1]} черновиков')
+COURSE_NUMS.append(f'В заседании совета {council[0]}–{council[1]} вызовов, в совете в один проход — четыре')
+
+
+def price(calls, each, step):
+    """Две ветви равной цены: от дешёвого края до дорогого, до круглого числа."""
+    return '–'.join(f'{step * round(2 * d * c * e / step):.0f}' for d, c, e in zip(drafts, calls, each))
+
+
+full, fast, haiku = price(council, call, 100), price((4, 4), call, 10), price(council, (0.0101, 0.0101), 5)
+COURSE_NUMS += [f'Полный совет на Opus обошёлся бы в {full} долларов [прикидка]', f'Совет в один проход — {fast} долларов',
+                f'На Haiku полный совет обошёлся бы в {haiku} долларов', f"опыт — {fast.split('–')[0]}–{full.split('–')[1]} долларов"]
+# один и тот же счёт денег во всех текстах: других вилок в долларах быть не должно
+MONEY = {full, fast, haiku, f"{fast.split('–')[0]}–{full.split('–')[1]}", '10–40', '0,08–0,13', '0,002–0,010'}
 merge = source(READ2 + 'stub_merge.txt')
 files = re.findall(r'(\S+) пар \d+', merge)
 tools = [f for f in files if f.startswith(('tools/', '.claude/'))]
 COURSE_NUMS.append(f'Сталкиваются {len(files)} файлов: {len(files) - len(tools)} общих журналов, реестров и правил и {len(tools)} служебных')
 clash = re.findall(r'(C-\d{3}) (\w[^C]*?): ', merge)
 COURSE_NUMS.append(f'Номера утверждений {min(c for c, _ in clash)}…{max(c for c, _ in clash)} заняты в двух или трёх ветках')
-assert 7 < 28 * 2 * 14 * 0.0101 < 28 * 2 * 19 * 0.0101 < 11              # «Haiku — примерно в десять»
 assert [x['from'] for x in W3['periods']] == ['2026-09-16', '2026-10-01', '2026-10-13', '2026-11-16', '2026-11-23', '2026-12-01', '2026-12-11']
 hot = [x for x in W3['periods'] if x['side_pct'] > 50]
 assert [x['from'][:7] for x in hot] == ['2026-10', '2026-11', '2026-12', '2026-12']    # «трижды»: октябрь, ноябрь, декабрь
@@ -424,7 +446,7 @@ score = json.loads(git('gha_out/streams01_score/score.json'))
 hit = [sum(c['in80'] for c in v['cells']) for v in score['series'].values()]
 claimed = [x['holds'] for x in score['patterns'] if x['kind'] == 'W' and x['claimed'] and x['testable']]
 assert (len(claimed), claimed.count(False)) == (9, 2)
-LAWS = 'Перебор заявил {} закономерностей; проверить за неделю можно было {}: {} устояли, {} нет'
+LAWS = 'Перебор заявил {} ритмов и трендов; проверить за неделю можно было {}: {} устояли, {} нет'
 every = [x for x in score['patterns'] if x['claimed'] and x['kind'] in 'TW']   # ритмы недели и тренды; закон о землетрясениях (U) — отдельно, после 04.01.2027
 word = {18: '18', 9: 'девять', 7: 'семь', 2: 'две'}
 LAWS = LAWS.format(*(word[n] for n in (len(every), sum(x['testable'] for x in every), claimed.count(True), claimed.count(False))))
@@ -449,7 +471,8 @@ def check(doc_text, course_text):
     bad += [f'НЕТ В ТЕКСТЕ О КУРСЕ: {p}' for p, _, _ in COURSE_PLACES if norm(p) not in course]
     bad += [f'ЧИСЛО О КУРСЕ НЕ СОШЛОСЬ: {n}' for n in COURSE_NUMS if norm(n) not in course]
     queue = norm(source('file:docs/PROGRAM.md')).split('## 9. Курс с 02.01.2027')[1]
-    for name, text in (('курс', course), ('программа, §9', queue)):
+    list_ = norm(source('file:docs/PROPOSALS_INVENTORY.md')).split('## Пополнение 02.01.2027')[1]
+    for name, text in (('курс', course), ('программа, §9', queue), ('опись, 02.01.2027', list_)):
         bad += [f'ДРУГАЯ ВИЛКА В ДОЛЛАРАХ ({name}): {m}' for m in re.findall(r'(\d[\d,]*–\d[\d,]*) доллар', text) if m not in MONEY]
     return bad + [f'нет в реестре: {i}' for i in sorted(set(re.findall(r'C-\d{3}', doc_text))) if i not in MINE]
 

@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -49,6 +50,10 @@ def same(names, ks='248'):                                             # соп�
 
 
 slope = lambda g: P['groups'][g]['slope']
+move = [re.search(r'разность моделей ([+-][\d.]+) ± ([\d.]+)', l).groups() for l in subprocess.run(     # складной нож: наклон, самообман при k = 8
+    [sys.executable, '-I', os.path.join(D, 'transfer.py')], check=True, capture_output=True, text=True).stdout.splitlines()]
+same_ = lambda f, lim: all(abs(P['groups'][a][f] - P['groups'][b][f]) < lim for a, b in ((H, RH), (O, RO)))
+assert same_('shift', .005) and same_('sigma', .005)          # «сдвиг и разброс на второй сотне повторились у обеих»
 
 
 votes = [[float(x) for x in re.findall(r'(?:голосов|половине) (0\.\d+)', l)] for l in
@@ -63,6 +68,8 @@ W = [
     (f"У Haiku наклоны {n(slope(H), 2)} и {n(slope(RH), 2)}, разность {n(abs(P['pair']['haiku']['slope_diff']))} ± {n(P['pair']['haiku']['se'])}", 'наклон Haiku'),
     (f"у Opus {n(slope(O), 2)} и {n(slope(RO), 2)}, разность {n(abs(P['pair']['opus']['slope_diff']))} ± {n(P['pair']['opus']['se'])}", 'наклон Opus'),
     (f"ошибается там до {n(same((H, RH)))}, у Opus — до {n(same((O, RO)))}", 'соперник «как на соседней сотне»'),
+    (f"разность разностей {n(abs(float(move[0][0])), 2)} ± {n(float(move[0][1]), 2)}", 'модели: перенос наклона'),
+    (f"при восьми кандидатах она {n(abs(float(move[1][0])), 2)} ± {n(float(move[1][1]), 2)}", 'модели: перенос завышения'),
     (f'план большинства хорош в {100 * votes[0][1]:.0f} и {100 * votes[1][1]:.0f} % задач, выбор одного вызова Opus — в '
      f"{100 * A[O]['1+0']['hit'][0]:.0f} и {100 * A[RO]['1+0']['hit'][0]:.0f} % при заявке {100 * A[O]['1+0']['claim']:.0f} %", 'одна линейка'),
     (f'Промах у Opus — {n(far(O))} и {n(far(RO))}', 'чужой наклон'),
