@@ -1,0 +1,4 @@
+src/Vocab.antt: 1 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 3 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `text`: 2 module(s), 4 declaration(s) admitted, 0 not; native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 8 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 4 declaration(s) admitted, 0 not, in 0.09 s

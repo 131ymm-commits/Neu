@@ -1,0 +1,4 @@
+src/Lib.antt:8:25: Scope: module `std.Logic` has no `¬◌` that can be named from here. `¬◌` is built in: if you mean that one, take it off this line
+src/Lib.antt: 3 declaration(s) admitted, 0 rejected, 0 with holes; 1 error outside any declaration
+antt-project.json: library `text`: 1 module(s) (1 with errors), 3 declaration(s) admitted, 0 not, with 3 module(s) of its dependencies (3 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 108 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 3 declaration(s) admitted, 0 not, in 0.20 s

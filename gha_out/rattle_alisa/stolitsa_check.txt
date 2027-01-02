@@ -1,0 +1,3 @@
+src/Lib.antt: 3 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `stolitsa`: 1 module(s), 3 declaration(s) admitted, 0 not; native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 3 declaration(s) admitted, 0 not, in 0.09 s
