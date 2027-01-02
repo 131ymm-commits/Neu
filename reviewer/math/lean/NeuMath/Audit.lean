@@ -17,3 +17,10 @@ import NeuMath
 #print axioms Neu.copies_look_perfect
 #print axioms Neu.trust_anti
 #print axioms Neu.exact_level
+#print axioms Neu.ioi_min
+#print axioms Neu.ioi_one
+#print axioms Neu.correct_le_class
+#print axioms Neu.cap_never_worse
+#print axioms Neu.cap_closer
+#print axioms Neu.calibrated_immune
+#print axioms Neu.gain_share
