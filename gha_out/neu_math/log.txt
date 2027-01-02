@@ -1,0 +1,58 @@
+часть 1
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Still decompressing downloaded files...
+Decompressed 9211 file(s)
+Already decompressed 9211 file(s)
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9211 file(s)
+/dev/root       145G   73G   73G  50% /
+== reviewer/math/lean 6641b91123ae, 08:38:19
+⚠ [18447/18455] Built NeuMath.Price (3.6s)
+warning: NeuMath/Price.lean:139:0: automatically included section variable(s) unused in theorem `Neu.split_zero`:
+  [Fintype ι]
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18449/18455] Built NeuMath.Agree (3.5s)
+✖ [18451/18455] Building NeuMath.Exact (3.5s)
+warning: NeuMath/Exact.lean:25:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+error: NeuMath/Exact.lean:29:6: Application type mismatch: The argument
+  {g | score (h • x) ≤ score (g • x)}
+has type
+  Set G
+but is expected to have type
+  Finset G
+in the application
+  Mathlib.Meta.SetNotationForOrder.SubsetElabAux {h | #{g | score (h • x) ≤ score (g • x)} ≤ k}
+    {g | score (h • x) ≤ score (g • x)}
+⚠ [18453/18455] Ran NeuMath
+Some required targets logged failures:
+- NeuMath.Exact
+error: build failed
+
+real	0m7.102s
+user	0m10.659s
+sys	0m4.171s
+НЕ СОШЛОСЬ
+== reviewer/math/lean a8587e84d52a, 08:42:02
+⚠ [18447/18455] Replayed NeuMath.Agree
+⚠ [18449/18455] Built NeuMath.Exact (2.3s)
+⚠ [18451/18455] Built NeuMath.Price (2.8s)
+⚠ [18453/18455] Built NeuMath (1.9s)
+Build completed successfully (18455 jobs).
+главных теорем: 15, на обычных основаниях: 15
+con-leche: accepted 12480 declarations (--verified)
+nanoda: Checked 13489 declarations with no typechecker errors
+
+real	0m18.903s
+user	0m22.022s
+sys	0m5.530s
