@@ -1,0 +1,22 @@
+--- a/gha_cache/judge01_blind.sh
++++ b/gha_cache/judge01_blind.sh
+@@ -8,6 +8,7 @@
+ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+ { date -u; git log -1 --format=%H -- experiments/2027-01-02_JUDGE-01; sha256sum "$c" experiments/2027-01-02_JUDGE-01/PLAN.md; python3 -c 'import sys,numpy;print(sys.version.split()[0],numpy.__version__)'; } | tee "$out/where.txt"
+ python3 "$c" selftest | tee "$out/selftest.txt"
++python3 experiments/2027-01-02_JUDGE-01/test_judge01.py | tee "$out/test.txt"
+ python3 "$c" home "$out/home.json" | tee "$out/show.txt"
+ python3 "$c" blind "$out/blind.json" | tee -a "$out/show.txt"
+ # утечки нет: с испорченной правдой файл тот же до байта; потом вся цепочка — на выдуманной правде
+@@ -21,8 +22,9 @@
+     for p in j.PARTS:
+         q = os.path.join(t, os.path.basename(p)); os.mkdir(q); parts.append(q)
+         d = json.load(open(os.path.join(p, 'items.json')))
+-        for it in d['items']: it['secret'] = 'вынуто'
+-        json.dump(d, open(os.path.join(q, 'items.json'), 'w')); os.symlink(os.path.abspath(os.path.join(p, 'answers.json')), os.path.join(q, 'answers.json'))
++        for it in d['items']: del it['secret']
++        a = json.load(open(os.path.join(p, 'answers.json')))['answers']       # ветвь A решала с верной формулой: её тоже вынуть
++        json.dump(d, open(os.path.join(q, 'items.json'), 'w')); json.dump({'answers': [{'id': x['id'], 'SK': x['SK'], 'C': {'r1': x['C']['r1']}} for x in a]}, open(os.path.join(q, 'answers.json'), 'w'))
+     import contextlib, io
+     with contextlib.redirect_stdout(io.StringIO()): j.cmd_blind(os.path.join(t, 'b.json'), parts)
+     assert open(os.path.join(t, 'b.json')).read() == open(os.path.join(out, 'blind.json')).read(); print('без правды — тот же файл')

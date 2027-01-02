@@ -1,0 +1,249 @@
+{
+ "m01": {
+  "what": "weights",
+  "alive_on_author": false,
+  "killed_by_author": [
+   "selftest",
+   "home",
+   "утечка и цепочка"
+  ],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m02": {
+  "what": "boot_miss: склад не пересэмплируется",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m03": {
+  "what": "boot_miss: половины склада слиты",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m04": {
+  "what": "read: граница ±0,10 только сверху",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m05": {
+  "what": "read: 1,96 → 1,64",
+  "alive_on_author": false,
+  "killed_by_author": [
+   "selftest"
+  ],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m06": {
+  "what": "slope: разброс заявки вокруг среднего задачи, а не метки",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m07": {
+  "what": "head: пустой ответ заявляет 0,5",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m08": {
+  "what": "head: сверка = формула читается",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m09": {
+  "what": "blind: согласие с первым проходом",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m10": {
+  "what": "blind: утечка — сверка с ветвью A, которой дана верная формула",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m11": {
+  "what": "forecasts: 1 − s → s",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m12": {
+  "what": "forecasts: «как на складе» при 8 вместо 6",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m13": {
+  "what": "truth: роли в другом порядке",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m14": {
+  "what": "open: своих 16 → деление на 16",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m15": {
+  "what": "open: форма проверяется на той же половине",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m16": {
+  "what": "open: наклон внутри сверки без сверки",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m17": {
+  "what": "open: знак ошибки прогноза",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "m18": {
+  "what": "expect: Е11 без модуля",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n01": {
+  "what": "fulfilled: среднее отношений",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n02": {
+  "what": "boot_miss: прибавка заявки не пересэмплируется",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n03": {
+  "what": "boot_miss: заявка и правда из разных выборок",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n04": {
+  "what": "read: 0,05 → 0,045",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n05": {
+  "what": "open: у ролей доля склада при 6, а не при 4",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n06": {
+  "what": "open: разброс завышения по всем k",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n07": {
+  "what": "open: разброс по задачам вместо разброса среднего",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n08": {
+  "what": "open: знак ошибки замены правды",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n09": {
+  "what": "open: смешанные задачи",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n10": {
+  "what": "check: самообман первого прохода без нуля снизу",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n11": {
+  "what": "expect: Е12 без половины",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n12": {
+  "what": "expect: Е13 min вместо max",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n13": {
+  "what": "expect: Е9 наоборот",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n14": {
+  "what": "truth: верен, если верны точки внутри окна",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ },
+ "n15": {
+  "what": "home: две руки из трёх",
+  "alive_on_author": false,
+  "killed_by_author": [
+   "home",
+   "утечка и цепочка"
+  ],
+  "changes_behaviour": true,
+  "killed_by_mine": false
+ },
+ "n16": {
+  "what": "open: доля сбывшегося — разброс без пересэмплирования заявки",
+  "alive_on_author": true,
+  "killed_by_author": [],
+  "changes_behaviour": true,
+  "killed_by_mine": true
+ }
+}

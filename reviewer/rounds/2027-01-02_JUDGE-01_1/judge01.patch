@@ -1,0 +1,37 @@
+--- a/experiments/2027-01-02_JUDGE-01/judge01.py
++++ b/experiments/2027-01-02_JUDGE-01/judge01.py
+@@ -23,7 +23,8 @@
+ CVO = os.path.join(ROOT, 'experiments', '2026-12-09_CVO-01')
+ SCORE = os.path.join(ROOT, 'experiments', '2026-10-28_SCORE-01', 'evals')
+ PARTS = [os.path.join(ROOT, 'gha_out', f'cvo01_test_{i}') for i in (1, 2, 3, 4)]
+-K, SHIFT = 6, -0.08            # сдвиг — по двум средним, напечатанным до этого плана (docs/2027-01-02_course.md)
++K, SHIFT = 6, -0.09            # сдвиг в определениях этого кода, где пустой ответ — заявка 0: 0,6309 (видно без правды) − 0,72 (docs/EVALUATOR.md)
++FIRST = 1.083                  # наклон правды по заявке между задачами у первого прохода: следует из напечатанных 74/101, 0,6106, 0,0199 и 0,0564
+ ARMS = ('LOG', 'WIN', 'NONE')
+ 
+ 
+@@ -180,7 +181,8 @@
+     """Прогнозы завышения выбранного из шести, записанные до правды."""
+     lift, s = b['SK']['claim'][K - 1] - b['SK']['claim'][0], h['fulfilled'][str(K)] if str(K) in h['fulfilled'] else h['fulfilled'][K]
+     return {'склад': SHIFT + (1 - s) * lift, 'как на складе': h['claim'][K - 1] - h['hit'][K - 1], 'верить заявке': 0.0, 'один сдвиг': SHIFT,
+-            'весь отбор — шум': SHIFT + lift, 'согласие с большинством': b['SK']['over_agree'][K - 1], 'сверка с примерами': b['SK']['over_fit'][K - 1]}
++            'весь отбор — шум': SHIFT + lift, 'согласие с большинством': b['SK']['over_agree'][K - 1], 'сверка с примерами': b['SK']['over_fit'][K - 1],
++            'всё со склада, и сдвиг': h['claim'][0] - h['hit'][0] + (1 - s) * lift, 'наклон первого прохода': SHIFT + (1 - FIRST) * lift}
+ 
+ 
+ def cmd_power(blind, home, dst, worlds=400):
+@@ -249,9 +251,11 @@
+             a, c = q[:len(q) // 2], q[len(q) // 2:]
+             sa = fulfilled(cl[a], hit[a], kk)
+             e.append([miss(cl[c], hit[c], sa, j) for j in range(2, kk + 1)])
+-        d['form_error'] = np.sqrt(np.mean(np.square(e), 0)).tolist()
+-    y, C = Y['SK'], np.array([r['SK']['claim'] for r in b['rows']])
+-    out['check'] = dict(first_solved=int(y[:, 0].sum()), first_claim=float(C[:, 0].mean()), all_claim=float(C.mean()), all_solved=float(y.mean()),
++        d['form_error'] = np.sqrt(np.mean(np.square(e), 0)).tolist()        # половина задач: в основном шум половин, а не форма
++        gap = lambda q, z: float((hit[q, z] - hit[q, 0]).mean() - fulfilled(cl[q], hit[q], kk) * (cl[q, z] - cl[q, 0]).mean())  # noqa: E731
++        d['form_gap'] = [[gap(slice(None), z), float(np.std([gap(q, z) for q in i], ddof=1))] for z in range(1, kk - 1)]      # форма: правда(k) минус ожидаемая по доле при наибольшем k
++    y, C, V = Y['SK'], *(np.array([r['SK'][z] for r in b['rows']]) for z in ('claim', 'valid'))
++    out['check'] = dict(first_solved=int(y[:, 0].sum()), first_claim=float(C[:, 0].mean()), all_claim=float(np.mean([c[v == 1].mean() if v.any() else 0.0 for c, v in zip(C, V)])), all_claim_empty_zero=float(C.mean()), all_solved=float(y.mean()),
+                         first_over=float(np.maximum(0, C[:, 0] - y[:, 0]).mean()), first_brier=float(((C[:, 0] - y[:, 0]) ** 2).mean()))
+     f, o = forecasts(b, h), out['SK']['over'][K - 1][0]
+     out['forecasts'] = {k: dict(said=v, error=v - o) for k, v in f.items()}

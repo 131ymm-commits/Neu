@@ -1,0 +1,5 @@
+eb2fdc8515898750f0919a177ffe99f68e633b44 experiments/2027-01-02_JUDGE-01/PLAN.md
+2b73d5d7f160f8b48d1222368f8ca58265fe941c experiments/2027-01-02_JUDGE-01/judge01.py
+9a5e152b3fe6020cc9b5e467d9779c19301ee38b gha_cache/judge01_blind.sh
+предмет — коммит 74c6e63c: PLAN.md и judge01.py в нём те же; черновик задания — рабочая копия
+sha256 predictions.json до запуска blind: 3b01285f0a72cb67e1a41f19e9fcc01536cc1d0c79b614617578aa194b3e69a1
