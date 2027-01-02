@@ -58,8 +58,8 @@ def say(*words) -> None:
 
 
 def tokens(text: str) -> int:
-    """Вход в токенах с запасом: в ELEPHANT-01 на токен приходилось не меньше 2,35 знака в кусках и 1,99 в записках."""
-    return int(len(text) / (2.3 if len(text) > 100_000 else 1.5)) + 300
+    """Вход в токенах с запасом: в ELEPHANT-01 на токен приходилось не меньше 2,35 знака в кусках и 1,99 в записках; 432 токена — строка и справка Claude Code."""
+    return int(len(text) / (2.3 if len(text) > 100_000 else 1.5)) + 750
 
 
 def ready(t: dict, arm: str, answers: dict[str, str]) -> list[tuple[str, functools.partial]]:
@@ -178,7 +178,7 @@ class Run:
             mark = key.replace("|", "_").replace(":", "_")
             calls[mark] = {"key": key, "sha": P.sha(prompt), "chars": len(prompt)}
             requests.append({"custom_id": mark, "params": {
-                "model": MODEL, "max_tokens": most, "system": P.SYSTEM, "messages": [{"role": "user", "content": prompt}],
+                "model": MODEL, "max_tokens": most, "system": T.SYSTEM, "messages": [{"role": "user", "content": prompt}, T.NOTE],
                 "thinking": {"type": "adaptive"}, "output_config": {"effort": key.split("|")[2].split(":")[1]}}})
         draft = f"отправляется {now().isoformat()}"
         self.flying[draft] = {"вызовы": calls, "худшая цена": held, "отправлен": now().isoformat()}
@@ -301,7 +301,7 @@ class Run:
         for mark, call in batch["вызовы"].items():
             key, result = call["key"], results[mark]
             row = taken(result.message) if result.type == "succeeded" else {"status": "нет ответа", "reason": f"{result.type} {getattr(result, 'error', '')}"[:300], "cost": 0.0}
-            common = {"key": key, "effort": key.split("|")[2].split(":")[1], "model": MODEL, "batch": name, "ts": now().isoformat(timespec="seconds"), "prompt_sha256": call["sha"], "prompt_chars": call["chars"]}
+            common = {"key": key, "effort": key.split("|")[2].split(":")[1], "model": MODEL, "batch": name, "bench": T.BENCH, "ts": now().isoformat(timespec="seconds"), "prompt_sha256": call["sha"], "prompt_chars": call["chars"]}
             times = self.tries[key][row["status"]] + 1
             rows.append(common | {"attempt": self.tries[key].total() + 1} | row)
             if row["status"] == "остановлен защитой" and times >= TRIES:

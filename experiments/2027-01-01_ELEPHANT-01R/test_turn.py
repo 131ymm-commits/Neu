@@ -241,7 +241,7 @@ def ledger() -> None:
     with tempfile.TemporaryDirectory() as folder:                # чужой пакет на том же ключе не наш
         place = Path(folder)
         api = Api(place / "a")
-        api.create([{"custom_id": "somebody-else", "params": dict.fromkeys(("model", "max_tokens", "system", "messages", "thinking", "output_config"), "") | {"messages": [{"content": "about a depot: A, B.\n{}"}]}}], [R.LONG])
+        api.create([{"custom_id": "somebody-else", "params": dict.fromkeys(("model", "max_tokens", "thinking", "output_config"), "") | {"system": T.SYSTEM, "messages": [{"role": "user", "content": "about a depot: A, B.\n{}"}, T.NOTE]}}], [R.LONG])
         turn_stub_reply, turn_stub.reply = turn_stub.reply, lambda prompt: "x" if prompt.startswith("about") else turn_stub_reply(prompt)
         run, why = work(place, "a", api=api)
         turn_stub.reply = turn_stub_reply

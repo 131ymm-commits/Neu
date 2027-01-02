@@ -2,6 +2,7 @@
 Считает, сколько токенов добавляет каждая часть того, что дописывал Claude Code. Денег не тратит: только count_tokens, ответов модель не пишет.
 
   turn_tokens.py ПАПКА_ПРОБЫ
+  turn_tokens.py --папки ПУТЬ …      сколько добавят строка и справка, если папка вызова названа иначе
 """
 import json
 import os
@@ -37,6 +38,12 @@ def more(one, two):
 
 KINDS = {"строка «You are a Claude agent»": {"agent": True}, "справка": {"note": NOTE}, "строка и справка": {"agent": True, "note": NOTE},
          "строка, справка и усилие в ней": {"agent": True, "note": NOTE, "effort": "medium"}}
+if sys.argv[1] == "--папки":                                # имя папки вызова: нейтральное, но той же длины в токенах, что в архиве
+    short, own = "Reply with the word ok.", next(line for line in NOTE.split("\n") if "working directory" in line)
+    plain = count(short)
+    for path in sys.argv[2:]:
+        print(more(count(short, agent=True, note=NOTE.replace(own, " - Primary working directory: " + path)), plain), path)
+    sys.exit()
 paid = {row["key"]: row for row in R.read(Path(sys.argv[1])) if row["status"] == "ответ"}
 print("| поручение | знаков | вход в пробе | count_tokens без добавок |", *(f" +{kind} |" for kind in KINDS), sep="")
 for seed in (1011, 1012):

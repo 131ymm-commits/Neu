@@ -54,6 +54,8 @@ class Batches:
         assert betas == ["output-300k-2026-03-24"] and len(set(marks)) == len(marks) and all(re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", mark) for mark in marks)
         for one in requests:
             assert set(one["params"]) == {"model", "max_tokens", "system", "messages", "thinking", "output_config"}
+            assert [part["text"] for part in one["params"]["system"]] == ["You are a Claude agent, built on Anthropic's Claude Agent SDK.", "You are a careful analyst."]
+            assert [line["role"] for line in one["params"]["messages"]] == ["user", "system"] and one["params"]["messages"][1]["content"].endswith("Today's date is 2026-12-25.")
         name = f"msgbatch_{len(list(self.place.iterdir())):04}"
         (self.place / name).write_text(json.dumps({"created": datetime.now(timezone.utc).isoformat(), "requests": requests}))
         return self.about(name)

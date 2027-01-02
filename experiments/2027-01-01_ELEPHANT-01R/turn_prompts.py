@@ -4,9 +4,17 @@
 parts — одна голова, вся папка одним вызовом, но разложена на те же четыре куска, и её просят написать записку по каждому;
 turn — одна голова читает те же куски по очереди, видит свои прежние записки и отвечает по четырём запискам.
 """
+from pathlib import Path
+
 import old  # noqa: F401  (кладёт на путь ELEPHANT-01)
 import elephant_prompts as P
 import elephant_world as W
+
+# В ELEPHANT-01 головы шли через Claude Code, и он дописывал к каждому поручению строку и справку о среде: 432 токена (счёт — gha_out/elephant_tokens/log.txt).
+# Без них, в первой пробе, группа думала в полтора раза меньше. Текст записан с самой программы той же версии, 2.1.358; папка и день — как в архиве.
+SYSTEM = [{"type": "text", "text": text} for text in ("You are a Claude agent, built on Anthropic's Claude Agent SDK.", P.SYSTEM)]
+NOTE = {"role": "system", "content": (Path(__file__).parent / "claude_code_note.txt").read_text(encoding="utf-8")}
+BENCH = P.sha(SYSTEM[0]["text"] + NOTE["content"])[:12]
 
 WARNING = "A memo in another part may change the meaning of these memos, and these memos may change the meaning of others, so think about what you will need."      # та же подсказка, что у головы группы
 
