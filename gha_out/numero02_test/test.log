@@ -1,0 +1,1 @@
+{"primary_reps": {"n": 10, "k": 0, "expected": 0.2999999999842018, "k_threshold": 2, "actual_level": 0.027999999997156313, "p_value": 1.0, "H1": false}, "secondary_all": {"n": 18, "k": 0, "expected": 0.8999999999770303, "k_threshold": 4, "actual_level": 0.008331093999240449, "p_value": 0.9999999999999999, "H1": false}}

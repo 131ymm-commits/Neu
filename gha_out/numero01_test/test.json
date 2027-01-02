@@ -1,0 +1,81 @@
+{
+ "n_expr_values": 250206,
+ "targets": {
+  "deuteron-proton mass ratio": {
+   "best_rel_err": 1.9293707143982363e-06,
+   "percentile": 0.8193,
+   "rand_median_err": 6.7802948590070755e-06,
+   "ratio_to_rand_median": 0.2845555767881131,
+   "value": 1.9990075012699,
+   "u": 4.202085282153154e-12,
+   "zone": 6
+  },
+  "alpha particle-proton mass ratio": {
+   "best_rel_err": 9.090309657729904e-06,
+   "percentile": 0.4947,
+   "rand_median_err": 8.983380723097112e-06,
+   "ratio_to_rand_median": 1.011902972603384,
+   "value": 3.972599690252,
+   "u": 1.7620703181286204e-11,
+   "zone": 8
+  },
+  "helion-proton mass ratio": {
+   "best_rel_err": 1.1987772798152628e-05,
+   "percentile": 0.348,
+   "rand_median_err": 7.724492340885803e-06,
+   "ratio_to_rand_median": 1.5519172353503734,
+   "value": 2.993152671552,
+   "u": 2.338671216650764e-11,
+   "zone": 7
+  },
+  "proton g factor": {
+   "best_rel_err": 2.62351994332991e-05,
+   "percentile": 0.2135,
+   "rand_median_err": 1.0838999598583848e-05,
+   "ratio_to_rand_median": 2.4204447278258794,
+   "value": 5.5856946893,
+   "u": 2.864460177289984e-10,
+   "zone": 2
+  },
+  "helion mag. mom. to nuclear magneton ratio": {
+   "best_rel_err": 2.982076644087431e-06,
+   "percentile": 0.74,
+   "rand_median_err": 6.904354771067101e-06,
+   "ratio_to_rand_median": 0.43191242961383003,
+   "value": 2.1276253498,
+   "u": 7.990128525963476e-10,
+   "zone": 2
+  },
+  "triton to proton mag. mom. ratio": {
+   "best_rel_err": 2.221575340959598e-05,
+   "percentile": 0.1533,
+   "rand_median_err": 7.713497962230328e-06,
+   "ratio_to_rand_median": 2.8801139921702115,
+   "value": 1.0666399189,
+   "u": 1.9687993696745193e-09,
+   "zone": 2
+  },
+  "deuteron g factor": {
+   "best_rel_err": 8.737381450230187e-06,
+   "percentile": 0.4871,
+   "rand_median_err": 8.39191674803419e-06,
+   "ratio_to_rand_median": 1.0411663643203946,
+   "value": 0.8574382335,
+   "u": 2.5657824832696825e-09,
+   "zone": 1
+  },
+  "neutron-electron mag. mom. ratio": {
+   "best_rel_err": 0.0015605839151357867,
+   "percentile": 0.2527,
+   "rand_median_err": 0.0007631726028205909,
+   "ratio_to_rand_median": 2.04486365124752,
+   "value": 0.00104066884,
+   "u": 2.3062091491083755e-07,
+   "zone": 0
+  }
+ },
+ "n": 8,
+ "sum_p": 3.5086,
+ "p_irwin_hall": 0.7229877582995128,
+ "p_empirical": 0.8104818951810482
+}

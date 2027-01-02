@@ -1,0 +1,1372 @@
+{
+ "kept": {
+  "deuteron-electron mass ratio": 3670.482967655,
+  "alpha particle-electron mass ratio": 7294.29954171,
+  "helion-electron mass ratio": 5495.88527984,
+  "electron mag. mom. anomaly": 0.00115965218046,
+  "electron-proton mag. mom. ratio": 658.21068789,
+  "proton mag. mom. to nuclear magneton ratio": 2.79284734463,
+  "helion g factor": 4.2552506995,
+  "shielded helion to proton mag. mom. ratio": 0.76176657721,
+  "triton mag. mom. to Bohr magneton ratio": 0.0016223936648,
+  "triton mag. mom. to nuclear magneton ratio": 2.978962465,
+  "triton g factor": 5.95792493,
+  "deuteron-proton mag. mom. ratio": 0.3070122093,
+  "electron-deuteron mag. mom. ratio": 2143.9234921,
+  "muon-proton mass ratio": 0.1126095262,
+  "muon-proton mag. mom. ratio": 3.183345146,
+  "proton-neutron mag. mom. ratio": 1.45989802,
+  "neutron mag. mom. to nuclear magneton ratio": 1.91304276,
+  "muon mag. mom. anomaly": 0.00116592062
+ },
+ "dropped": [
+  [
+   "Avogadro constant",
+   "единица или точное"
+  ],
+  [
+   "Boltzmann constant",
+   "единица или точное"
+  ],
+  [
+   "Boltzmann constant in Hz/K",
+   "единица или точное"
+  ],
+  [
+   "Boltzmann constant in eV/K",
+   "единица или точное"
+  ],
+  [
+   "Boltzmann constant in inverse meter per kelvin",
+   "единица или точное"
+  ],
+  [
+   "Faraday constant",
+   "единица или точное"
+  ],
+  [
+   "Josephson constant",
+   "единица или точное"
+  ],
+  [
+   "Loschmidt constant (273.15 K, 100 kPa)",
+   "единица или точное"
+  ],
+  [
+   "Loschmidt constant (273.15 K, 101.325 kPa)",
+   "единица или точное"
+  ],
+  [
+   "Planck constant",
+   "единица или точное"
+  ],
+  [
+   "Planck constant in eV/Hz",
+   "единица или точное"
+  ],
+  [
+   "Stefan-Boltzmann constant",
+   "единица или точное"
+  ],
+  [
+   "Wien frequency displacement law constant",
+   "единица или точное"
+  ],
+  [
+   "Wien wavelength displacement law constant",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of action",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of charge",
+   "единица или точное"
+  ],
+  [
+   "conductance quantum",
+   "единица или точное"
+  ],
+  [
+   "conventional value of Josephson constant",
+   "единица или точное"
+  ],
+  [
+   "conventional value of ampere-90",
+   "единица или точное"
+  ],
+  [
+   "conventional value of coulomb-90",
+   "единица или точное"
+  ],
+  [
+   "conventional value of farad-90",
+   "единица или точное"
+  ],
+  [
+   "conventional value of henry-90",
+   "единица или точное"
+  ],
+  [
+   "conventional value of ohm-90",
+   "единица или точное"
+  ],
+  [
+   "conventional value of volt-90",
+   "единица или точное"
+  ],
+  [
+   "conventional value of von Klitzing constant",
+   "единица или точное"
+  ],
+  [
+   "conventional value of watt-90",
+   "единица или точное"
+  ],
+  [
+   "electron volt",
+   "единица или точное"
+  ],
+  [
+   "electron volt-hertz relationship",
+   "единица или точное"
+  ],
+  [
+   "electron volt-inverse meter relationship",
+   "единица или точное"
+  ],
+  [
+   "electron volt-joule relationship",
+   "единица или точное"
+  ],
+  [
+   "electron volt-kelvin relationship",
+   "единица или точное"
+  ],
+  [
+   "electron volt-kilogram relationship",
+   "единица или точное"
+  ],
+  [
+   "elementary charge",
+   "единица или точное"
+  ],
+  [
+   "elementary charge over h-bar",
+   "единица или точное"
+  ],
+  [
+   "first radiation constant",
+   "единица или точное"
+  ],
+  [
+   "first radiation constant for spectral radiance",
+   "единица или точное"
+  ],
+  [
+   "hertz-electron volt relationship",
+   "единица или точное"
+  ],
+  [
+   "hertz-inverse meter relationship",
+   "единица или точное"
+  ],
+  [
+   "hertz-joule relationship",
+   "единица или точное"
+  ],
+  [
+   "hertz-kelvin relationship",
+   "единица или точное"
+  ],
+  [
+   "hertz-kilogram relationship",
+   "единица или точное"
+  ],
+  [
+   "hyperfine transition frequency of Cs-133",
+   "единица или точное"
+  ],
+  [
+   "inverse meter-electron volt relationship",
+   "единица или точное"
+  ],
+  [
+   "inverse meter-hertz relationship",
+   "единица или точное"
+  ],
+  [
+   "inverse meter-joule relationship",
+   "единица или точное"
+  ],
+  [
+   "inverse meter-kelvin relationship",
+   "единица или точное"
+  ],
+  [
+   "inverse meter-kilogram relationship",
+   "единица или точное"
+  ],
+  [
+   "inverse of conductance quantum",
+   "единица или точное"
+  ],
+  [
+   "joule-electron volt relationship",
+   "единица или точное"
+  ],
+  [
+   "joule-hertz relationship",
+   "единица или точное"
+  ],
+  [
+   "joule-inverse meter relationship",
+   "единица или точное"
+  ],
+  [
+   "joule-kelvin relationship",
+   "единица или точное"
+  ],
+  [
+   "joule-kilogram relationship",
+   "единица или точное"
+  ],
+  [
+   "kelvin-electron volt relationship",
+   "единица или точное"
+  ],
+  [
+   "kelvin-hertz relationship",
+   "единица или точное"
+  ],
+  [
+   "kelvin-inverse meter relationship",
+   "единица или точное"
+  ],
+  [
+   "kelvin-joule relationship",
+   "единица или точное"
+  ],
+  [
+   "kelvin-kilogram relationship",
+   "единица или точное"
+  ],
+  [
+   "kilogram-electron volt relationship",
+   "единица или точное"
+  ],
+  [
+   "kilogram-hertz relationship",
+   "единица или точное"
+  ],
+  [
+   "kilogram-inverse meter relationship",
+   "единица или точное"
+  ],
+  [
+   "kilogram-joule relationship",
+   "единица или точное"
+  ],
+  [
+   "kilogram-kelvin relationship",
+   "единица или точное"
+  ],
+  [
+   "luminous efficacy",
+   "единица или точное"
+  ],
+  [
+   "mag. flux quantum",
+   "единица или точное"
+  ],
+  [
+   "molar Planck constant",
+   "единица или точное"
+  ],
+  [
+   "molar gas constant",
+   "единица или точное"
+  ],
+  [
+   "molar volume of ideal gas (273.15 K, 100 kPa)",
+   "единица или точное"
+  ],
+  [
+   "molar volume of ideal gas (273.15 K, 101.325 kPa)",
+   "единица или точное"
+  ],
+  [
+   "natural unit of action",
+   "единица или точное"
+  ],
+  [
+   "natural unit of action in eV s",
+   "единица или точное"
+  ],
+  [
+   "natural unit of velocity",
+   "единица или точное"
+  ],
+  [
+   "reduced Planck constant",
+   "единица или точное"
+  ],
+  [
+   "reduced Planck constant in eV s",
+   "единица или точное"
+  ],
+  [
+   "reduced Planck constant times c in MeV fm",
+   "единица или точное"
+  ],
+  [
+   "second radiation constant",
+   "единица или точное"
+  ],
+  [
+   "speed of light in vacuum",
+   "единица или точное"
+  ],
+  [
+   "standard acceleration of gravity",
+   "единица или точное"
+  ],
+  [
+   "standard atmosphere",
+   "единица или точное"
+  ],
+  [
+   "standard-state pressure",
+   "единица или точное"
+  ],
+  [
+   "von Klitzing constant",
+   "единица или точное"
+  ],
+  [
+   "electron g factor",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "electron mag. mom. to Bohr magneton ratio",
+   "|t−1| < 1 %"
+  ],
+  [
+   "kilogram-hartree relationship",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of time",
+   "единица или точное"
+  ],
+  [
+   "hartree-kelvin relationship",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of current",
+   "единица или точное"
+  ],
+  [
+   "electron volt-hartree relationship",
+   "единица или точное"
+  ],
+  [
+   "joule-hartree relationship",
+   "единица или точное"
+  ],
+  [
+   "hartree-kilogram relationship",
+   "единица или точное"
+  ],
+  [
+   "Rydberg constant",
+   "единица или точное"
+  ],
+  [
+   "hartree-inverse meter relationship",
+   "единица или точное"
+  ],
+  [
+   "Rydberg constant times c in Hz",
+   "единица или точное"
+  ],
+  [
+   "hartree-hertz relationship",
+   "единица или точное"
+  ],
+  [
+   "inverse meter-hartree relationship",
+   "единица или точное"
+  ],
+  [
+   "Hartree energy",
+   "единица или точное"
+  ],
+  [
+   "Rydberg constant times hc in J",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of energy",
+   "единица или точное"
+  ],
+  [
+   "hartree-joule relationship",
+   "единица или точное"
+  ],
+  [
+   "Hartree energy in eV",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of electric potential",
+   "единица или точное"
+  ],
+  [
+   "hartree-electron volt relationship",
+   "единица или точное"
+  ],
+  [
+   "Rydberg constant times hc in eV",
+   "единица или точное"
+  ],
+  [
+   "kelvin-hartree relationship",
+   "единица или точное"
+  ],
+  [
+   "hertz-hartree relationship",
+   "единица или точное"
+  ],
+  [
+   "deuteron-proton mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "deuteron mass in u",
+   "единица или точное"
+  ],
+  [
+   "deuteron relative atomic mass",
+   "соглашение"
+  ],
+  [
+   "proton mass in u",
+   "единица или точное"
+  ],
+  [
+   "proton relative atomic mass",
+   "|t−1| < 1 %"
+  ],
+  [
+   "alpha particle mass in u",
+   "единица или точное"
+  ],
+  [
+   "alpha particle relative atomic mass",
+   "соглашение"
+  ],
+  [
+   "electron-deuteron mass ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "electron-proton mass ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "electron mag. mom. to nuclear magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "proton-electron mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "alpha particle-proton mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "electron mass in u",
+   "единица или точное"
+  ],
+  [
+   "electron relative atomic mass",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "electron to alpha particle mass ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "helion-proton mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "helion mass in u",
+   "единица или точное"
+  ],
+  [
+   "helion relative atomic mass",
+   "соглашение"
+  ],
+  [
+   "electron-helion mass ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "triton mass in u",
+   "единица или точное"
+  ],
+  [
+   "triton relative atomic mass",
+   "соглашение"
+  ],
+  [
+   "triton-proton mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "electron-triton mass ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "triton-electron mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "fine-structure constant",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "atomic unit of permittivity",
+   "единица или точное"
+  ],
+  [
+   "inverse fine-structure constant",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "atomic unit of electric dipole mom.",
+   "единица или точное"
+  ],
+  [
+   "Bohr radius",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of length",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of velocity",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of momentum",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of electric field",
+   "единица или точное"
+  ],
+  [
+   "characteristic impedance of vacuum",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of force",
+   "единица или точное"
+  ],
+  [
+   "vacuum electric permittivity",
+   "единица или точное"
+  ],
+  [
+   "vacuum mag. permeability",
+   "единица или точное"
+  ],
+  [
+   "proton g factor",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "proton mag. mom. to Bohr magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "deuteron mass",
+   "единица или точное"
+  ],
+  [
+   "alpha particle molar mass",
+   "единица или точное"
+  ],
+  [
+   "nuclear magneton in K/T",
+   "единица или точное"
+  ],
+  [
+   "quantum of circulation",
+   "единица или точное"
+  ],
+  [
+   "atomic mass unit-inverse meter relationship",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of mass",
+   "единица или точное"
+  ],
+  [
+   "electron mass",
+   "единица или точное"
+  ],
+  [
+   "natural unit of mass",
+   "единица или точное"
+  ],
+  [
+   "electron volt-atomic mass unit relationship",
+   "единица или точное"
+  ],
+  [
+   "proton molar mass",
+   "единица или точное"
+  ],
+  [
+   "inverse meter-atomic mass unit relationship",
+   "единица или точное"
+  ],
+  [
+   "atomic mass constant energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "atomic mass unit-joule relationship",
+   "единица или точное"
+  ],
+  [
+   "molar mass of carbon-12",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of electric field gradient",
+   "единица или точное"
+  ],
+  [
+   "proton mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "deuteron mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of electric polarizability",
+   "единица или точное"
+  ],
+  [
+   "electron molar mass",
+   "единица или точное"
+  ],
+  [
+   "molar mass constant",
+   "единица или точное"
+  ],
+  [
+   "proton Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "electron gyromag. ratio in MHz/T",
+   "единица или точное"
+  ],
+  [
+   "natural unit of time",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of mag. flux density",
+   "единица или точное"
+  ],
+  [
+   "nuclear magneton in inverse meter per tesla",
+   "единица или точное"
+  ],
+  [
+   "natural unit of length",
+   "единица или точное"
+  ],
+  [
+   "reduced Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "atomic mass unit-hertz relationship",
+   "единица или точное"
+  ],
+  [
+   "nuclear magneton in eV/T",
+   "единица или точное"
+  ],
+  [
+   "proton mass",
+   "единица или точное"
+  ],
+  [
+   "Bohr magneton in eV/T",
+   "единица или точное"
+  ],
+  [
+   "triton mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "helion mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "natural unit of momentum",
+   "единица или точное"
+  ],
+  [
+   "atomic mass unit-electron volt relationship",
+   "единица или точное"
+  ],
+  [
+   "atomic mass constant energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "hartree-atomic mass unit relationship",
+   "единица или точное"
+  ],
+  [
+   "triton molar mass",
+   "единица или точное"
+  ],
+  [
+   "helion molar mass",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of electric quadrupole mom.",
+   "единица или точное"
+  ],
+  [
+   "electron mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "electron gyromag. ratio",
+   "единица или точное"
+  ],
+  [
+   "Bohr magneton in K/T",
+   "единица или точное"
+  ],
+  [
+   "proton mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of mag. dipole mom.",
+   "единица или точное"
+  ],
+  [
+   "Bohr magneton",
+   "единица или точное"
+  ],
+  [
+   "electron charge to mass quotient",
+   "единица или точное"
+  ],
+  [
+   "deuteron mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "deuteron molar mass",
+   "единица или точное"
+  ],
+  [
+   "electron mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "natural unit of energy in MeV",
+   "единица или точное"
+  ],
+  [
+   "natural unit of momentum in MeV/c",
+   "единица или точное"
+  ],
+  [
+   "atomic mass constant",
+   "единица или точное"
+  ],
+  [
+   "atomic mass unit-kilogram relationship",
+   "единица или точное"
+  ],
+  [
+   "unified atomic mass unit",
+   "единица или точное"
+  ],
+  [
+   "proton charge to mass quotient",
+   "единица или точное"
+  ],
+  [
+   "Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "triton mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "helion mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "joule-atomic mass unit relationship",
+   "единица или точное"
+  ],
+  [
+   "kelvin-atomic mass unit relationship",
+   "единица или точное"
+  ],
+  [
+   "reduced proton Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "Bohr magneton in Hz/T",
+   "единица или точное"
+  ],
+  [
+   "atomic mass unit-kelvin relationship",
+   "единица или точное"
+  ],
+  [
+   "nuclear magneton in MHz/T",
+   "единица или точное"
+  ],
+  [
+   "hertz-atomic mass unit relationship",
+   "единица или точное"
+  ],
+  [
+   "kilogram-atomic mass unit relationship",
+   "единица или точное"
+  ],
+  [
+   "alpha particle mass",
+   "единица или точное"
+  ],
+  [
+   "quantum of circulation times 2",
+   "единица или точное"
+  ],
+  [
+   "nuclear magneton",
+   "единица или точное"
+  ],
+  [
+   "electron mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "natural unit of energy",
+   "единица или точное"
+  ],
+  [
+   "alpha particle mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "triton mass",
+   "единица или точное"
+  ],
+  [
+   "helion mass",
+   "единица или точное"
+  ],
+  [
+   "Bohr magneton in inverse meter per tesla",
+   "единица или точное"
+  ],
+  [
+   "atomic mass unit-hartree relationship",
+   "единица или точное"
+  ],
+  [
+   "alpha particle mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "neutron mass in u",
+   "единица или точное"
+  ],
+  [
+   "neutron relative atomic mass",
+   "|t−1| < 1 %"
+  ],
+  [
+   "neutron-proton mass ratio",
+   "|t−1| < 1 %"
+  ],
+  [
+   "proton-neutron mass ratio",
+   "|t−1| < 1 %"
+  ],
+  [
+   "neutron-electron mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "Sackur-Tetrode constant (1 K, 101.325 kPa)",
+   "соглашение"
+  ],
+  [
+   "electron-neutron mass ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "Sackur-Tetrode constant (1 K, 100 kPa)",
+   "соглашение"
+  ],
+  [
+   "muon g factor",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "proton gyromag. ratio",
+   "единица или точное"
+  ],
+  [
+   "proton gyromag. ratio in MHz/T",
+   "единица или точное"
+  ],
+  [
+   "proton mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "classical electron radius",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of 1st hyperpolarizability",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of charge density",
+   "единица или точное"
+  ],
+  [
+   "neutron mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "neutron molar mass",
+   "единица или точное"
+  ],
+  [
+   "neutron mass",
+   "единица или точное"
+  ],
+  [
+   "neutron Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "neutron mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "reduced neutron Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of magnetizability",
+   "единица или точное"
+  ],
+  [
+   "atomic unit of 2nd hyperpolarizability",
+   "единица или точное"
+  ],
+  [
+   "helion mag. mom. to nuclear magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "shielded helion mag. mom. to nuclear magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "electron to shielded helion mag. mom. ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "helion mag. mom. to Bohr magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "shielded helion mag. mom. to Bohr magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "shielded helion gyromag. ratio in MHz/T",
+   "единица или точное"
+  ],
+  [
+   "helion mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "shielded helion mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "shielded helion gyromag. ratio",
+   "единица или точное"
+  ],
+  [
+   "Thomson cross section",
+   "единица или точное"
+  ],
+  [
+   "triton to proton mag. mom. ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "triton mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "deuteron mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "deuteron g factor",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "deuteron mag. mom. to nuclear magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "deuteron mag. mom. to Bohr magneton ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "deuteron-electron mag. mom. ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "shielded proton mag. mom. to nuclear magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "shielded proton gyromag. ratio in MHz/T",
+   "единица или точное"
+  ],
+  [
+   "shielded helion to shielded proton mag. mom. ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "shielded proton mag. mom. to Bohr magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "electron to shielded proton mag. mom. ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "shielded proton mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "shielded proton gyromag. ratio",
+   "единица или точное"
+  ],
+  [
+   "lattice parameter of silicon",
+   "единица или точное"
+  ],
+  [
+   "lattice spacing of ideal Si (220)",
+   "единица или точное"
+  ],
+  [
+   "muon mass energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "muon molar mass",
+   "единица или точное"
+  ],
+  [
+   "muon mass in u",
+   "единица или точное"
+  ],
+  [
+   "muon Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "muon-neutron mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "muon-electron mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "electron-muon mag. mom. ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "muon mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "muon mass",
+   "единица или точное"
+  ],
+  [
+   "muon mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "reduced muon Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "neutron-muon mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "muon mag. mom. to nuclear magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "proton-muon mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "muon mag. mom. to Bohr magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "electron-muon mass ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "molar volume of silicon",
+   "единица или точное"
+  ],
+  [
+   "neutron-electron mag. mom. ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "neutron to shielded proton mag. mom. ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "neutron-proton mag. mom. ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "neutron gyromag. ratio",
+   "единица или точное"
+  ],
+  [
+   "neutron g factor",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "neutron gyromag. ratio in MHz/T",
+   "единица или точное"
+  ],
+  [
+   "neutron mag. mom.",
+   "единица или точное"
+  ],
+  [
+   "electron-neutron mag. mom. ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "neutron mag. mom. to Bohr magneton ratio",
+   "почти-дубль посчитанной или оставленной"
+  ],
+  [
+   "deuteron-neutron mag. mom. ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "Copper x unit",
+   "единица или точное"
+  ],
+  [
+   "neutron-proton mass difference in u",
+   "единица или точное"
+  ],
+  [
+   "neutron-proton mass difference energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "neutron-proton mass difference",
+   "единица или точное"
+  ],
+  [
+   "neutron-proton mass difference energy equivalent in MeV",
+   "единица или точное"
+  ],
+  [
+   "helion shielding shift",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "Fermi coupling constant",
+   "единица или точное"
+  ],
+  [
+   "Molybdenum x unit",
+   "единица или точное"
+  ],
+  [
+   "Angstrom star",
+   "единица или точное"
+  ],
+  [
+   "Planck mass",
+   "единица или точное"
+  ],
+  [
+   "Planck time",
+   "единица или точное"
+  ],
+  [
+   "Planck length",
+   "единица или точное"
+  ],
+  [
+   "Planck temperature",
+   "единица или точное"
+  ],
+  [
+   "Planck mass energy equivalent in GeV",
+   "единица или точное"
+  ],
+  [
+   "Newtonian constant of gravitation over h-bar c",
+   "единица или точное"
+  ],
+  [
+   "Newtonian constant of gravitation",
+   "единица или точное"
+  ],
+  [
+   "shielding difference of d and p in HD",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "tau-muon mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "electron-tau mass ratio",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "tau-electron mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "tau mass",
+   "единица или точное"
+  ],
+  [
+   "tau mass energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "muon-tau mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "tau Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "reduced tau Compton wavelength",
+   "единица или точное"
+  ],
+  [
+   "tau energy equivalent",
+   "единица или точное"
+  ],
+  [
+   "neutron-tau mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "tau mass in u",
+   "единица или точное"
+  ],
+  [
+   "tau molar mass",
+   "единица или точное"
+  ],
+  [
+   "proton-tau mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "tau-proton mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "tau-neutron mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "shielding difference of t and p in HT",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "deuteron rms charge radius",
+   "единица или точное"
+  ],
+  [
+   "W to Z mass ratio",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "proton mag. shielding correction",
+   "вне 1e-3..1e4"
+  ],
+  [
+   "proton rms charge radius",
+   "единица или точное"
+  ],
+  [
+   "weak mixing angle",
+   "u ≥ 10 % порога успеха h/10"
+  ],
+  [
+   "alpha particle rms charge radius",
+   "единица или точное"
+  ]
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "uniform_check": {
+  "n": 3995,
+  "sum_p0_cond": 94.61475958797371,
+  "successes": 89
+ },
+ "mutant_leak": {
+  "successes": 149,
+  "sum_p0_cond": 94.24770562500738
+ },
+ "hidden_digit_position_nontest": {
+  "n": 37,
+  "hist10": [
+   6,
+   2,
+   6,
+   5,
+   4,
+   4,
+   2,
+   2,
+   5,
+   1
+  ]
+ },
+ "mutant_shift_success": {
+  "e_pi": false,
+  "pi_e": false,
+  "dg_phi": false
+ },
+ "power_grammar_targets": {
+  "3": {
+   "n": 200,
+   "success_rate": 0.985,
+   "foreign_formula_won": 0.075
+  },
+  "4": {
+   "n": 200,
+   "success_rate": 0.625,
+   "foreign_formula_won": 0.495
+  }
+ },
+ "families": [
+  [
+   "deuteron-electron mass ratio"
+  ],
+  [
+   "alpha particle-electron mass ratio"
+  ],
+  [
+   "helion-electron mass ratio"
+  ],
+  [
+   "electron mag. mom. anomaly"
+  ],
+  [
+   "electron-proton mag. mom. ratio",
+   "proton mag. mom. to nuclear magneton ratio",
+   "triton mag. mom. to Bohr magneton ratio",
+   "triton mag. mom. to nuclear magneton ratio",
+   "triton g factor",
+   "deuteron-proton mag. mom. ratio",
+   "electron-deuteron mag. mom. ratio",
+   "proton-neutron mag. mom. ratio",
+   "neutron mag. mom. to nuclear magneton ratio"
+  ],
+  [
+   "helion g factor"
+  ],
+  [
+   "shielded helion to proton mag. mom. ratio"
+  ],
+  [
+   "muon-proton mass ratio"
+  ],
+  [
+   "muon-proton mag. mom. ratio"
+  ],
+  [
+   "muon mag. mom. anomaly"
+  ]
+ ]
+}

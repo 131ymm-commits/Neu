@@ -1,0 +1,61 @@
+{
+ "scipy_codata": "dict",
+ "targets": {
+  "mup_muN": {
+   "name": "proton mag. mom. to nuclear magneton ratio",
+   "value": 2.79284734463,
+   "u_rel": 2.936071681743259e-10,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  },
+  "mun_muN": {
+   "name": "neutron mag. mom. to nuclear magneton ratio",
+   "value": 1.91304276,
+   "u_rel": 2.3522736104445465e-07,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  },
+  "ge_half": {
+   "name": "electron g factor",
+   "value": 1.00115965218046,
+   "u_rel": 1.7979150438990604e-13,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  },
+  "md_me": {
+   "name": "deuteron-electron mass ratio",
+   "value": 3670.482967655,
+   "u_rel": 1.7163953778063564e-11,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  },
+  "mh_me": {
+   "name": "helion-electron mass ratio",
+   "value": 5495.88527984,
+   "u_rel": 2.9112689194389084e-11,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  },
+  "ma_me": {
+   "name": "alpha particle-electron mass ratio",
+   "value": 7294.29954171,
+   "u_rel": 2.330587043045218e-11,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  },
+  "mt_me": {
+   "name": "triton-electron mass ratio",
+   "value": 5496.92153551,
+   "u_rel": 3.8203201308842474e-11,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  },
+  "mud_muN": {
+   "name": "deuteron mag. mom. to nuclear magneton ratio",
+   "value": 0.8574382335,
+   "u_rel": 2.5657824832696825e-09,
+   "nist_scipy_rel_diff": 0.0,
+   "ok": true
+  }
+ }
+}

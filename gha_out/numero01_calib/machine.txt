@@ -1,0 +1,6 @@
+начало: 19:31:53
+GITHUB_SHA=725046e8b755975cb4e88265264b0de88700695c
+97fb24c42ce89e559d45d7cf75be5753802bf216b2d03d85f4d99e31188997eb  experiments/2026-12-21_NUMERO-01/numero.py
+77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67  /home/runner/work/Neu/Neu/gha_out/numero01_calib/allascii.txt
+77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67  gha_out/numero01_targets/allascii.txt
+конец: 19:32:06

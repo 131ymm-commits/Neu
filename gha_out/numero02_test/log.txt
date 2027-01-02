@@ -1,0 +1,5 @@
+регистрация 83ac403a — предок HEAD
+GITHUB_SHA=00f4516c76ec9320f895f55962483b100bae172f
+7a5b58bd2c58280eef440841ec4f68d4f1ee13e02e341cada4734740bcdb9dee  experiments/2026-12-21_NUMERO-02/numero2.py
+a35c8b8222de6f28cd37f83015dbe0cf7d1004ee56dbb2ab73f29681f2cff6ea  experiments/2026-12-21_NUMERO-02/PREREG-NUMERO-02.md
+test: код 0

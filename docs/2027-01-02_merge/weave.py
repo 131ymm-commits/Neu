@@ -57,7 +57,7 @@ def main(branch):
             old = {k: v for k, v in o.items() if k in b}; mine = {k: v for k, v in o.items() if k not in b}
             write(p, json.dumps({**old, **new, **mine}, ensure_ascii=False, indent=1) + '\n')
         elif p == 'docs/PROJECT_MAP.md':
-            sec = {int(k): v for k, v in step['sections'].items()}; ch = parse(p); out = []; n = 0
+            sec = {int(k): v for k, v in step.get('sections', {}).items()}; ch = parse(p); out = []; n = 0
             for c in ch:
                 if c[0] == 'text': out += c[1]; continue
                 n += 1; theirs = [sub(x) for x in strip(c[2])]; seen = []
@@ -65,6 +65,7 @@ def main(branch):
                     m = re.match(r'^## (\d+)\. ', x)
                     if m and int(m.group(1)) in sec: seen.append(int(m.group(1))); theirs[i] = f'## {sec[seen[-1]]}. [в ветке — раздел {seen[-1]}] ' + x[m.end():]
                 assert sorted(seen) == sorted(sec), (seen, sec)
+                if 'unnumbered' in step: theirs = [f"## {step['unnumbered']}. [в ветке — без номера] " + x[3:] if x.startswith('## ') else x for x in theirs]
                 out += strip(c[1]) + ['', note.replace('записи ветки', 'разделы ветки'), ''] + theirs + ['']
             assert n == 1; write(p, '\n'.join(out).rstrip('\n') + '\n')
         elif p in ('CLAIMS.md', 'journal/SELF_CALIBRATION.md'):

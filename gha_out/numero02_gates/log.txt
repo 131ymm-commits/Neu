@@ -1,0 +1,8 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 19:47:35
+GITHUB_SHA=70767aa984d2cc03e6da28f309f8c31eeb576b77
+7a5b58bd2c58280eef440841ec4f68d4f1ee13e02e341cada4734740bcdb9dee  experiments/2026-12-21_NUMERO-02/numero2.py
+select: код 0
+состав целей не изменился
+gates: код 0
+конец: 19:47:37
