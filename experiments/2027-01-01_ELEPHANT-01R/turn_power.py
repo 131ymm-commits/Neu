@@ -2,10 +2,14 @@
 
   turn_power.py [МИРОВ] [ПАПОК …]
 
-Папка в ветви решена, если сумма её общей трудности (доля rho дисперсии, одна на все ветви) и своего шума ниже порога, дающего нужную долю.
+Миры собраны из настоящих папок. Пара «одна голова и группа» со справкой Claude Code берётся наугад из 42 папок архива ELEPHANT-01 вместе с обеими
+мерами: решено ли и сколько точных итогов из шести. Выигрыш архива уменьшается так: у части папок ответы двух ветвей меняются местами.
+Без справки — другой такой же набор, со своей частью. Цепочка — ещё один независимый набор ответов группы; её перевес — доля исправленных или испорченных папок.
+Общей трудности у одной папки в разных обёртках в этих мирах нет.
+
 Порядок — как в задании: вторая ступень идёт, только если прошёл повтор. Правило то же, что в анализе: на первых 30 мирах каждого вида итог
 сверяется с turn_analyze.checks.
-Деньги: цены папок — из архива ELEPHANT-01 (со справкой) и первой пробы (без неё), по цене пакета; у «по очереди» со справкой цены нет,
+Деньги: цены папок — из архива ELEPHANT-01 (со справкой) и первой пробы (без неё), по цене пакета; у цепочки со справкой цены нет,
 берётся цена без справки, умноженная на то, во сколько раз справка удорожает группу.
 """
 from __future__ import annotations
@@ -15,7 +19,7 @@ import sys
 from functools import cache
 from math import sqrt
 from pathlib import Path
-from statistics import NormalDist, mean
+from statistics import mean
 
 import numpy as np
 
@@ -25,24 +29,26 @@ from turn_analyze import SIX, checks, load, student, table
 
 ALPHA = 0.05
 LEFT, SPARE = 44 - 4.6430, 0.36                 # осталось после двух проб; запас на худшую цену последнего тяжёлого вызова
-# доли решённых: со справкой — одна голова, группа, по очереди; без справки — то же; rho — общая трудность папок
+ARCHIVE = 0.875                                 # на 32 папках теста выигрыш 0,31, на всех 42 — 0,357: беру меньший
+PILOT = "папки первой пробы"
+# какая часть выигрыша 42 папок архива есть со справкой и без неё; насколько цепочка решает чаще группы со справкой и без неё
 WORLDS = (
-    ("выигрыша нет, обёртка ни при чём", (0.65, 0.65, 0.65, 0.65, 0.65, 0.65), 0.0),
-    ("как в архиве, обёртка ни при чём", (0.53, 0.84, 0.84, 0.53, 0.84, 0.84), 0.0),
-    ("то же, трудное трудно всем", (0.53, 0.84, 0.84, 0.53, 0.84, 0.84), 0.4),
-    ("выигрыш вдвое меньше, обёртка ни при чём", (0.62, 0.775, 0.775, 0.62, 0.775, 0.775), 0.0),
-    ("без справки выигрыш вдвое меньше", (0.53, 0.84, 0.84, 0.53, 0.685, 0.685), 0.0),
-    ("без справки выигрыша нет", (0.53, 0.84, 0.84, 0.55, 0.55, 0.55), 0.0),
-    ("без справки выигрыша нет, трудное трудно всем", (0.53, 0.84, 0.84, 0.55, 0.55, 0.55), 0.4),
-    ("без справки всё наоборот, как в пробе", (0.53, 0.84, 0.84, 0.70, 0.40, 0.90), 0.0),
-    ("и то и другое вдвое слабее", (0.62, 0.775, 0.775, 0.70, 0.62, 0.70), 0.0),
-    ("без справки выигрыш больше", (0.53, 0.84, 0.84, 0.35, 0.90, 0.90), 0.0),
-    ("по очереди лучше на 0,1 везде", (0.53, 0.84, 0.94, 0.53, 0.84, 0.94), 0.0),
-    ("по очереди лучше только без справки, на 0,3", (0.53, 0.84, 0.84, 0.60, 0.60, 0.90), 0.0),
-    ("по очереди хуже на 0,1 везде", (0.53, 0.84, 0.74, 0.53, 0.84, 0.74), 0.0),
+    ("выигрыша нет, справка ни при чём", 0.0, 0.0, 0.0, 0.0),
+    ("как в архиве, справка ни при чём", ARCHIVE, ARCHIVE, 0.0, 0.0),
+    ("выигрыш вдвое меньше, справка ни при чём", ARCHIVE / 2, ARCHIVE / 2, 0.0, 0.0),
+    ("без справки выигрыш вдвое меньше", ARCHIVE, ARCHIVE / 2, 0.0, 0.0),
+    ("без справки выигрыша нет", ARCHIVE, 0.0, 0.0, 0.0),
+    ("без справки всё как в первой пробе", ARCHIVE, PILOT, 0.0, 0.0),
+    ("выигрыш вдвое меньше, без справки нет", ARCHIVE / 2, 0.0, 0.0, 0.0),
+    ("без справки выигрыш вдвое больше", ARCHIVE / 2, ARCHIVE, 0.0, 0.0),
+    ("цепочка лучше группы на 0,1", ARCHIVE, ARCHIVE, 0.1, 0.1),
+    ("цепочка хуже группы на 0,1", ARCHIVE, ARCHIVE, -0.1, -0.1),
+    ("без справки выигрыша нет, цепочка там лучше на 0,3", ARCHIVE, 0.0, 0.0, 0.3),
 )
 assert len({name for name, *_ in WORLDS}) == len(WORLDS)
-WORDS = {"повтор": {1: "да", -1: "наоборот", 0: "не решено"}, "справка": {1: "усиливает", -1: "ослабляет", 0: "не решено"}, "цепочка": {1: "помогает", -1: "мешает", 0: "не решено"}}
+WORDS = {"повтор": {1: "да", -1: "наоборот", 0: "не решено"}, "без справки": {1: "да", -1: "наоборот", 0: "не решено"}, "справка": {1: "усиливает", -1: "ослабляет", 0: "не решено"},
+         "цепочка": {1: "помогает", -1: "мешает", 0: "не решено"}}
+Y, EXACT = 0, 1
 
 
 @cache
@@ -50,9 +56,9 @@ def exact(better: int, worse: int) -> float:
     return A.mcnemar(better, worse)
 
 
-def paired(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    up, down = (a & ~b).sum(1), (b & ~a).sum(1)
-    return np.sign(up - down) * (np.array([exact(int(x), int(y)) for x, y in zip(up, down)]) < ALPHA)
+def paired(a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    up, down = (a > b).sum(1), (b > a).sum(1)
+    return np.sign(up - down), np.array([exact(int(x), int(y)) for x, y in zip(up, down)])
 
 
 def student_p(gain: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -60,30 +66,39 @@ def student_p(gain: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     count = gain.shape[1]
     wide = gain.std(1, ddof=1) / sqrt(count)
     t = np.divide(gain.mean(1), wide, out=np.where(gain.mean(1) == 0, 0.0, 50.0), where=wide > 0)
-    grid = np.linspace(0, 8, 1601)
+    grid = np.linspace(0, 12, 2401)
     return np.sign(gain.mean(1)), np.interp(np.abs(t), grid, [student(float(x), count - 1) for x in grid])
 
 
-def judge(y: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
-    """Итоги трёх проверок сразу для всех миров: +1, −1 или 0 (не решено)."""
-    whole = {arm: part.astype(float) for arm, part in y.items()}
-    signs = {"справка": student_p(whole["link"] - whole["one"] - whole["barelink"] + whole["bareone"]), "цепочка": student_p((whole["turn"] - whole["link"] + whole["bareturn"] - whole["barelink"]) / 2)}
-    low = np.minimum(*(p for _, p in signs.values()))
-    return {"повтор": paired(y["link"], y["one"])} | {name: sign * (np.where(p == low, 2 * low, np.maximum(2 * low, p)) < ALPHA) for name, (sign, p) in signs.items()}
+def judge(got: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Итоги четырёх проверок сразу для всех миров: +1, −1 или 0 (не решено). got — {ветвь: миры × папки × меры}."""
+    y, whole = {arm: part[..., Y] for arm, part in got.items()}, {arm: part[..., EXACT] for arm, part in got.items()}
+    sign, p = paired(y["link"], y["one"])
+    rest = {"без справки": paired(y["barelink"], y["bareone"]), "справка": student_p(whole["link"] - whole["one"] - whole["barelink"] + whole["bareone"]),
+            "цепочка": student_p((y["turn"] - y["link"] + y["bareturn"] - y["barelink"]) / 2)}
+    raw = np.stack([p for _, p in rest.values()])
+    order = np.argsort(raw, axis=0, kind="stable")
+    holm = np.empty_like(raw)
+    np.put_along_axis(holm, order, np.maximum.accumulate(np.minimum(1.0, np.take_along_axis(raw, order, 0) * np.array([[3], [2], [1]])), axis=0), 0)
+    return {"повтор": sign * (p < ALPHA)} | {name: sign * (row < ALPHA) for (name, (sign, _)), row in zip(rest.items(), holm)}
 
 
-def purse(worlds: int, sizes: list[int]) -> None:
-    """Сколько стоит весь прогон: папки берутся наугад из прежних."""
-    here = Path(__file__).parent
-    plan = json.loads((here / "plan.json").read_text())["пилот"]
-    before = {arm: [] for arm in ("one", "link")}
+def old_folders() -> tuple[np.ndarray, np.ndarray, dict[str, list[float]]]:
+    """Прежние папки: 42 пары архива, 10 троек первой пробы (без справки) и цены папок по цене пакета."""
+    plan = json.loads((Path(__file__).parent / "plan.json").read_text())["пилот"]
+    before = {"one": {}, "link": {}}
     for place, span in (("test", "2001-2032"), ("pilot", plan["one"])):
-        rows, _ = A.load(str(old.OLD / place))
-        for arm, part in table({"one": span, "link": span}, rows, share=1.0)[0].items():
-            before[arm] += [one["цена"] / 2 for one in part.values()]
-    bare, _ = table(plan, load([old.REPO / "gha_out" / "elephant01r_pilot"])[0])
-    price = before | {f"bare{arm}": [one["цена"] / 2 for one in bare[arm].values()] for arm in ("one", "link", "turn")}
+        for arm, part in table({"one": span, "link": span}, A.load(str(old.OLD / place))[0], share=1.0)[0].items():
+            before[arm] |= part
+    bare = table(plan, load([old.REPO / "gha_out" / "elephant01r_pilot"])[0])[0]
+    sides = lambda rows, arms: np.array([[[rows[arm][seed]["y"], rows[arm][seed]["exact"]] for arm in arms] for seed in sorted(rows[arms[0]])], float)
+    price = {arm: [one["цена"] / 2 for one in part.values()] for arm, part in before.items()} | {f"bare{arm}": [one["цена"] / 2 for one in bare[arm].values()] for arm in ("one", "link", "turn")}
     price["turn"] = [one * mean(price["link"]) / mean(price["barelink"]) for one in price["bareturn"]]
+    return sides(before, ("one", "link")), sides(bare, ("one", "link", "turn")), price
+
+
+def purse(price: dict[str, list[float]], worlds: int, sizes: list[int]) -> None:
+    """Сколько стоит весь прогон: папки берутся наугад из прежних."""
     print("цена папки пакетом, долларов:", ", ".join(f"{arm} {mean(price[arm]):.3f}" for arm in SIX), f"| папок в основе: {[len(price[arm]) for arm in SIX]}")
     for count in sizes:
         rng = np.random.default_rng([20270102, count])
@@ -93,29 +108,53 @@ def purse(worlds: int, sizes: list[int]) -> None:
               f"не хватит {LEFT:.2f} с запасом {SPARE}: {100 * (every > LEFT - SPARE).mean():.1f} % миров", flush=True)
 
 
+def side(rng, pairs: np.ndarray, worlds: int, count: int, kept: float, better: float) -> list[np.ndarray]:
+    """Три ветви одной обёртки: одна голова, группа, цепочка."""
+    def draw() -> np.ndarray:
+        got = pairs[rng.integers(len(pairs), size=(worlds, count))]
+        swapped = rng.random((worlds, count)) < (1 - kept) / 2
+        got[swapped] = got[swapped][:, ::-1]
+        return got
+    both, chain = draw(), draw()[:, :, 1]
+    solved = (pairs[:, :, Y].mean() + kept * (pairs[:, 1, Y] - pairs[:, 0, Y]).mean() / 2)
+    luck = rng.random((worlds, count))
+    if better > 0:
+        chain[..., Y] = np.maximum(chain[..., Y], luck < better / (1 - solved))
+    elif better < 0:
+        chain[..., Y] *= luck >= -better / solved
+    return [both[:, :, 0], both[:, :, 1], chain]
+
+
 def main() -> None:
     worlds, sizes = int(sys.argv[1]) if len(sys.argv) > 1 else 4000, list(map(int, sys.argv[2:])) or [72, 76, 80]
-    purse(worlds, sizes)
+    pairs, trial, price = old_folders()
+    purse(price, worlds, sizes)
+    gain = (pairs[:, 1] - pairs[:, 0]).mean(0)
+    print(f"архив, папок {len(pairs)}: группа минус одна голова — решено {gain[Y]:+.3f}, точных итогов {gain[EXACT]:+.3f}; первая проба, папок {len(trial)}: {(trial[:, 1] - trial[:, 0]).mean(0).round(2).tolist()}, цепочка минус группа {(trial[:, 2] - trial[:, 1]).mean(0).round(2).tolist()}")
     for count in sizes:
-        print(f"== папок {count}, миров {worlds}; проценты миров. Вторая и третья проверки — вердикты только там, где повтор прошёл; в скобках — доля от этих миров")
-        for number, (name, shares, rho) in enumerate(WORLDS):
+        print(f"== папок {count}, миров {worlds}; проценты миров. Проверки после повтора — вердикты только там, где он прошёл; в скобках — доля от этих миров")
+        for number, (name, kept, bare, chain, barechain) in enumerate(WORLDS):
             rng = np.random.default_rng([20270101, number, count])
-            hard = rng.standard_normal((worlds, count, 1)) * sqrt(rho) + rng.standard_normal((worlds, count, 6)) * sqrt(1 - rho)
-            solved = dict(zip(SIX, np.moveaxis(hard < [NormalDist().inv_cdf(share) for share in shares], 2, 0)))
-            found = judge(solved)
+            arms = side(rng, pairs, worlds, count, kept, chain)
+            arms += list(np.moveaxis(trial[rng.integers(len(trial), size=(worlds, count))], 2, 0)) if bare == PILOT else side(rng, pairs, worlds, count, bare, barechain)
+            got = dict(zip(SIX, arms))
+            found = judge(got)
             for world in range(min(30, worlds)):
-                rows = checks({arm: {seed: {"y": int(y)} for seed, y in enumerate(solved[arm][world])} for arm in SIX}, ALPHA)
+                rows = checks({arm: {seed: {"y": int(y), "exact": int(whole)} for seed, (y, whole) in enumerate(got[arm][world])} for arm in SIX}, ALPHA)
                 assert all(WORDS[check][int(found[check][world])] == rows[check]["итог"] for check in WORDS), (name, world)
-            one, link, turn, bareone, barelink, bareturn = shares
-            truth = {"повтор": link - one, "справка": link - one - barelink + bareone, "цепочка": (turn - link + bareturn - barelink) / 2}
+            bare, barechain = ((trial[:, 1] - trial[:, 0]).mean(0)[Y] / gain[Y], (trial[:, 2] - trial[:, 1]).mean(0)[Y]) if bare == PILOT else (bare, barechain)
+            change = kept * gain[EXACT] - (gain[EXACT] * bare if number != 5 else (trial[:, 1] - trial[:, 0]).mean(0)[EXACT])
+            truth = {"повтор": kept * gain[Y], "без справки": bare * gain[Y], "справка": change, "цепочка": (chain + barechain) / 2}
             gate = found["повтор"] > 0
             line, wrong = [f"повтор ({truth['повтор']:+.2f}): да {100 * gate.mean():.1f}, наоборот {100 * (found['повтор'] < 0).mean():.1f}"], (found["повтор"] != 0) & (found["повтор"] != np.sign(round(truth["повтор"], 9)))
-            for check in ("справка", "цепочка"):
+            for check in ("без справки", "справка", "цепочка"):
                 wrong |= gate & (found[check] != 0) & (found[check] != np.sign(round(truth[check], 9)))
                 line.append(f"{check} ({truth[check]:+.2f}): " + ", ".join(f"{WORDS[check][sign]} {100 * ((found[check] == sign) & gate).mean():.1f} ({100 * (found[check] == sign)[gate].mean() if gate.any() else 0:.1f})" for sign in (1, -1)))
-            add = solved["link"].mean(1) - solved["one"].mean(1) - solved["barelink"].mean(1) + solved["bareone"].mean(1)
-            line.append(f"добавка справки после ворот завышена на {add[gate].mean() - truth['справка']:+.3f}" if gate.any() else "")
-            print(f"  {name:46} | " + " | ".join(line) + f" | хоть один неверный вердикт {100 * wrong.mean():.1f}", flush=True)
+            silent = gate & (found["без справки"] == 0) & (found["справка"] == 0)
+            line.append(f"ни «без справки», ни «справка» не решены {100 * silent[gate].mean() if gate.any() else 0:.1f} % от прошедших ворота")
+            over = [(got["link"] - got["one"] - sign * (got["barelink"] - got["bareone"]))[gate].mean((0, 1)) for sign in (0, 1)]
+            line.append(f"после ворот завышены: повтор на {over[0][Y] - truth['повтор']:+.3f}, справка на {over[1][EXACT] - truth['справка']:+.3f}")
+            print(f"  {name:50} | " + " | ".join(line) + f" | хоть один неверный вердикт {100 * wrong.mean():.1f}", flush=True)
 
 
 if __name__ == "__main__":

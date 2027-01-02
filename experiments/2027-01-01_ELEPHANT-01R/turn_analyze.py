@@ -1,18 +1,19 @@
 """СЛОН-01R: анализ. Правду считает заново по зерну; суд над ответом, точная проверка пар и интервал — функции ELEPHANT-01.
 
-  turn_analyze.py ЧАСТЬ_ПЛАНА ИТОГ.json ПАПКА_ОТВЕТОВ … [--конец]      часть плана — «пилот» или «проверка» из plan.json
+  turn_analyze.py ЧАСТЬ_ПЛАНА ИТОГ.json ПАПКА_ОТВЕТОВ … [--конец]      часть плана — «пилот», «повтор» или «проверка» из plan.json
   turn_analyze.py --повтор ПАПКА_ОТВЕТОВ …                              ворота второй ступени: код 0 — повтор прошёл, 10 — нет; чисел не печатает
 
 Итоги проверки показываются один раз: когда готовы все папки или когда прогон кончен и задан --конец. До этого — только сколько папок готово:
 тот, кто запускает следующее задание, не должен знать, кто выигрывает.
 
-Три проверки, каждая с двух сторон:
-  повтор     решено со справкой Claude Code: группа минус одна голова, на всех папках, где готовы обе;
-  справка    за папку: выигрыш группы у одной головы со справкой минус такой же выигрыш без неё;
-  цепочка    за папку: решено по очереди минус решено группой, среднее по двум обёрткам. Это среднее: рядом печатается, в какой обёртке разница видна
-             и сама по себе (точная проверка пар, тот же уровень). Не видна со справкой — о стенде ELEPHANT-01 сказать «помогает» нельзя.
-Вторая и третья — на папках, законченных всеми шестью ветвями; это вердикты, только если прошёл повтор, и вместе они ошибаются не чаще уровня
-(поправка Холма). Остальное — описание с интервалами.
+Четыре проверки, каждая с двух сторон:
+  повтор       со справкой Claude Code: сколько папок решила группа минус сколько одна голова, на всех папках, где готовы обе;
+  без справки  то же без справки;
+  справка      за папку, точных итогов из шести: выигрыш группы у одной головы со справкой минус такой же выигрыш без неё;
+  цепочка      за папку, решено: цепочка минус группа, среднее по двум обёрткам. Это среднее: рядом печатается, в какой обёртке разница видна
+               и сама по себе (точная проверка пар, тот же уровень). Не видна со справкой — о стенде ELEPHANT-01 сказать «помогает» нельзя.
+Последние три — на папках, законченных всеми шестью ветвями; это вердикты, только если прошёл повтор, и вместе они ошибаются не чаще уровня
+(поправка Холма). Остальное — описание с интервалами; в нём каждая проверка повторена другой мерой.
 В пробе вердиктов нет; там две прежние ветви сверяются с архивом ELEPHANT-01 на тех же папках.
 """
 from __future__ import annotations
@@ -33,7 +34,7 @@ import turn_prompts as T
 from turn_run import EFFORT, FILL, SHARE, WORLD, read
 
 SIX = ("one", "link", "turn", "bareone", "barelink", "bareturn")
-NAMES = {"one": "одна голова", "link": "группа", "turn": "по очереди", "parts": "одна голова, папка разложена", "bareone": "одна голова, без справки", "barelink": "группа, без справки", "bareturn": "по очереди, без справки"}
+NAMES = {"one": "одна голова", "link": "группа", "turn": "цепочка", "parts": "одна голова, папка разложена", "bareone": "одна голова, без справки", "barelink": "группа, без справки", "bareturn": "цепочка, без справки"}
 SHOWN = (("link", "one"), ("barelink", "bareone"), ("turn", "link"), ("bareturn", "barelink"), ("turn", "one"), ("bareturn", "bareone"), ("one", "bareone"), ("link", "barelink"), ("turn", "bareturn"), ("parts", "one"), ("parts", "link"))
 
 
@@ -114,18 +115,30 @@ def mean_test(values: list[float]) -> dict:
     return {"папок": count, "среднее": mean, "интервал": (mean - high * wide, mean + high * wide), "p": student(mean / wide, count - 1) if wide else float(mean == 0)}
 
 
+# что с чем сравнивает каждая проверка: вес ветви в разности за папку
+SIDES = {"повтор": {"link": 1, "one": -1}, "без справки": {"barelink": 1, "bareone": -1}, "справка": {"link": 1, "one": -1, "barelink": -1, "bareone": 1},
+         "цепочка": {"turn": 0.5, "link": -0.5, "bareturn": 0.5, "barelink": -0.5}}
+
+
+def gains(out: dict, check: str, what: str) -> list[float]:
+    """Разность за папку: у повтора — на папках, где готовы обе его ветви, у остальных — где готовы все шесть. what — «решено» (y) или точных итогов (exact)."""
+    arms = SIDES[check] if check == "повтор" else SIX
+    return [sum(weight * out[arm][seed][what] for arm, weight in SIDES[check].items()) for seed in sorted(set.intersection(*(set(out.get(arm, ())) for arm in arms)))]
+
+
 def checks(out: dict, alpha: float) -> dict:
-    """Три проверки по словам плана. Нет второй ступени — есть только повтор."""
+    """Четыре проверки по словам плана. Нет второй ступени — есть только повтор."""
     found = {"повтор": pair(out["link"], out["one"]) | {"слова": ("да", "наоборот")}}
     full = sorted(set.intersection(*(set(out.get(arm, ())) for arm in SIX)))
     if len(full) > 2:
-        y = lambda arm, seed: out[arm][seed]["y"]
-        found["справка"] = mean_test([y("link", seed) - y("one", seed) - y("barelink", seed) + y("bareone", seed) for seed in full]) | {"слова": ("усиливает", "ослабляет")}
-        found["цепочка"] = mean_test([(y("turn", seed) - y("link", seed) + y("bareturn", seed) - y("barelink", seed)) / 2 for seed in full]) | {"слова": ("помогает", "мешает")}
-        low, high = sorted((found["справка"], found["цепочка"]), key=lambda row: row["p"])
-        low["p по Холму"] = min(1.0, 2 * low["p"])
-        high["p по Холму"] = max(low["p по Холму"], high["p"])
-        each = {where: pair({seed: out[turn][seed] for seed in full}, {seed: out[link][seed] for seed in full}) for where, turn, link in (("со справкой", "turn", "link"), ("без справки", "bareturn", "barelink"))}
+        some = lambda arm: {seed: out[arm][seed] for seed in full}
+        found["без справки"] = pair(some("barelink"), some("bareone")) | {"слова": ("да", "наоборот")}
+        found["справка"] = mean_test(gains(out, "справка", "exact")) | {"слова": ("усиливает", "ослабляет")}
+        found["цепочка"] = mean_test(gains(out, "цепочка", "y")) | {"слова": ("помогает", "мешает")}
+        below = 0.0                                                             # поправка Холма: меньшее p — втрое, следующее — вдвое, и каждое не меньше предыдущего
+        for left, row in zip((3, 2, 1), sorted((found[name] for name in ("без справки", "справка", "цепочка")), key=lambda row: row["p"])):
+            row["p по Холму"] = below = max(below, min(1.0, left * row["p"]))
+        each = {where: pair(some(turn), some(link)) for where, turn, link in (("со справкой", "turn", "link"), ("без справки", "bareturn", "barelink"))}
         found["цепочка"]["видна отдельно"] = [where for where, row in each.items() if row["p"] < alpha and row["разность"] * found["цепочка"]["среднее"] > 0]
     for row in found.values():
         above, below = row.pop("слова")
@@ -181,6 +194,7 @@ def main() -> None:
     found = {"часть": what, "папок": len(full), "из": count, "не хватает": lost, "ветви": {arm: brief(part, plan["одно число"][arm]) for arm, part in out.items()}, "попытки": tries,
              "решила хотя бы одна ветвь": sum(any(part[seed]["y"] for part in out.values()) for seed in full), "проверки": checks(out, plan["альфа"]) if what != "пилот" else {},
              "описание": {f"{b} − {a}": pair(out[b], out[a]) for b, a in SHOWN if {a, b} <= out.keys()},
+             "другой мерой": {name: mean_test(row) for name in SIDES if len(row := gains(out, name, "y" if name == "справка" else "exact")) > 2},
              "второе чтение как судья группы": {f"{group}, судья {arm}": agree(out[group], out[arm]) for group in ("link", "barelink") for arm in out if group in out and arm != group and T.request(arm, "")[1] == T.request(group, "")[1]},
              "по папкам": {arm: {str(seed): one for seed, one in part.items()} for arm, part in out.items()}}
     if what == "пилот":                                                         # те же папки, прежний стенд: одна голова и группа через Claude Code
@@ -194,9 +208,11 @@ def main() -> None:
               f"не сосчитала {row['не сосчитала (уверенность не выше 0,2)']}, коротких {row['короче 40 тысяч токенов']}, оборвано {row['оборвано']}, без метки {row['записок без метки']}, защита {row['остановлена защитой']}")
     print(f"решила хотя бы одна ветвь: {found['решила хотя бы одна ветвь']}")
     for name, row in found["проверки"].items():
-        print(f"{name:8} {row.get('разность', row.get('среднее')):+.3f} [{row['интервал'][0]:+.3f}; {row['интервал'][1]:+.3f}], папок {row['папок']}, p {row['p']:.4f}" + (f", по Холму {row['p по Холму']:.4f}" if "p по Холму" in row else "") + f" → {row['итог']}{'' if row['вердикт'] else ' (описание: повтор не прошёл)'}" + (f"; сама по себе видна: {', '.join(row['видна отдельно']) or 'ни в одной обёртке'}" if "видна отдельно" in row else ""))
+        print(f"{name:11} {row.get('разность', row.get('среднее')):+.3f} [{row['интервал'][0]:+.3f}; {row['интервал'][1]:+.3f}], папок {row['папок']}, p {row['p']:.4f}" + (f", по Холму {row['p по Холму']:.4f}" if "p по Холму" in row else "") + f" → {row['итог']}{'' if row['вердикт'] else ' (описание: повтор не прошёл)'}" + (f"; сама по себе видна: {', '.join(row['видна отдельно']) or 'ни в одной обёртке'}" if "видна отдельно" in row else ""))
     for name, row in found["описание"].items():
         print(f"   {name}: {row['разность']:+.3f} [{row['интервал'][0]:+.3f}; {row['интервал'][1]:+.3f}], {row['только первая']} против {row['только вторая']}")
+    for name, row in found["другой мерой"].items():
+        print(f"   {name}, {'решено' if name == 'справка' else 'точных итогов из 6'}: {row['среднее']:+.3f} [{row['интервал'][0]:+.3f}; {row['интервал'][1]:+.3f}], папок {row['папок']}")
     for name, row in found["второе чтение как судья группы"].items():
         print(f"   {name}:", json.dumps(row, ensure_ascii=False))
     print("попытки:", json.dumps(tries, ensure_ascii=False))

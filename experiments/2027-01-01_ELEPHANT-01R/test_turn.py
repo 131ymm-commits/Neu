@@ -83,24 +83,33 @@ def bench() -> None:
 
 def verdicts() -> None:
     """Каждый итог каждой проверки достижим, и ни один не выносится на пустом месте."""
-    def worlds(*lines: str) -> list[str]:                        # по порядку X.SIX: со справкой — одна голова, группа, по очереди; потом без неё
-        out = {arm: {seed: {"y": int(y)} for seed, y in enumerate(line * 10)} for arm, line in zip(X.SIX, lines)}
-        return [row["итог"] + ("" if row["вердикт"] else "?") for row in X.checks(out, 0.05).values()]
+    def worlds(*lines: str, exact: dict | None = None) -> dict:  # по порядку X.SIX: со справкой — одна голова, группа, цепочка; потом без неё. Точных итогов — шесть у решённой папки, ноль у нерешённой
+        return {arm: {seed: {"y": int(y), "exact": (exact or {}).get(arm, 6 * int(y))} for seed, y in enumerate(line * 10)} for arm, line in zip(X.SIX, lines)}
+
+    def said(*lines: str, **more) -> list[str]:
+        return [row["итог"] + ("" if row["вердикт"] else "?") for row in X.checks(worlds(*lines, **more), 0.05).values()]
     none, low, some, high, full = "0000000000", "0000000011", "0000111111", "1111111110", "1111111111"
-    assert worlds(low, high) == ["да"] and worlds(high, low) == ["наоборот"] and worlds(some, some) == ["не решено"]                            # первая ступень: остальных ветвей ещё нет
-    assert worlds(low, high, high, low, high, high) == ["да", "не решено", "не решено"]
-    assert worlds(low, high, high, high, low, low) == ["да", "усиливает", "не решено"]
-    assert worlds(some, high, high, none, full, full) == ["да", "ослабляет", "не решено"]
-    assert worlds(low, some, high, low, some, high) == ["да", "не решено", "помогает"] and worlds(low, high, some, low, high, some) == ["да", "не решено", "мешает"]
-    assert worlds(some, some, high, high, low, high) == ["не решено", "усиливает?", "помогает?"] and worlds(high, low, high, low, high, high) == ["наоборот", "ослабляет?", "помогает?"]
+    assert said(low, high) == ["да"] and said(high, low) == ["наоборот"] and said(some, some) == ["не решено"]                                  # первая ступень: остальных ветвей ещё нет
+    assert said(low, high, high, low, high, high) == ["да", "да", "не решено", "не решено"]
+    assert said(low, high, high, high, low, low) == ["да", "наоборот", "усиливает", "не решено"]
+    assert said(low, high, high, some, some, some) == ["да", "не решено", "усиливает", "не решено"]
+    assert said(some, high, high, none, full, full) == ["да", "да", "ослабляет", "не решено"]
+    assert said(low, some, high, low, some, high) == ["да", "да", "не решено", "помогает"] and said(low, high, some, low, high, some) == ["да", "да", "не решено", "мешает"]
+    assert said(some, some, high, high, low, high) == ["не решено", "наоборот?", "усиливает?", "помогает?"] and said(high, low, high, low, high, high) == ["наоборот", "да?", "ослабляет?", "помогает?"]
+    # «справка» судит по точным итогам, остальные — по решённым: точных поровну — «справка» молчит, хотя решённых стало наоборот
+    assert said(low, high, high, high, low, low, exact=dict.fromkeys(X.SIX, 3)) == ["да", "наоборот", "не решено", "не решено"]
 
     def seen(*lines: str) -> list[str]:
-        return X.checks({arm: {seed: {"y": int(y)} for seed, y in enumerate(line * 10)} for arm, line in zip(X.SIX, lines)}, 0.05)["цепочка"]["видна отдельно"]
+        return X.checks(worlds(*lines), 0.05)["цепочка"]["видна отдельно"]
     assert seen(low, high, high, high, low, high) == ["без справки"] and seen(low, some, high, low, some, high) == ["со справкой", "без справки"] and seen(low, some, high, low, high, some) == []
-    # поправка Холма: меньшее p удваивается, большее не меньше удвоенного меньшего; из двух равных слабых не проходит ни одно
-    out = {arm: {seed: {"y": 0} for seed in range(60)} for arm in X.SIX} | {"link": {seed: {"y": int(seed < 40)} for seed in range(60)}, "barelink": {seed: {"y": int(seed < 31)} for seed in range(60)}}
-    found = X.checks(out | {"turn": out["link"], "bareturn": out["barelink"]}, 0.05)
-    assert found["справка"]["p"] < 0.05 and found["цепочка"]["p"] == found["цепочка"]["p по Холму"] == 1.0 and found["справка"]["p по Холму"] == 2 * found["справка"]["p"]
+    # поправка Холма: меньшее p утраивается, следующее удваивается, большее остаётся, и ни одно не меньше предыдущего
+    ones = lambda count, size=60: {seed: {"y": int(seed < count), "exact": 0} for seed in range(size)}
+    found = X.checks(dict.fromkeys(X.SIX, ones(0)) | {"link": ones(40), "turn": ones(40), "barelink": ones(6), "bareturn": ones(6)}, 0.05)
+    assert found["без справки"]["p"] == 2 / 2 ** 6 < 0.05 and found["без справки"]["p по Холму"] == 3 * found["без справки"]["p"] and found["без справки"]["итог"] == "не решено"
+    assert found["справка"]["p по Холму"] == found["цепочка"]["p по Холму"] == 1.0
+    found = X.checks(dict.fromkeys(X.SIX, ones(0)) | {"link": ones(40), "turn": ones(43), "barelink": ones(12), "bareturn": ones(16)}, 0.05)
+    chain, bare = found["цепочка"], found["без справки"]
+    assert bare["p"] < chain["p"] < 0.05 and bare["p по Холму"] == 3 * bare["p"] and chain["p по Холму"] == max(3 * bare["p"], 2 * chain["p"])
 
 
 def judge() -> None:
@@ -377,7 +386,7 @@ def stages() -> None:
         for part, folders in (("сухой прогон", ["open/a"]), ("сухой прогон", ["cut/a", "cut/b"])):
             said = subprocess.run([sys.executable, "-B", str(HERE / "turn_analyze.py"), part, str(place / "check.json"), *(str(place / name) for name in folders)], capture_output=True, text=True)
             found = json.loads((place / "check.json").read_text())
-            assert said.returncode == 0 and {name: row["итог"] for name, row in found["проверки"].items()} == {"повтор": "да", "справка": "не решено", "цепочка": "не решено"}, said.stderr[-2000:]
+            assert said.returncode == 0 and {name: row["итог"] for name, row in found["проверки"].items()} == {"повтор": "да", "без справки": "да", "справка": "не решено", "цепочка": "не решено"}, said.stderr[-2000:]
             assert [found["ветви"][arm]["решено"] for arm in X.SIX] == [0, 10, 10, 0, 10, 10]
 
 

@@ -81,23 +81,31 @@ def sign_test(first: list[int], second: list[int], level: float, words: tuple[st
     return gap, p, "не решено" if p >= level else words[0] if gap > 0 else words[1]
 
 
-def three(two: list[dict[str, int]], six: list[dict[str, int]], level: float) -> dict:
-    """Три проверки по словам плана: {имя: (среднее или разность, p, p по Холму, слово)}. two — папки с обеими ветвями первой ступени, six — со всеми шестью."""
-    gap, p, word = sign_test([row["link"] for row in two], [row["one"] for row in two], level, ("да", "наоборот"))
+def span(values: list[float]) -> tuple[float, float, float]:
+    """Среднее и его 95 % по Стьюденту."""
+    middle = sum(values) / len(values)
+    wide = float(students.ppf(0.975, len(values) - 1)) * math.sqrt(sum((one - middle) ** 2 for one in values) / (len(values) - 1) / len(values))
+    return middle, middle - wide, middle + wide
+
+
+def four(two: list[dict], six: list[dict], level: float) -> dict:
+    """Четыре проверки по словам плана: {имя: (среднее или разность, p, p по Холму, слово)}. Папка — {ветвь: (решено, точных итогов)}.
+    two — папки с обеими ветвями первой ступени, six — со всеми шестью."""
+    gap, p, word = sign_test([row["link"][0] for row in two], [row["one"][0] for row in two], level, ("да", "наоборот"))
     said = {"повтор": (gap, p, p, word)}
     if len(six) < 3:
         return said
-    raw = {}
-    for name, gains in (("справка", [(row["link"] - row["one"]) - (row["barelink"] - row["bareone"]) for row in six]),
-                        ("цепочка", [((row["turn"] - row["link"]) + (row["bareturn"] - row["barelink"])) / 2 for row in six])):
-        middle = sum(gains) / len(gains)
-        error = math.sqrt(sum((gain - middle) ** 2 for gain in gains) / (len(gains) - 1) / len(gains))
-        raw[name] = (middle, 2 * float(students.sf(abs(middle) / error, len(gains) - 1)) if error else float(middle == 0))
-    small, large = sorted(raw, key=lambda name: raw[name][1])
-    holm = {small: min(1.0, 2 * raw[small][1])}
-    holm[large] = max(holm[small], raw[large][1])
-    for name, (up, down) in {"справка": ("усиливает", "ослабляет"), "цепочка": ("помогает", "мешает")}.items():
-        said[name] = (*raw[name], holm[name], "не решено" if holm[name] >= level else up if raw[name][0] > 0 else down)
+    raw = {"без справки": pairs([row["barelink"][0] for row in six], [row["bareone"][0] for row in six])}
+    for name, values in (("справка", [(row["link"][1] - row["one"][1]) - (row["barelink"][1] - row["bareone"][1]) for row in six]),
+                         ("цепочка", [((row["turn"][0] - row["link"][0]) + (row["bareturn"][0] - row["barelink"][0])) / 2 for row in six])):
+        middle = sum(values) / len(values)
+        error = math.sqrt(sum((one - middle) ** 2 for one in values) / (len(values) - 1) / len(values))
+        raw[name] = (middle, 2 * float(students.sf(abs(middle) / error, len(values) - 1)) if error else float(middle == 0))
+    order = sorted(raw, key=lambda name: raw[name][1])
+    for name, (up, down) in {"без справки": ("да", "наоборот"), "справка": ("усиливает", "ослабляет"), "цепочка": ("помогает", "мешает")}.items():
+        place = order.index(name)                            # Холм: наибольшее из (3 − i)·p(i) по всем, кто не дальше
+        holm = min(1.0, max((3 - i) * raw[order[i]][1] for i in range(place + 1)))
+        said[name] = (*raw[name], holm, "не решено" if holm >= level else up if raw[name][0] > 0 else down)
     return said
 
 
@@ -125,17 +133,18 @@ def main() -> None:
                     if real:
                         need(first[one].get("bench"), note if arm in NOTED else None, f"справка в запросе {one}")
             said, row = Second.answer(first[keys[-1]]["result"], t["sites"]), theirs["по папкам"][arm][str(seed)]
-            rows[seed][arm] = int(said is not None and said[0] == Second.argmax(truth))
-            need(rows[seed][arm], row["y"], f"{arm} {seed}: решено")
+            rows[seed][arm] = int(said is not None and said[0] == Second.argmax(truth)), sum(said[1].get(site) == truth[site] for site in t["sites"]) if said else 0
+            need(rows[seed][arm][0], row["y"], f"{arm} {seed}: решено")
+            need(rows[seed][arm][1], row["exact"], f"{arm} {seed}: точных итогов")
             need(said[2] or 0.0 if said else 0.0, row["p"], f"{arm} {seed}: уверенность")
-            need(sum(said[1].get(site) == truth[site] for site in t["sites"]) if said else 0, row["exact"], f"{arm} {seed}: точных итогов")
             need(sum(money[one] for one in keys), row["цена"], f"{arm} {seed}: цена")
     full = [row for row in rows.values() if row.keys() == spans.keys()]
     need(len(full), theirs["папок"], "папок, законченных всеми ветвями")
     for arm in theirs["ветви"]:
-        need(sum(row.get(arm, 0) for row in rows.values()), theirs["ветви"][arm]["решено"], f"{arm}: решено всего")
+        need(sum(row[arm][0] for row in rows.values() if arm in row), theirs["ветви"][arm]["решено"], f"{arm}: решено всего")
     if real or part.startswith("сухой"):
-        said = three([row for row in rows.values() if {"one", "link"} <= row.keys()], [row for row in rows.values() if len(row) == 6], plan["альфа"])
+        two, six = [row for row in rows.values() if {"one", "link"} <= row.keys()], [row for row in rows.values() if len(row) == 6]
+        said = four(two, six, plan["альфа"])
         need(sorted(said), sorted(theirs["проверки"]), "какие проверки посчитаны")
         for name, (gap, p, holm, word) in said.items():
             mine = theirs["проверки"][name]
@@ -144,6 +153,16 @@ def main() -> None:
             need(holm, mine.get("p по Холму", mine["p"]), f"{name}: p по Холму", 1e-5)
             need(word, mine["итог"], f"{name}: итог")
             need(name == "повтор" or said["повтор"][3] == "да", mine["вердикт"], f"{name}: вердикт или описание")
+        other = {"повтор": [row["link"][1] - row["one"][1] for row in two]}
+        if len(six) > 2:
+            other["без справки"] = [row["barelink"][1] - row["bareone"][1] for row in six]
+            other["справка"] = [row["link"][0] + row["bareone"][0] - row["one"][0] - row["barelink"][0] for row in six]
+            other["цепочка"] = [(row["turn"][1] + row["bareturn"][1]) / 2 - (row["link"][1] + row["barelink"][1]) / 2 for row in six]
+        need(sorted(other), sorted(theirs["другой мерой"]), "другой мерой: какие строки")
+        for name, values in other.items():
+            mine = theirs["другой мерой"][name]
+            for one, there, what in zip(span(values), (mine["среднее"], *mine["интервал"]), ("среднее", "низ", "верх")):
+                need(one, there, f"другой мерой, {name}: {what}", 1e-5)
     print(f"второй код: папок {len(rows)}, сверено чисел {count}, из них поручений {prints}; расхождений {len(bad)}")
     sys.exit(bool(bad))
 
