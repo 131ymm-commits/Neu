@@ -1,0 +1,23 @@
+часть 1
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Still decompressing downloaded files...
+Decompressed 9211 file(s)
+Already decompressed 9211 file(s)
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9211 file(s)
+/dev/root       145G   73G   73G  50% /
+== reviewer/math/lean 55171cb43bcf, 09:26:30
+⚠ [18447/18457] Built NeuMath.Claim (4.0s)
+⚠ [18449/18457] Built NeuMath.Agree (4.1s)
+⚠ [18451/18457] Built NeuMath.Exact (4.1s)
+⚠ [18453/18457] Built NeuMath.Price (4.4s)
+⚠ [18455/18457] Built NeuMath (1.0s)
+Build completed successfully (18457 jobs).
+главных теорем: 22, на обычных основаниях: 22
+con-leche: accepted 12514 declarations (--verified)
+nanoda: Checked 13523 declarations with no typechecker errors
+
+real	0m20.807s
+user	0m24.814s
+sys	0m10.823s
