@@ -1,0 +1,5 @@
+mathlib_tag=v4.36.0
+lean_toolchain=leanprover/lean4:v4.36.0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+module_variant=A
+formalbook=7df264a4d5e57f9036acdf85f7a2702b3ad82a06

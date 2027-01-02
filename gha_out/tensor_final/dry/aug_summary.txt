@@ -1,0 +1,3 @@
+     forbidden  ожидалось         accept  НЕТ     4.3 с  nt,topology  dry/A3_C9.lean
+     forbidden  ожидалось         accept  НЕТ     4.8 с  fields,groups,nt  dry/F4_mersenne.lean
+{"cells": 2, "ok": 0, "verdicts": {"dry/A3_C9.lean": "forbidden", "dry/F4_mersenne.lean": "forbidden"}}

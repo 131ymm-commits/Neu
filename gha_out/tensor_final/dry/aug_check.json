@@ -1,0 +1,22 @@
+{
+ "checked": 2,
+ "hit_cells": 2,
+ "hits": [
+  {
+   "file": "dry/A3_C9.lean",
+   "hits": [
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "file": "dry/F4_mersenne.lean",
+   "hits": [
+    "Nat.minFac_prime"
+   ]
+  }
+ ],
+ "verdicts": {
+  "forbidden": 2
+ },
+ "names_missing_in_env": []
+}

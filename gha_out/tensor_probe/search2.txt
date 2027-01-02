@@ -1,0 +1,131 @@
+search/find_rows2.lean:13:7: error: Type mismatch
+  Nat.factorial ?m.2
+has type
+  ℕ
+but is expected to have type
+  ZMod ?m.1
+search/find_rows2.lean:20:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+IsSepClosed.isAlgClosed_of_perfectField: ∀ (k : Type ?u.2) [inst : Field k] [IsSepClosed k] [PerfectField k],
+  IsAlgClosed k
+IsAlgClosed.of_denseRange: ∀ {K : Type ?u.6} {L : Type ?u.5} [inst : Field K] [inst_1 : NontriviallyNormedField L]
+  [CompleteSpace L] [CharZero L] [IsUltrametricDist L] [inst_5 : Algebra K L],
+  DenseRange ⇑(algebraMap K L) → ∀ [IsAlgClosed K], IsAlgClosed L
+FirstOrder.Field.isAlgClosed_of_model_ACF: ∀ (p : ℕ) (K : Type ?u.9) [inst : Field K]
+  [inst_1 : FirstOrder.Ring.CompatibleRing K] [h : K ⊨ FirstOrder.Language.Theory.ACF p], IsAlgClosed K
+Complex.isAlgClosed: IsAlgClosed ℂ
+IsAlgClosed.of_exists_root: ∀ (k : Type ?u.14) [inst : Field k],
+  (∀ (p : Polynomial k), p.Monic → Irreducible p → ∃ x, Polynomial.eval x p = 0) → IsAlgClosed k
+IsAlgClosed.of_finiteDimensional_imp_finrank_eq_one: ∀ (k : Type ?u.17) [inst : Field k],
+  (∀ (l : Type ?u.17) [inst_1 : Field l] [inst_2 : Algebra k l] [FiniteDimensional k l], Module.finrank k l = 1) →
+    IsAlgClosed k
+IsAlgClosed.of_ringEquiv: ∀ (k : Type ?u.20) [inst : Field k] (k' : Type ?u.20) [inst_1 : Field k'] (e : k ≃+* k')
+  [IsAlgClosed k], IsAlgClosed k'
+AlgebraicClosure.isAlgClosed: ∀ (k : Type ?u.23) [inst : Field k], IsAlgClosed (AlgebraicClosure k)
+PadicComplex.isAlgClosed: ∀ (p : ℕ) [hp : Fact (Nat.Prime p)], IsAlgClosed ℂ_[p]
+IsAlgClosed.mk: ∀ {k : Type ?u.28} [inst : Field k], (∀ (p : Polynomial k), p.Splits) → IsAlgClosed k
+IsAlgClosure.isAlgClosed: ∀ (R : Type ?u.32) {K : Type ?u.31} {inst : CommRing R} {inst_1 : Field K}
+  {inst_2 : Algebra R K} {inst_3 : Module.IsTorsionFree R K} [self : IsAlgClosure R K], IsAlgClosed K
+Rat.isSquare_natCast_iff: ∀ {n : ℕ}, IsSquare ↑n ↔ IsSquare n
+Rat.isSquare_iff: ∀ {q : ℚ}, IsSquare q ↔ IsSquare q.num ∧ IsSquare q.den
+Rat.isSquare_ofNat_iff: ∀ {n : ℕ}, IsSquare (OfNat.ofNat n) ↔ IsSquare (OfNat.ofNat n)
+Rat.isSquare_intCast_iff: ∀ {z : ℤ}, IsSquare ↑z ↔ IsSquare z
+Rat.isSquare_iff_even_factorization: ∀ {a : ℚ}, IsSquare a ↔ 0 ≤ a ∧ ∀ (p : ℕ), Nat.Prime p → Even (padicValRat p a)
+Mathlib.Meta.NormNum.irrational_sqrt_nat: ∀ {x : ℝ} {n k : ℕ},
+  Mathlib.Meta.NormNum.IsNat x n → k ^ 2 < n → n < (k + 1) ^ 2 → Irrational √x
+Mathlib.Meta.NormNum.irrational_sqrt_rat_of_den: ∀ {x : ℝ} {num den den_k : ℕ},
+  Mathlib.Meta.NormNum.IsNNRat x num den → num.Coprime den → den_k ^ 2 < den → den < (den_k + 1) ^ 2 → Irrational √x
+irrational_sqrt_two: Irrational √2
+irrational_sqrt_of_multiplicity_odd: ∀ (m : ℤ),
+  0 < m → ∀ (p : ℕ) [hp : Fact (Nat.Prime p)], multiplicity (↑p) m % 2 = 1 → Irrational √↑m
+Nat.Prime.irrational_sqrt: ∀ {p : ℕ}, Nat.Prime p → Irrational √↑p
+Mathlib.Meta.NormNum.irrational_sqrt_rat_of_num: ∀ {x : ℝ} {num den num_k : ℕ},
+  Mathlib.Meta.NormNum.IsNNRat x num den → num.Coprime den → num_k ^ 2 < num → num < (num_k + 1) ^ 2 → Irrational √x
+search/find_rows2.lean:37:6: error(lean.invalidField): Invalid field notation: Type of
+  ?m.16 + ?m.18
+is not known; cannot resolve field `choose`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Classical.choose`
+  • `Encodable.choose`
+  • `Exists.choose`
+  • `Finset.choose`
+  • `Fintype.choose`
+  • `List.choose`
+  • `Multiset.choose`
+  • `Nat.choose`
+  • `OrderInfSet.choose`
+  • `OrderSupSet.choose`
+  • `Ring.choose`
+  • `Plausible.Gen.choose`
+  • `Set.Nontrivial.choose`
+  • `Mathlib.Tactic.Choose.choose`
+  • `Std.Internal.ComputableSmall.choose`
+PUnit.div_eq: ∀ (x y : PUnit.{?u.13651 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.16150} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.18713} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.47549} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.49010 + 1}), max a b = PUnit.unit
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.70974} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.76266} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+CategoryTheory.CostructuredArrow.preEquivalence.functor_obj_right_as: ∀ {C : Type ?u.81435}
+  [inst : CategoryTheory.Category.{?u.81438, ?u.81435} C] {D : Type ?u.81434}
+  [inst_1 : CategoryTheory.Category.{?u.81437, ?u.81434} D] {E : Type ?u.81433}
+  [inst_2 : CategoryTheory.Category.{?u.81436, ?u.81433} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow (CategoryTheory.CostructuredArrow.pre F G e) f),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.functor F f).obj g).right.as = PUnit.unit
+CategoryTheory.Bicategory.RightLift.ofIdComp_right_as: ∀ {B : Type ?u.112616} [inst : CategoryTheory.Bicategory B]
+  {a b c : B} {f : b ⟶ a} {g : c ⟶ a}
+  (t :
+    CategoryTheory.Bicategory.RightLift f (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id c) g)),
+  t.ofIdComp.right.as = PUnit.unit
+Std.DTreeMap.Const.getD_unitOfList: ∀ {α : Type ?u.143519} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Const.getD (Std.DTreeMap.Const.unitOfList l cmp) k fallback = ()
+Std.ExtTreeMap.getElem_unitOfList: ∀ {α : Type ?u.143664} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtTreeMap.unitOfList l cmp}, (Std.ExtTreeMap.unitOfList l cmp)[k] = ()
+Std.DTreeMap.Raw.Const.getD_unitOfList: ∀ {α : Type ?u.150117} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.unitOfList l cmp) k fallback = ()
+CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.161322}
+  [inst : CategoryTheory.Category.{?u.161324, ?u.161322} T] {D : Type ?u.161321}
+  [inst_1 : CategoryTheory.Category.{?u.161323, ?u.161321} D] (F : CategoryTheory.Functor D T) (Y : T) (X : D)
+  (Y_1 : CategoryTheory.StructuredArrow Y ((CategoryTheory.Under.forget X).comp F)),
+  ((CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse F Y X).obj Y_1).left.as = PUnit.unit
+PUnit.neg_eq: ∀ (x : PUnit.{?u.162447 + 1}), -x = PUnit.unit
+PUnit.vadd_eq: ∀ {R : Type ?u.163832} (y : PUnit.{?u.163831 + 1}) (r : R), r +ᵥ y = PUnit.unit
+Equiv.equivPUnit_apply: ∀ (α : Sort ?u.165288) [inst : Unique α] (a : α), (Equiv.equivPUnit α) a = PUnit.unit
+Std.HashMap.Raw.getElem!_unitOfList: ∀ {α : Type ?u.185957} [inst : BEq α] [inst_1 : Hashable α] {l : List α} {k : α},
+  (Std.HashMap.Raw.unitOfList l)[k]! = ()
+CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.186696}
+  [inst : CategoryTheory.Category.{?u.186697, ?u.186696} T] (X : T × T)
+  (Y : CategoryTheory.StructuredArrow X.2 (CategoryTheory.Under.forget X.1)),
+  ((CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse X).obj Y).left.as = PUnit.unit
+CategoryTheory.CostructuredArrow.preEquivalence.inverse_obj_left_right_as: ∀ {C : Type ?u.192512}
+  [inst : CategoryTheory.Category.{?u.192515, ?u.192512} C] {D : Type ?u.192511}
+  [inst_1 : CategoryTheory.Category.{?u.192514, ?u.192511} D] {E : Type ?u.192510}
+  [inst_2 : CategoryTheory.Category.{?u.192513, ?u.192510} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow F f.left),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.inverse F f).obj g).left.right.as = PUnit.unit
+CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.functor_obj_left_as: ∀ {T : Type ?u.194839}
+  [inst : CategoryTheory.Category.{?u.194841, ?u.194839} T] {D : Type ?u.194838}
+  [inst_1 : CategoryTheory.Category.{?u.194840, ?u.194838} D] (F : CategoryTheory.Functor D T) (Y : T) (X : D)
+  (Y_1 : CategoryTheory.StructuredArrow X (CategoryTheory.StructuredArrow.proj Y F)),
+  ((CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.functor F Y X).obj Y_1).left.as = PUnit.unit
+maximum number of search results reached

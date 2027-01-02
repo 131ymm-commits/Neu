@@ -1,0 +1,1147 @@
+{
+ "items": [
+  {
+   "idea": "fta.liouville",
+   "main_domain": "complex",
+   "substantive_domains": [
+    "complex",
+    "analysis",
+    "topology",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "idea_other": "",
+   "confidence": 0.9,
+   "key": "A1",
+   "labeler": "L1"
+  },
+  {
+   "idea": "fta.liouville",
+   "main_domain": "complex",
+   "substantive_domains": [
+    "complex",
+    "analysis",
+    "topology",
+    "rings"
+   ],
+   "decorative_domains": [
+    "fields"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "A1",
+   "labeler": "L2"
+  },
+  {
+   "idea": "fta.max_modulus",
+   "main_domain": "complex",
+   "substantive_domains": [
+    "complex",
+    "topology",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.93,
+   "key": "A2",
+   "labeler": "L1"
+  },
+  {
+   "idea": "fta.max_modulus",
+   "idea_other": "",
+   "main_domain": "complex",
+   "substantive_domains": [
+    "complex",
+    "analysis",
+    "topology",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.9,
+   "key": "A2",
+   "labeler": "L2"
+  },
+  {
+   "idea": "fta.open_closed",
+   "idea_other": "",
+   "main_domain": "complex",
+   "substantive_domains": [
+    "complex",
+    "topology",
+    "rings"
+   ],
+   "decorative_domains": [
+    "analysis"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.85,
+   "key": "A3",
+   "labeler": "L1"
+  },
+  {
+   "idea": "fta.open_closed",
+   "main_domain": "complex",
+   "substantive_domains": [
+    "complex",
+    "topology",
+    "rings",
+    "analysis"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "A3",
+   "labeler": "L2"
+  },
+  {
+   "idea": "fta.min_modulus_elem",
+   "main_domain": "analysis",
+   "substantive_domains": [
+    "analysis",
+    "topology",
+    "rings",
+    "complex"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "A4",
+   "labeler": "L1"
+  },
+  {
+   "idea": "fta.min_modulus_elem",
+   "main_domain": "analysis",
+   "substantive_domains": [
+    "analysis",
+    "topology",
+    "rings",
+    "complex"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "A4",
+   "labeler": "L2"
+  },
+  {
+   "idea": "crt.bezout",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "C1",
+   "labeler": "L1"
+  },
+  {
+   "idea": "crt.bezout",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "C1",
+   "labeler": "L2"
+  },
+  {
+   "idea": "crt.euler_formula",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.95,
+   "key": "C2",
+   "labeler": "L1"
+  },
+  {
+   "idea": "crt.euler_formula",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "C2",
+   "labeler": "L2"
+  },
+  {
+   "idea": "crt.counting",
+   "main_domain": "comb",
+   "substantive_domains": [
+    "comb",
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.85,
+   "key": "C3",
+   "labeler": "L1"
+  },
+  {
+   "idea": "crt.counting",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "C3",
+   "labeler": "L2"
+  },
+  {
+   "idea": "crt.bezout",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.95,
+   "key": "C4",
+   "labeler": "L1"
+  },
+  {
+   "idea": "crt.bezout",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "C4",
+   "labeler": "L2"
+  },
+  {
+   "idea": "crt.cyclic_order",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "C5",
+   "labeler": "L1"
+  },
+  {
+   "idea": "crt.cyclic_order",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "nt"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "C5",
+   "labeler": "L2"
+  },
+  {
+   "idea": "flt.lagrange",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "nt",
+    "fields"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "F1",
+   "labeler": "L1"
+  },
+  {
+   "idea": "flt.lagrange",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "fields",
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "F1",
+   "labeler": "L2"
+  },
+  {
+   "idea": "flt.binomial",
+   "main_domain": "comb",
+   "substantive_domains": [
+    "comb",
+    "nt",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.88,
+   "key": "F2",
+   "labeler": "L1"
+  },
+  {
+   "idea": "flt.binomial",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "rings",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "F2",
+   "labeler": "L2"
+  },
+  {
+   "idea": "flt.binomial",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "F3",
+   "labeler": "L1"
+  },
+  {
+   "idea": "flt.binomial",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "F3",
+   "labeler": "L2"
+  },
+  {
+   "idea": "flt.necklace",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "F4",
+   "labeler": "L1"
+  },
+  {
+   "idea": "flt.necklace",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "comb",
+    "nt"
+   ],
+   "decorative_domains": [
+    "fields",
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "F4",
+   "labeler": "L2"
+  },
+  {
+   "idea": "flt.rearrangement",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "F5",
+   "labeler": "L1"
+  },
+  {
+   "idea": "flt.rearrangement",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "fields",
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "F5",
+   "labeler": "L2"
+  },
+  {
+   "idea": "sq2.parity_descent",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "order"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "S1",
+   "labeler": "L1"
+  },
+  {
+   "idea": "sq2.parity_descent",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "order"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "S1",
+   "labeler": "L2"
+  },
+  {
+   "idea": "sq2.well_order_identity",
+   "main_domain": "order",
+   "substantive_domains": [
+    "order",
+    "rings"
+   ],
+   "decorative_domains": [
+    "nt"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.9,
+   "key": "S2",
+   "labeler": "L1"
+  },
+  {
+   "idea": "sq2.well_order_identity",
+   "main_domain": "order",
+   "substantive_domains": [
+    "order",
+    "rings"
+   ],
+   "decorative_domains": [
+    "nt"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "S2",
+   "labeler": "L2"
+  },
+  {
+   "idea": "sq2.rational_root",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "nt"
+   ],
+   "decorative_domains": [
+    "fields"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "S3",
+   "labeler": "L1"
+  },
+  {
+   "idea": "sq2.rational_root",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "nt",
+    "fields"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "S3",
+   "labeler": "L2"
+  },
+  {
+   "idea": "sq2.approximation",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "analysis"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "S4",
+   "labeler": "L1"
+  },
+  {
+   "idea": "sq2.approximation",
+   "idea_other": "",
+   "main_domain": "analysis",
+   "substantive_domains": [
+    "analysis",
+    "nt"
+   ],
+   "decorative_domains": [
+    "order",
+    "rings",
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.8,
+   "key": "S4",
+   "labeler": "L2"
+  },
+  {
+   "idea": "sq2.valuation",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "S5",
+   "labeler": "L1"
+  },
+  {
+   "idea": "sq2.valuation",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "S5",
+   "labeler": "L2"
+  },
+  {
+   "idea": "two.gaussian",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "T1",
+   "labeler": "L1"
+  },
+  {
+   "idea": "two.gaussian",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "nt",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "T1",
+   "labeler": "L2"
+  },
+  {
+   "idea": "two.thue",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb",
+    "rings",
+    "fields"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "T2",
+   "labeler": "L1"
+  },
+  {
+   "idea": "two.thue",
+   "main_domain": "comb",
+   "substantive_domains": [
+    "nt",
+    "comb",
+    "rings"
+   ],
+   "decorative_domains": [
+    "fields"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "T2",
+   "labeler": "L2"
+  },
+  {
+   "idea": "two.minkowski",
+   "main_domain": "measure",
+   "substantive_domains": [
+    "measure",
+    "nt",
+    "linalg"
+   ],
+   "decorative_domains": [
+    "analysis",
+    "fields"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "T4",
+   "labeler": "L1"
+  },
+  {
+   "idea": "two.minkowski",
+   "main_domain": "measure",
+   "substantive_domains": [
+    "nt",
+    "measure",
+    "linalg"
+   ],
+   "decorative_domains": [
+    "topology",
+    "analysis",
+    "rings",
+    "fields",
+    "groups",
+    "order"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "T4",
+   "labeler": "L2"
+  },
+  {
+   "idea": "van.poly_coeff",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "V1",
+   "labeler": "L1"
+  },
+  {
+   "idea": "van.poly_coeff",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "V1",
+   "labeler": "L2"
+  },
+  {
+   "idea": "van.pascal_induction",
+   "main_domain": "comb",
+   "substantive_domains": [
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "V2",
+   "labeler": "L1"
+  },
+  {
+   "idea": "van.pascal_induction",
+   "main_domain": "comb",
+   "substantive_domains": [
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "V2",
+   "labeler": "L2"
+  },
+  {
+   "idea": "van.double_count",
+   "main_domain": "comb",
+   "substantive_domains": [
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "V3",
+   "labeler": "L1"
+  },
+  {
+   "idea": "van.double_count",
+   "main_domain": "comb",
+   "substantive_domains": [
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "V3",
+   "labeler": "L2"
+  },
+  {
+   "idea": "van.poly_coeff",
+   "main_domain": "analysis",
+   "substantive_domains": [
+    "analysis",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "V4",
+   "labeler": "L1"
+  },
+  {
+   "idea": "van.poly_coeff",
+   "main_domain": "analysis",
+   "substantive_domains": [
+    "analysis",
+    "comb",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.8,
+   "key": "V4",
+   "labeler": "L2"
+  },
+  {
+   "idea": "wil.pairing",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "fields"
+   ],
+   "decorative_domains": [
+    "rings",
+    "comb"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.88,
+   "key": "W1",
+   "labeler": "L1"
+  },
+  {
+   "idea": "wil.pairing",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "W1",
+   "labeler": "L2"
+  },
+  {
+   "idea": "wil.generator",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "groups",
+    "fields",
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "W2",
+   "labeler": "L1"
+  },
+  {
+   "idea": "wil.generator",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "comb"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.85,
+   "key": "W2",
+   "labeler": "L2"
+  },
+  {
+   "idea": "wil.poly_roots",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "fields",
+    "nt"
+   ],
+   "decorative_domains": [
+    "comb"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.88,
+   "key": "W3",
+   "labeler": "L1"
+  },
+  {
+   "idea": "wil.poly_roots",
+   "main_domain": "rings",
+   "substantive_domains": [
+    "rings",
+    "nt",
+    "fields",
+    "comb"
+   ],
+   "decorative_domains": [
+    "groups"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.9,
+   "key": "W3",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.mersenne",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "rings"
+   ],
+   "decorative_domains": [
+    "order"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.88,
+   "key": "cells/InfPrimes/groups_mersenne.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.95,
+   "key": "cells/InfPrimes/groups_mersenne.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.fermat_numbers",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.fermat_numbers",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "external/formalbook_FB1.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "comb"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "external/formalbook_FB1.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.mersenne",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "rings",
+    "order"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "external/formalbook_FB3.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "rings",
+    "order"
+   ],
+   "decorative_domains": [
+    "fields",
+    "comb",
+    "analysis"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "external/formalbook_FB3.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.furstenberg",
+   "main_domain": "topology",
+   "substantive_domains": [
+    "topology",
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "external/formalbook_FB5.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.furstenberg",
+   "main_domain": "topology",
+   "substantive_domains": [
+    "topology",
+    "nt",
+    "settheory",
+    "order"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "external/formalbook_FB5.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "probe/C10_deco_orelim.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [
+    "topology",
+    "order"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "probe/C10_deco_orelim.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "probe/C11_deco_match.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C11_deco_match.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "probe/C12_deco_const.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C12_deco_const.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C2_euclid.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C2_euclid.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.94,
+   "idea_other": "",
+   "key": "probe/C9_deco_first.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "probe/C9_deco_first.lean",
+   "labeler": "L2"
+  }
+ ],
+ "lost": []
+}

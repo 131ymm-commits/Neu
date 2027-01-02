@@ -1,0 +1,14 @@
+       compile  ожидалось         accept  НЕТ     4.8 с  fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del55.lean
+       compile  ожидалось         accept  НЕТ     4.8 с  fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del57.lean
+        accept  ожидалось         accept  OK      4.8 с  comb,fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del65.lean
+       compile  ожидалось         accept  НЕТ     4.8 с  comb,fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__delall.lean
+       compile  ожидалось         accept  НЕТ     6.6 с  comb,nt  mutants/external__formalbook_FB1__del49.lean
+       compile  ожидалось         accept  НЕТ     4.7 с  comb,nt,rings  mutants/external__formalbook_FB3__del94.lean
+       compile  ожидалось         accept  НЕТ     6.2 с  order,topology  mutants/external__formalbook_FB5__del122.lean
+       compile  ожидалось         accept  НЕТ     6.4 с  nt,order,topology  mutants/external__formalbook_FB5__del84.lean
+       compile  ожидалось         accept  НЕТ     6.4 с  order  mutants/external__formalbook_FB5__delall.lean
+       compile  ожидалось         accept  НЕТ     4.4 с    mutants/probe__C10_deco_orelim__del32.lean
+       compile  ожидалось         accept  НЕТ     4.4 с    mutants/probe__C11_deco_match__del32.lean
+       compile  ожидалось         accept  НЕТ     4.5 с    mutants/probe__C3c_deco_if__del33.lean
+domain_missing  ожидалось         accept  НЕТ     4.7 с  nt  mutants/probe__C9_deco_first__del32.lean
+{"cells": 13, "ok": 1, "verdicts": {"mutants/cells__InfPrimes__groups_mersenne__del55.lean": "compile", "mutants/cells__InfPrimes__groups_mersenne__del57.lean": "compile", "mutants/cells__InfPrimes__groups_mersenne__del65.lean": "accept", "mutants/cells__InfPrimes__groups_mersenne__delall.lean": "compile", "mutants/external__formalbook_FB1__del49.lean": "compile", "mutants/external__formalbook_FB3__del94.lean": "compile", "mutants/external__formalbook_FB5__del122.lean": "compile", "mutants/external__formalbook_FB5__del84.lean": "compile", "mutants/external__formalbook_FB5__delall.lean": "compile", "mutants/probe__C10_deco_orelim__del32.lean": "compile", "mutants/probe__C11_deco_match__del32.lean": "compile", "mutants/probe__C3c_deco_if__del33.lean": "compile", "mutants/probe__C9_deco_first__del32.lean": "domain_missing"}}
