@@ -214,6 +214,11 @@ def main():
         chk('45г без раундов математика блока нет', code == 0 and 'математик' not in json.loads(out))
         ok, lines = m.stage_check(base + math, 'Q', 'обход')
         chk('45д замок этапа видит и раунд математика: находка без вердикта — не закрыт', not ok)
+        # 45е, 45ж — по живым мутантам 02.01.2027: ключ без опыта; номер раунда строкой и числом
+        other = [dict(op='round', experiment='W', round=2, stage='обход', kind='обход', findings=[dict(id='1', p=0.9, short='к')])]
+        chk('45е чужой опыт с тем же номером раунда остаётся у проверяющего', m.split(base + math + other) == (base + other, math))
+        late = [dict(op='verdict', experiment='Q', round='2', id='М-02', verdict='верно', harm='малый')]
+        chk('45ж вердикт с номером раунда строкой идёт за своим раундом', m.split(base + math + late) == (base, math + late))
     n_ok = sum(c for _, c in res)
     print(f'{n_ok} из {len(res)}' + (f'; пропущено: {", ".join(skipped)}' if skipped else ''))
     return 0 if n_ok == len(res) else 1

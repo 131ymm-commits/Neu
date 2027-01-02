@@ -642,6 +642,12 @@ def cmd_brief(_=None):
         items = [l.strip('- ').strip() for l in s.splitlines() if l.strip().startswith('-') and l.strip('- ').strip()]
         if items:
             print(f'  не хватает источников: {len(items)} (sources/SOURCES.md)')
+    try:                                                         # решения автора в невлитых ветках (ERRORS № 524)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import neighbours
+        neighbours.main([])
+    except Exception as e:                                       # сводка не должна падать из-за соседних веток
+        print(f'  соседние ветки: не посмотреть ({type(e).__name__}) — python3 tools/neighbours.py')
 
 
 # ---------- выгрузка чата ----------
